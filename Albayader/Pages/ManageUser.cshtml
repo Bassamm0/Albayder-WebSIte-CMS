@@ -1,0 +1,413 @@
+﻿@page
+@model AlbayaderWeb.Pages.ManageUserModel
+@{
+    ViewData["Title"] = "Manage Users";
+}
+<!-- daterange picker -->
+  <link rel="stylesheet" href="plugins/daterangepicker/daterangepicker.css">
+    <!-- Tempusdominus Bootstrap 4 -->
+  <link rel="stylesheet" href="plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+
+<div class="content-wrapper">
+
+  <section class="content-header">
+          <div class="container-fluid">
+            <div class="row mb-2">
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-left">
+                  <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
+                  <li class="breadcrumb-item "><a href="Company">Companies</a></li>
+                  <li class="breadcrumb-item "><a href="Users?companyid=@Model.CompanyId&companyName=@Model.CompanyName">@Model.CompanyName Users</a></li>
+                  <li class="breadcrumb-item active" id="currentLable">@Model.pageTitle </li>
+                </ol>
+              </div>
+          
+            </div>
+            
+          </div>
+          <!-- /.container-fluid -->
+        </section>
+
+
+        
+ <!-- Main content -->
+        <section class="content">
+          <div class="container-fluid">
+               <div class="card card-default">
+          <div class="card-header">
+            <h3 class="card-title">User form</h3>
+
+            <div class="card-tools">
+              <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                <i class="fas fa-minus"></i>
+              </button>
+              
+            </div>
+          </div>
+          <!-- /.card-header -->
+          <div class="card-body">
+            <div class="row">
+                <form id="UserForm" method="post" style="width:90%;">
+                            @if (Model.editMode)
+                            {
+                                
+                           
+                
+                  <div class="col">
+                      <div class="form-group">
+                    <label>Branch</label>
+                    <select name="ddBranch" id="ddBranch" class="form-control select2" style="width: 100%;">
+                 
+    
+                    </select>
+                  </div>
+
+                    <div class="form-group">
+                    <label>Title</label>
+                    <select name="ddTitle" id="ddTitle" class="form-control " style="width: 100%;">
+                       <option value="Mr.">Mr.</option>
+                       <option value="Ms.">Ms.</option>
+                    
+    
+                    </select>
+                  </div>
+                   <div class="form-group">
+                    <label for="firstname">First Name</label>
+                    <input type="text" class="form-control" name="firstname" id="firstname" placeholder="Enter First Name" value="@Model._User.FirstName" />
+                  </div>
+               
+                   <div class="form-group">
+                    <label for="lastname">Last Name</label>
+                    <input type="text" class="form-control" name="lastname" id="lastname" placeholder="Enter Last Name" value="@Model._User.Lastname" />
+                  </div>
+                  <div class="form-group">
+                                <label for="mon=bile">Birthday</label>
+                     <div class="input-group date" id="reservationdate" data-target-input="nearest">
+                        <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"
+                                               id="birthday" name="birthday" value="@Model._User.Birthday.ToString("dd/MM/yyyy")" />
+                        <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
+                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                        </div>
+                    </div>
+
+                    </div>
+                   <div class="form-group">
+                    <label for="mon=bile">Email</label>
+                    <input type="text" class="form-control" name="email" id="email" placeholder="Enter Mobile" value="@Model._User.Email" readonly />
+                  </div>
+                   <div class="form-group">
+                    <label for="mon=bile">Mobile</label>
+                    <input type="text" class="form-control" name="mobile" id="mobile" placeholder="Enter Mobile" value="@Model._User.Mobile" />
+                  </div>
+                  <div class="form-group">
+                    <label for="tel">Tel</label>
+                    <input type="text" class="form-control" name="tel" id="tel" placeholder="Enter Telphone" value="@Model._User.Telephone" />
+                  </div>
+                  <div class="form-group">
+                    <label>Nationality</label>
+                    <select name="ddNationality" id="ddNationality" class="form-control select2" style="width: 100%;">
+                 
+    
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Country</label>
+                    <select name="ddCountry" id="ddCountry" class="form-control select2" style="width: 100%;">
+    
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="companyname">City</label>
+                    <input type="text" class="form-control" name="city" id="city" placeholder="Enter City" value="@Model._User.City" />
+                  </div>
+                  
+                  <div class="form-group">
+                    <label>Postion</label>
+                    <select name="ddPosition" id="ddPosition" class="form-control select2" style="width: 100%;">
+                 
+    
+                    </select>
+                  </div>
+          
+                 </div>
+
+                    <div class="form-group">
+                        <label for="logo">Picture</label>
+                        <div class="input-group">
+                          <div class="custom-file">
+                            <input type="file" class="custom-file-input" id="logoFile">
+                            <label class="custom-file-label" for="exampleInputFile" id="logoFile">Choose file</label>
+                          </div>
+                            <div class="input-group-append">
+                            <div class="btn btn-block btn-info remove" id="UploadLogobtn">Upload</div>
+                             <div class="btn btn-warning remove" id="RemoveLogobtn" >Remove</div>
+                          </div>
+                        </div>
+                    </div>
+                    <div id="pictureHolder">
+                      <a href="@Model.uploadurl@Model._User.PictureFileName" target="_blank" >@Model._User.PictureFileName</a>
+                      <span id="uploadError" class="errorMessage" ></span>
+                      <progress id="fileProgress" style="display: none"></progress>
+                      <span id="lblMessage" style="color: Green"></span>
+                    </div>
+
+                     <input type="hidden" id="uploadedfile" name="uploadedfile" value="@Model._User.PictureFileName"/>
+
+                     <select name="ddAuth" id="ddAuth" class="form-control " style="width: 100%;">
+                      <option value="">Select The Role</option>
+                                    @if (@Model.CompanyId == 2)
+                                    {
+                       <option value="1">Administrator</option>
+                       <option value="2">Techniction </option>
+                       <option value="3">Manager </option>
+                                        <option value="6">Support </option>
+                                    }else{
+                        <option value="4">Client Manager </option>
+                       <option value="5">Client User </option>
+                       <option value="7">Supervisor </option>
+                      
+                                    }
+                                   
+                       
+    
+                    </select>
+                   
+                     
+                     <input type="hidden" id="hdUserId" name="hdUserId" value="@Model._User.UserId"/>
+                     <input type="hidden" id="hdUserAndBranchId" name="hdUserAndBranchId" value="@Model._User.UserAndBranchId"/>
+                    
+                
+                     
+                    @section Scripts{
+                        <script type="text/javascript">
+                        $(document).ready(function () {
+                        $('.select2').select2();
+                        $("#ddCountry").val(@Model._User.CountryId).trigger('change');
+                        $("#ddNationality").val(@Model._User.Nationality).trigger('change');
+                        $("#ddBranch").val(@Model._User.BranchId).trigger('change');     
+                        $("#ddPosition").val(@Model._User.PositionId).trigger('change');
+                        $("#ddAuth").val(@Model._User.AuthLevelRefId).trigger('change');
+                        })
+                         </script>
+                       }
+
+                   }else{
+ 
+                            
+                    <div class="col">
+                   <div class="form-group">
+                    <label>Branch</label>
+                    <select name="ddBranch" id="ddBranch" class="form-control select2" style="width: 100%;">
+                 
+    
+                    </select>
+                  </div>
+                    <div class="form-group">
+                    <label>Title</label>
+                    <select name="ddTitle" id="ddTitle" class="form-control select2" style="width: 100%;">
+                       <option value="Mr.">Mr.</option>
+                       <option value="Ms.">Ms.</option>
+                    
+    
+                    </select>
+                  </div>
+                   <div class="form-group">
+                    <label for="firstname">First Name</label>
+                    <input type="text" class="form-control" name="firstname" id="firstname" placeholder="Enter First Name" value="" />
+                  </div>
+               
+                   <div class="form-group">
+                    <label for="lastname">Last Name</label>
+                    <input type="text" class="form-control" name="lastname" id="lastname" placeholder="Enter Last Name" value="" />
+                  </div>
+                  <div class="form-group">
+                                <label for="mon=bile">Birthday</label>
+                                
+                     <div class="input-group date" id="reservationdate" data-target-input="nearest">
+                        <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate" id="birthday" name="birthday"/>
+                        <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
+                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                        </div>
+                    </div>
+
+                    </div>
+
+                   <div class="form-group">
+                    <label for="mon=bile">Email</label>
+                    <input type="text" class="form-control" name="email" id="email" placeholder="Enter Email" value="" />
+                    <span id="emailErrorMessage" class="error" ></span>
+                  </div>
+                   <div class="form-group">
+                    <label for="mon=bile">Mobile</label>
+                    <input type="text" class="form-control" name="mobile" id="mobile" placeholder="Enter Mobile" value="" />
+                  </div>
+                  <div class="form-group">
+                    <label for="tel">Tel</label>
+                    <input type="text" class="form-control" name="tel" id="tel" placeholder="Enter Telphone" value="" />
+                  </div>
+                  <div class="form-group">
+                    <label>Nationality</label>
+                    <select name="ddNationality" id="ddNationality" class="form-control select2" style="width: 100%;">
+                 
+    
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Country</label>
+                    <select name="ddCountry" id="ddCountry" class="form-control select2" style="width: 100%;">
+    
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="companyname">City</label>
+                    <input type="text" class="form-control" name="city" id="city" placeholder="Enter city" value="" />
+                  </div>
+                  
+                  <div class="form-group">
+                    <label>Postion</label>
+                    <select name="ddPosition" id="ddPosition" class="form-control select2" style="width: 100%;">
+                 
+    
+                    </select>
+                  </div>
+                   <div class="form-group" id="passwordHolder">
+                    <label for="lat">Password</label>
+                    <input type="password" class="form-control" name="password" id="password" placeholder="Enter password" value=""/>
+                  </div>
+                  <div id="pswd_info" class="pswd_infoCss">
+                              <h4>Password requirements:</h4>
+                              <ul>
+                                  <li id="letter" class="invalid">At least <strong>one letter</strong></li>
+                                  <li id="capital" class="invalid">At least <strong>one capital letter</strong></li>
+                                  <li id="number" class="invalid">At least <strong>one number</strong></li>
+                                  <li id="length" class="invalid">Be at least <strong>8 characters</strong></li>
+                                  <li id="Symbol" class="invalid">Be at least one <strong>Symbol (~!#$%^&^&)</strong></li>
+                              </ul>
+                          </div>
+                  <div class="form-group">
+                    <label for="long">Confirm Password</label>
+                    <input type="password" class="form-control" name="password1" id="password1" placeholder="Enter confirm password" value=""/>
+                  </div>
+                 </div>
+
+                    <div class="form-group">
+                        <label for="logo">Picture</label>
+                        <div class="input-group">
+                          <div class="custom-file">
+                            <input type="file" class="custom-file-input" id="logoFile">
+                            <label class="custom-file-label" for="exampleInputFile" id="logoFile">Choose file</label>
+                          </div>
+                            <div class="input-group-append">
+                            <div class="btn btn-block btn-info remove" id="UploadLogobtn">Upload</div>
+                             <div class="btn btn-warning remove" id="RemoveLogobtn" >Remove</div>
+                          </div>
+                        </div>
+                    </div>
+                    <div id="pictureHolder">
+                      <a href="" ></a>
+                      <span id="uploadError" class="errorMessage" ></span>
+                      <progress id="fileProgress" style="display: none"></progress>
+                      <span id="lblMessage" style="color: Green"></span>
+                    </div>
+
+                     <input type="hidden" id="uploadedfile" name="uploadedfile" value=""/>
+                   
+                     <select name="ddAuth" id="ddAuth" class="form-control " style="width: 100%;">
+                       <option value="">Select The Role</option>
+                      @if (@Model.CompanyId == 2)
+                                    {
+                       <option value="1">Administrator</option>
+                       <option value="2">Techniction </option>
+                       <option value="3">Manager </option>
+                                        <option value="6">Support </option>
+                                    }else{
+                        <option value="4">Client Manager </option>
+                                        <option value="5">Client User </option>
+                                        <option value="7">Supervisor </option>
+                    
+                                    }
+    
+                    </select>
+
+                     
+
+                   @section Scripts{
+                        <script type="text/javascript">
+                        $(document).ready(function () {
+                        $('.select2').select2();
+                       
+                        })
+                         </script>
+                       }
+
+                      }
+                     
+                 <input type="hidden" id="companyNamefield" name="companyNamefield" value="@Model.CompanyName"/>
+                 <input type="hidden" id="Smode" name="Smode" value="@Model.PageActionMode"/>
+                  <input type="hidden" id="hdCompanyId" name="hdCompanyId" value="@Model.CompanyId"/>
+                     </form>
+               
+            
+                      
+
+          
+                
+         </div>
+
+            
+ 
+            <!-- /.row -->
+        <div class="dropdown-divider" ></div>
+            
+         <div class="row" style="float: right;"> 
+                       <div class="col">
+              <div style="padding: 20px;float:left">
+            <a href='Users?companyid=@Model.CompanyId&companyName=@Model.CompanyName' class="btn btn-block btn-default btn-lg" style="width: 200px;">Cancel</a>
+
+             </div>
+
+           <div style="padding: 20px;float:left">
+            <button type="button" id="SaveUser" class="btn btn-block btn-info btn-lg" style="width: 200px;">Save</button>
+
+             </div>
+             </div>
+             </div>
+              <!-- /.col -->
+            </div>
+            <!-- /.row -->
+          </div>
+          <!-- /.card-body -->
+         
+        </div>
+        <!-- /.card -->
+
+
+          <input type="hidden" id="APIURI" name="APIURI" value="@Model.apiurl"/>
+          <input type="hidden" id="uMode" name="uMode" value="@Model.editMode"/>
+        </section>
+        <!-- /.content -->
+
+        </div>
+
+            <!-- jQuery -->
+            <script src="plugins/jquery/jquery.min.js"></script>
+            <!-- Bootstrap 4 -->
+            <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <!-- Tempusdominus Bootstrap 4 -->
+            <!-- Select2 -->
+            <script src="plugins/select2/js/select2.full.min.js"></script>
+          <!-- InputMask -->
+        <script src="plugins/moment/moment.min.js"></script>
+        <script src="plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+        <!-- date-range-picker -->
+<script src="plugins/daterangepicker/daterangepicker.js"></script>
+            <script src="~/js/Users/ManageUsers.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
+
+            <script src="plugins/jquery-validation/jquery.validate.min.js"></script>
+            <script src="plugins/jquery-validation/additional-methods.min.js"></script>
+ 
+           

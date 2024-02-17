@@ -1,0 +1,475 @@
+﻿@using Microsoft.AspNetCore.Http
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AL Bayader Service</title>
+
+
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="plugins/fontawesome-free/css/all.min.css" />
+    <script src="https://kit.fontawesome.com/54a6e66874.js" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+
+    <!-- Select2 -->
+    <link rel="stylesheet" href="plugins/select2/css/select2.min.css">
+    <link rel="stylesheet" href="plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+
+
+    <!-- Theme style -->
+
+    <link rel="stylesheet" href="css/adminlte.css?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")" />
+    <link rel="stylesheet" href="css/site.css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.css" />
+
+    <link rel="icon" type="image/png" href="images/b-logo.png"/>
+</head>
+<body class="sidebar-mini">
+    <div class="wrapper">
+        <header>
+
+            <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+                <!-- Left navbar links -->
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" data-widget="pushmenu" href="#" role="button">
+                            <i class="fas fa-bars"></i>
+                        </a>
+                    </li>
+
+                    <img src="images/logo-albyader.png" style="width: 60%" />
+
+                </ul>
+
+                <!-- Right navbar links -->
+                <ul class="navbar-nav ml-auto">
+                    <!-- Notifications Dropdown Menu -->
+
+                    <li class="nav-item">
+                        <a class="nav-link" data-widget="fullscreen" href="#" role="button">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                        </a>
+                    </li>
+                   
+
+
+                    <li class="nav-item">
+                        <div class="user-panel">
+                            <div class="image">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-default dropdown-toggle dropdown-icon" data-toggle="dropdown">
+
+                                        @if (!string.IsNullOrEmpty(@Context.Session.GetString("PictureFileName")))
+                                        {
+                                            <img class="img-circle elevation-2"
+                                             src="@Context.Session.GetString("uploadurl")@Context.Session.GetString("PictureFileName")"
+                                             style="width: 40px;height: 40px;"
+                                             alt="User Avatar" />
+                                        }
+                                        else
+                                        {
+                                            <img class="img-circle elevation-2"
+                                             src="~/images//user.png"
+                                             style="width: 40px;height: 40px;"
+                                             alt="User Avatar" />
+
+                                        }
+
+                                    </button>
+                                    <div class="dropdown-menu" style="border-top:0px;">
+                                        <div style="padding:10px;">Hi  @Context.Session.GetString("FullName")</div>
+                                        <div class="dropdown-divider" style="padding: 0;margin: 0;"></div>
+                                        <a class="dropdown-item" href="ChangePassword">
+                                            <i class="fa-solid fa-key"></i>  Change Password
+                                        </a>
+                                        <a class="dropdown-item" href="profile">
+                                            <i class="fas fa-user"></i>  Profile
+                                        </a>
+                                        <a class="dropdown-item" href="logout">
+                                            <i class="fa-solid fa-right-from-bracket"></i>  logOut
+                                        </a>
+                                    </div>
+                                </div>
+
+
+
+
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+            <!-- /.navbar -->
+            <!-- Main Sidebar Container -->
+            <aside class="main-sidebar sidebar-dark-primary elevation-4">
+                <!-- Brand Logo -->
+                <a href="Dashboard" class="brand-link">
+                    <img src="images/b.png" alt="Al Bayader" class="brand-image img-circle elevation-3" style="opacity: .8">
+                    <span class="brand-text font-weight-light">Service System</span>
+                </a>
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <!-- Sidebar user (optional) -->
+                    <!-- Sidebar Menu -->
+                    <nav class="mt-2">
+                        <ul class="nav nav-pills nav-sidebar flex-column"
+                            data-widget="treeview"
+                            role="menu"
+                            data-accordion="false">
+                            <!-- Add icons to the links using the .nav-icon class
+                             with font-awesome or any other icon font library -->
+                            <li class="nav-item">
+                                <a href="Dashboard" class="nav-link" id="dashboardMenu">
+                                    <i class="nav-icon fas fa-tachometer-alt"></i>
+                                    <p style="padding-left: 7px;">
+                                        Dashboard
+
+                                    </p>
+                                </a>
+
+                            </li>
+                             <li class="nav-item">
+                                <a href="Calendar" class="nav-link" id="calenderMenu"">
+                                    <i class="nav-icon far fa-calendar-alt"></i>
+                                    <p style="padding-left: 7px;">
+                                        Calender
+
+                                    </p>
+                                </a>
+
+                            </li>
+
+
+
+
+                            @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager" || @Context.Session.GetString("Role").ToLower() == "technicion")
+                            {
+
+
+                                <li class="nav-item">
+                                    <a href="#" class="nav-link" id="serviceStartMenu">
+                                        <i class="fa-solid fa-play"></i>
+                                        <p style="padding-left: 15px;">
+                                           Start Services
+                                            <i class="fas fa-angle-left right"></i>
+
+                                        </p>
+                                    </a>
+
+                                    <ul class="nav nav-treeview" style="padding-left: 10px;">
+                                        <li class="nav-item">
+                                            <a href="preventiveStart?serviceType=preventive&companyId=0" class="nav-link" id="startPreveMenu">
+                                                <i class="fa-solid fa-hands-holding-circle"></i>
+                                                <p>Start Preventive </p>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="preventiveStart?serviceType=corrective&companyId=0" class="nav-link" id="startcorrectMenu">
+                                                <i class="fas fa-wrench"></i>
+                                                <p>Start Corrective</p>
+                                            </a>
+                                        </li>
+
+                                    </ul>
+                                </li>
+                               
+                                 <li class="nav-item">
+                                    <a href="#" class="nav-link" id="servcieMenu">
+                                        <i class="fa-solid fa-hands-holding"></i>
+                                        <p style="padding-left: 15px;">
+                                            Services
+                                            <i class="fas fa-angle-left right"></i>
+
+                                        </p>
+                                    </a>
+
+                                    <ul class="nav nav-treeview" style="padding-left: 10px;">
+                                       
+
+                                        <li class="nav-item" id="newMenu">
+                                            <a href="newService" class="nav-link">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                                <p>new  </p>
+                                            </a>
+                                        </li>
+
+                                        <li class="nav-item" id=draftMenu>
+                                            <a href="draftService" class="nav-link">
+                                                <i class="fa-solid fa-pen-nib"></i>
+                                                <p>Draft  </p>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item" id="waitMenu">
+                                            <a href="waitingService" class="nav-link">
+                                                <i class="fa-solid fa-signature"></i>
+                                                <p>Waiting for Signature  </p>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item" id="waitMenu">
+                                            <a href="publish" class="nav-link">
+                                                <i class="fa-regular fa-paper-plane"></i>
+                                                <p>Unpublished  </p>
+                                            </a>
+                                        </li>
+
+                                    </ul>
+                                </li>
+                                 
+
+                            }
+                             @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager" || @Context.Session.GetString("Role").ToLower() == "client manager")
+                            {
+                                <li class="nav-item">
+                                    <a href="quote" class="nav-link" id=QuoteMenu>
+                                        <i class="fa-solid fa-file-lines"></i>
+                                        <p style="padding-left: 10px;">
+                                            Quotations
+                                        </p>
+                                    </a>
+
+                                </li>
+                            }
+
+                            
+                            @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager" || @Context.Session.GetString("Role").ToLower() == "client manager")
+                            {
+                                <li class="nav-item">
+                                    <a href="Reports" class="nav-link" id="reportMenu">
+                                        <i class="fa-solid fa-chart-pie"></i>
+                                        <p style="padding-left: 10px;">
+                                            Reports
+                                        </p>
+                                    </a>
+
+                                </li>
+                               
+                            }
+
+                                @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager" || @Context.Session.GetString("Role").ToLower() == "client manager")
+                                {
+                                <li class="nav-item">
+                                    <a href="equipmentHistory" class="nav-link" id="HistroyMenu">
+                                        <i class="fa-solid fa-qrcode"></i>
+                                        <p style="padding-left: 10px;">
+                                            Get Equipment History
+                                        </p>
+                                    </a>
+
+                                </li>
+
+                                }
+                             @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager")
+                            {
+                                <li class="nav-item">
+                                    <a href="Company" class="nav-link" id="clientMenu">
+                                        <i class="nav-icon fa-solid fa-handshake"></i>
+                                        <p style="padding-left: 10px;">
+                                            Clients
+                                        </p>
+                                    </a>
+
+                                </li>
+                            
+                          }
+                            @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager" || @Context.Session.GetString("Role").ToLower() == "client manager" || @Context.Session.GetString("Role").ToLower() == "support"|| @Context.Session.GetString("Role").ToLower() == "supervisor")
+                            {
+                            <li class="nav-item">
+                                <a href="tickets" class="nav-link" id="TicketsMenu">
+                                    <i class="fa-sharp fa-solid fa-comment"></i>
+                                    <p style="padding-left: 10px;">
+                                        Tickets
+                                    </p>
+                                </a>
+
+                            </li>
+                            }
+                          
+                           @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager")
+                            {
+                             
+
+                            <li class="nav-item">
+                                    <a href="#" class="nav-link" id="settingMenu">
+                                       <i class="nav-icon fas fa-gear"></i>
+                                        <p style="padding-left: 15px;">
+                                             Settings
+                                               <i class="fas fa-angle-left right"></i>
+
+                                        </p>
+                                    </a>
+
+                                    <ul class="nav nav-treeview" style="padding-left: 10px;">
+                                        <li class="nav-item">
+                                            <a href="materials" class="nav-link" id="materialMenu">
+                                                <i class="fa-solid fa-boxes-stacked"></i>
+                                                <p>Material </p>
+                                            </a>
+                                        </li>
+                                         <li class="nav-item">
+                                            <a href="Equipments" class="nav-link" id="EquipmentMenu">
+                                               <i class="fa-solid fa-radiation"></i>
+                                                <p>Equipment </p>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="qrcode" class="nav-link" id="EquipmentqrcodeMenu">
+                                                <i class="fa-solid fa-qrcode"></i>
+                                                <p>Equipment QR code</p>
+                                            </a>
+                                        </li>
+                                         <li class="nav-item">
+                                            <a href="event" class="nav-link" id="materialMenu">
+                                               <i class="fa-solid fa-calendar-check"></i>
+                                                <p>Events </p>
+                                            </a>
+                                        </li>
+                                        </ul>
+                                    </li>
+                                    
+                            
+                            }
+                            @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "CMSAdmin" )
+                            {
+
+
+                            <li class="nav-item">
+                                <a href="#" class="nav-link" id="CMS">
+                                        <i class="fa-solid fa-file-lines"></i>
+                                    <p style="padding-left: 15px;">
+                                       Web CMS
+                                        <i class="fas fa-angle-left right"></i>
+
+                                    </p>
+                                </a>
+
+                                <ul class="nav nav-treeview" style="padding-left: 10px;">
+                                    <li class="nav-item">
+                                        <a href="category" class="nav-link" id="productcategory">
+                                                <i class="fa-solid fa-layer-group"></i>
+                                            <p>Product Categories </p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="products" class="nav-link" id="products">
+                                                <i class="fa-brands fa-product-hunt"></i>
+                                            <p>Products</p>
+                                        </a>
+                                    </li>
+                                        <li class="nav-item">
+                                            <a href="SparePartCategory" class="nav-link" id="SparePartCategory">
+                                                <i class="fa-solid fa-layer-group"></i>
+                                                <p>Sparepart Category</p>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="SpareParts" class="nav-link" id="spareparts">
+                                                <i class="fa-solid fa-plug-circle-bolt"></i>
+                                                <p>Spareparts</p>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="serviceCategory" class="nav-link" id="serviceCategory">
+                                                <i class="fa-solid fa-layer-group"></i>
+                                                <p>Service Category</p>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item" >
+                                            <a href="offerService" class="nav-link" id="offerService">
+                                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                                            <p>Services  </p>
+                                        </a>
+                                    </li>
+
+                                    <li class="nav-item" >
+                                            <a href="supplier" class="nav-link" id="supplier">
+                                                <i class="fa-solid fa-truck-field"></i>
+                                            <p>Suppliers  </p>
+                                        </a>
+                                    </li>
+
+                                        <li class="nav-item">
+                                            <a href="Partner" class="nav-link" id="supplier">
+                                                <i class="fa-solid fa-handshake"></i>
+                                                <p>Partner  </p>
+                                            </a>
+                                        </li>
+
+                                        <li class="nav-item" >
+                                            <a href="mainScroll" class="nav-link" id="mainScroll">
+                                                <i class="fa-solid fa-images"></i>
+                                            <p>main Page Scroll  </p>
+                                        </a>
+                                    </li>
+                                        <li class="nav-item">
+                                            <a href="news" class="nav-link" id="news">
+                                                <i class="fa-regular fa-newspaper"></i>
+                                                <p>News  </p>
+                                            </a>
+                                        </li>
+                                </ul>
+                            </li>
+
+                         
+
+
+
+
+                            }
+
+
+                            
+
+                        </ul>
+                    </nav>
+                    <!-- /.sidebar-menu -->
+                </div>
+                <!-- /.sidebar -->
+            </aside>
+
+        </header>
+
+
+        <div class="">
+            <main role="main" class="">
+                @RenderBody()
+            </main>
+        </div>
+
+
+
+
+        <footer class="border-top footer text-muted main-footer no-print">
+
+            <div class="float-right d-none d-sm-block"><b>Version</b> 1.1.0</div>
+            <strong>
+                Copyright &copy; 2024
+                <a href="#">Al Bayader</a>.
+            </strong>
+            All rights reserved.
+        </footer>
+
+    </div>
+
+    <input type="hidden" id="utoken" name="utoken" value="@Context.Session.GetString("token")" />
+
+    <script src="plugins/jquery-validation/jquery.validate.min.js"></script>
+    <script src="plugins/jquery-validation/additional-methods.min.js"></script>
+    <!-- AdminLTE App -->
+    <script src="js/adminlte.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+    <script src="js/general.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
+
+</body>
+</html>
+
+@RenderSection("Scripts", required: false)

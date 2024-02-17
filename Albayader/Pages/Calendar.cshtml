@@ -1,0 +1,107 @@
+﻿@page
+@model AlbayaderWeb.Pages.Shared.CalenderModel
+@{
+    ViewData["Title"] = "Calendar";
+}
+
+
+<!-- fullCalendar -->
+  <link rel="stylesheet" href="../plugins/fullcalendar/main.css">
+<div class="content-wrapper">
+<section class="content-header">
+                <div class="container-fluid">
+                    <div class="row mb-2">
+                        <div class="col-sm-6">
+                            <ol class="breadcrumb float-sm-left">
+                                <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
+                                <li class="breadcrumb-item active">Calendar</li>
+                            </ol>
+                        </div>
+
+                    </div>
+                    
+
+
+                </div>
+                <!-- /.container-fluid -->
+            </section>
+
+              <!-- Main content -->
+        <section class="content">
+ <div class="row">
+         
+
+          <!-- /.col -->
+          <div class="col-md-12">
+            <div class="card card-primary">
+              <div class="card-body p-0">
+                <!-- THE CALENDAR -->
+                <div id="calendar"></div>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+
+
+
+            <!-- /.row -->
+          </div>
+          <!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+
+        </div>
+
+
+        <!-- /.modal -->
+        <div class="modal fade" id="modal-view">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h4 class="modal-title">Event Detials</h4>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+          
+
+                <ul class="list-group list-group-flush" id="EventDetails">
+                
+               
+                </ul>
+
+            </div>
+           
+              <div class="modal-footer justify-content-between">
+              <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+      
+           
+          </div>
+          <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+      </div>
+
+            <input type="hidden" id="APIURI" name="APIURI" value="@Model.apiurl" />
+    <input type="hidden" id="Uploadlocation" name="Uploadlocation" value="@Model.uploadurl" />
+
+         <!-- jQuery -->
+            <script src="plugins/jquery/jquery.min.js"></script>
+            <!-- Bootstrap 4 -->
+            <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script src="~/js/Calendar/Calendar.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
+        <script src="plugins/jquery-ui/jquery-ui.min.js"></script>
+        <!-- fullCalendar 2.2.5 -->
+<script src="plugins/moment/moment.min.js"></script>
+<script src="plugins/fullcalendar/main.js"></script>
+
+<style>
+.fc-event-title fc-sticky {
+    white-space: nowrap;
+}
+</style>

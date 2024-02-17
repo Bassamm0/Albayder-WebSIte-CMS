@@ -1,0 +1,254 @@
+﻿@page
+@model AlbayaderWeb.Pages.ManageProductModel
+@{
+    ViewData["Title"] = "Manage Product";
+}
+<link rel="stylesheet" href="plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+<div class="content-wrapper">
+
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-left">
+                        <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
+                        <li class="breadcrumb-item "><a href="Products">Product</a></li>
+                        <li class="breadcrumb-item active" id="currentLable">@Model.pageTitle </li>
+                    </ol>
+                </div>
+
+            </div>
+
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+
+
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="card card-default">
+                <div class="card-header">
+                    <h3 class="card-title">Product form</h3>
+
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+
+                    </div>
+                </div>
+                <!-- /.card-header -->
+                <div class="card-body">
+                    <div class="row">
+                        <form id="ProductForm" method="post" style="width:90%;">
+                            @if (Model.editMode)
+                            {
+
+                                <div class="col">
+                                    <div class="form-group">
+                                        <label for="companyname">Product Name</label>
+                                        <input type="text" class="form-control" name="productName" id="productName" placeholder="Enter Product Name" value="@Model._Product.productName" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="companyname">Product Code</label>
+                                        <input type="text" class="form-control" name="productCode" id="productCode" placeholder="Enter Product Code" value="@Model._Product.productCode" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="long">Price</label>
+                                        <input type="text" class="form-control" name="Price" id="Price" placeholder="Enter Price" value="@Model._Product.Price" />
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+
+                                           <label>Category </label>
+                                            <select name="ddcategory" id="ddcategory" class="form-control select2" style="width: 100%;">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+
+                                            <label>Sub Category </label>
+                                            <select name="ddsubcategory" id="ddsubcategory" class="form-control select2" style="width: 100%;">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+
+                                            <label>Supplier </label>
+                                            <select name="ddsupplier" id="ddsupplier" class="form-control select2" style="width: 100%;">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail1">Product Brief</label>
+                                            <textarea class="form-control" id="txtbrief" name="txtbrief" rows="3" maxlength="150">@if (!String.IsNullOrEmpty(@Model._Product.brief))
+                                                {
+                                                    @Model._Product.brief
+                                                }</textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail1">Product Description</label>
+                                            <textarea class="form-control" id="productDescription" name="productDescription" rows="3" maxlength="200">
+@Model._Product.productDescription.Trim()
+                                        </textarea>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+                                <input type="hidden" id="hdproductId" name="hdproductId" value="@Model._Product.productId" />
+                                @section Scripts{
+                                <script type="text/javascript">
+                                    $(document).ready(function () {
+
+                                        $('#ddcategory').val(@Model._Product.productCategoryId).trigger('change');
+                                        
+                                        $('#ddsupplier').val(@Model._Product.supplierId).trigger('change');
+                                       
+                                        $('#ddsubcategory').val(@Model._Product.ProductSubcategoryId).trigger('change');
+
+                                    
+                                    })
+                                </script>
+                            }
+
+
+                            }
+                            else
+                            {
+
+
+                                <div class="col">
+                                    <div class="form-group">
+                                        <label for="companyname">Product Name</label>
+                                        <input type="text" class="form-control" name="productName" id="productName" placeholder="Enter Product Name" />
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        <label for="companyname">Product Code</label>
+                                        <input type="text" class="form-control" name="productCode" id="productCode" placeholder="Enter Product Code"  />
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        <label for="long">Price</label>
+                                        <input type="text" class="form-control" name="Price" id="Price" placeholder="Enter Price" />
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+
+                                            <label>Category </label>
+                                            <select name="ddcategory" id="ddcategory" class="form-control select2" style="width: 100%;">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+
+                                            <label>Sub Category </label>
+                                            <select name="ddsubcategory" id="ddsubcategory" class="form-control select2" style="width: 100%;">
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+
+                                            <label>Supplier </label>
+                                            <select name="ddsupplier" id="ddsupplier" class="form-control select2" style="width: 100%;">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail1">Product Brief</label>
+                                            <textarea class="form-control" id="txtbrief" name="txtbrief" rows="3" maxlength="150"></textarea>
+
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail1">Product Description</label>
+                                            <textarea class="form-control" id="productDescription" name="productDescription" rows="3" maxlength="200"></textarea>
+                                      
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            }
+
+
+                            <input type="hidden" id="APIURI" name="APIURI" value="@Model.apiurl" />
+                            <input type="hidden" id="Smode" name="Smode" value="@Model.PageActionMode" />
+                        </form>
+
+                    </div>
+
+
+
+
+                    <!-- /.row -->
+                    <div class="dropdown-divider"></div>
+
+                    <div class="row" style="float: right;">
+                        <div class="col">
+                            <div style="padding: 20px;float:left">
+                                <a href='products' class="btn btn-block btn-default btn-lg" style="width: 200px;">Cancel</a>
+
+                            </div>
+
+                            <div style="padding: 20px;float:left">
+                                <button type="button" id="SaveProduct" class="btn btn-block btn-info btn-lg" style="width: 200px;">Save</button>
+
+                            </div>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+                </div>
+                <!-- /.card-body -->
+
+            </div>
+            <!-- /.card -->
+
+
+        </div>
+    </section>
+    <!-- /.content -->
+
+</div>
+<!-- summernote -->
+<link rel="stylesheet" href="plugins/summernote/summernote-bs4.min.css">
+
+<!-- jQuery -->
+<script src="plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 4 -->
+<script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Tempusdominus Bootstrap 4 -->
+<!-- Select2 -->
+<script src="plugins/select2/js/select2.full.min.js"></script>
+<!-- InputMask -->
+<script src="plugins/moment/moment.min.js"></script>
+<script src="plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+<!-- date-range-picker -->
+    <!-- Select2 -->
+    <script src="plugins/select2/js/select2.full.min.js"></script>
+<script src="~/js/Products/ManageProduct.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
+
+<!-- Summernote -->
+<script src="plugins/summernote/summernote-bs4.min.js"></script>
+<script src="plugins/jquery-validation/jquery.validate.min.js"></script>
+<script src="plugins/jquery-validation/additional-methods.min.js"></script>

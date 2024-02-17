@@ -1,0 +1,552 @@
+﻿@page
+@model AlbayaderWeb.Pages.ticketsModel
+@{
+    ViewData["Title"] = "Tickets";
+}
+
+
+<!-- daterange picker -->
+<link rel="stylesheet" href="plugins/daterangepicker/daterangepicker.css">
+<!-- Tempusdominus Bootstrap 4 -->
+<link rel="stylesheet" href="plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+
+<!-- DataTables -->
+<link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+<link rel="stylesheet" href="css/adminlte.css?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")" />
+
+<div class="content-wrapper">
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-left">
+                        <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Tickets</li>
+                    </ol>
+                </div>
+                <div class="col-sm-6">
+                   <div style="float:right;;" >
+                  <ol class="breadcrumb float-sm-right">
+                        <a href="request" class="btn btn-info" style="width:200px;">
+                            <i class="fa fa-headset"></i>    Submit A Ticket
+                        </a>
+                    </ol>
+                </div>
+                    @if (@Model.role.ToLower() == "administrator" || @Model.role.ToLower() == "manager" || @Model.role.ToLower() == "support" )
+                            {
+                <div style="float:right; padding-right:10px">
+                      <ol class="breadcrumb float-sm-right">
+                        <a href="requestforclient" class="btn btn-default" style="width:300px;">
+                            <i class="fa fa-headset"></i>    Submit A Ticket For Client
+                        </a>
+                    </ol>
+                    
+                </div>
+                         }
+                </div>
+              
+            </div>
+
+
+
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+
+        <div class="container-fluid">
+
+
+            <div class="card card-default">
+
+                <!-- /.card-header -->
+                <div class="card-body">
+
+
+
+                    <div class="col-md-12">
+
+                        <form id="FilterDate" name="FilterDate" method="post">
+
+
+
+                            <div class="row">
+
+                                <div class="col">
+                                    <div class="form-group">
+                                      
+                                        <div class="input-group date" id="startDateHolder" data-target-input="nearest">
+                                            <input type="text" class="form-control datetimepicker-input"
+                                                   data-target="#startDate" id="startDate" name="startDate" placeholder="Select Start Date" value="@Model.storeStartDate" />
+                                            <div class="input-group-append" data-target="#startDate" data-toggle="datetimepicker">
+                                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+
+
+                                </div>
+                                <div class="col">
+                                    <div class="form-group">
+                                  
+                                     <div class="input-group date" id="EndDateHolder" data-target-input="nearest">
+                                        <input type="text" class="form-control datetimepicker-input" data-target="#endDate"
+                                        id="endDate" name="endDate" placeholder="Select End Date" value="@Model.storeEndDate" />
+                                        <div class="input-group-append" data-target="#endDate" data-toggle="datetimepicker">
+                                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+                                </div>
+                                <div class="" style="width:165px;">
+                                    <div style="float:left;padding-right:10px;">
+                                        <button type="button" class="btn btn-block btn-info" id="DateSearch">Apply</button>
+
+                                    </div>
+
+                                    <div style="float:left;">
+                                        <button type="button" class="btn btn-block btn-default" id="DateReset">Reset</button>
+
+                                    </div>
+                                </div>
+
+                               
+                                <div class="col">
+                                    <div class="form-group">
+                                        <a href="ticketclosed" class="btn btn-block btn-success" style="width: 160px;float: right;">Closed</a>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <input type="hidden" id="actionType" name="actionType" />
+                        </form>
+
+
+                        <div class="dropdown-divider"></div>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col">
+
+                                    <div class="card-body">
+                                        <table id="DrasftTbl" class="table table-bordered table-striped">
+                                            <thead>
+                                                <tr>
+                                                    <th>Ref.</th>
+                                                    <th>Subject</th>
+                                                     @if (Model.CompanyId == "2"){
+                                                    <th>Client</th>
+                                                     }
+                                                    <th>Branch</th>
+                                                    <th>Severity</th>
+
+                                                    <th>Created On</th>
+                                                    <th>Created By</th>
+                                                  @*  <th>Last Activity</th>*@
+                                                    <th>Assigned</th>
+                                                    <th>Service</th>
+                                                    <th>Status</th>
+                                                     @if (Model.CompanyId == "2")
+                                                        {
+                                                    <th>Action</th>
+                                                        }
+
+                                                </tr>
+                                            </thead>
+                                            <tbody id="TabelData">
+
+                                                @if(Model.tickets!=null)
+                                                {
+
+                                                    @foreach(var item in Model.tickets){
+                                                         <tr>
+                                                                <td>@item.ticketId</td>
+                                                            <td>
+                                                                <a href="ticketdetails?ticketId=@item.ticketId">
+                                                                    @item.subject
+                                                                </a></td>
+                                                                 @if (Model.CompanyId == "2"){
+                                                                <td>@item.CompanyName</td>
+                                                                 }
+                                                                <td>@item.BranchName</td>
+                                                                <td>@item.severityName</td>
+                                                                <td>@item.creationDate</td>
+                                                                <td>
+                                                                @if(!String.IsNullOrEmpty(@item.onBehafName.Trim()))
+                                                                {
+                                                                    @item.onBehafName
+                                                                   
+                                                                    <b>On behalf: @item.CreatorName </b>
+                                                                }else{
+                                                                    @item.CreatorName
+                                                                }
+                                                                </td>
+                                                                @* <td>@item.StatusDate</td>*@
+                                                                    @if (Model.CompanyId == "2"){
+                                                                         @if(   !String.IsNullOrEmpty(@item.AssignedUser.Trim())){
+                                                                              <td> @item.AssignedUser </td>
+                                                                         }else{
+                                                                              <td>Not Assigned </td>
+                                                                         }
+
+                                                                    }
+                                                                
+
+                                                                   @if(item.serviceId!=0){
+                                                                  <td>@item.serviceId
+                                                                    Visit Planned On:@item.VisitPlanedTime
+                                                                  </td>
+                                                                   }else{
+                                                                  <td>No Service</td>
+
+                                                                   }
+                                                               
+
+                                                                @if(@item.ticketStatusId==1){
+                                                                     <td style="text-align:center ;"> <span class="badge badge-purple" >@item.StatusName</span> </td>
+                                                                }else if(@item.ticketStatusId==2){
+                                                                     <td style="text-align:center ;"> <span class="badge badge-Lightblue" >@item.StatusName</span> </td>
+                                                                }else if(@item.ticketStatusId==3){
+                                                                     <td style="text-align:center ;"> <span class="badge badge-warning" >@item.StatusName</span> </td>
+                                                                }else if(@item.ticketStatusId==4){
+                                                            <td style="text-align:center ;"> <span class="badge badge-dark">@item.StatusName</span> </td>
+                                                                }else if(@item.ticketStatusId==5){
+                                                            <td style="text-align:center ;"> <span class="badge badge-danger">@item.StatusName</span> </td>
+                                                                }else if(@item.ticketStatusId==6){
+                                                                     <td style="text-align:center ;"> <span class="badge badge-orang" >@item.StatusName</span> </td>
+                                                            }
+                                                            else if (@item.ticketStatusId == 8)
+                                                            {
+                                                                <td style="text-align:center ;"> <span class="badge badge-blue">@item.StatusName</span> </td>
+                                                            }
+
+                                                             
+
+                                                                 @if (Model.CompanyId == "2")
+                                                                        {
+                                                                  <td> 
+                                                                    
+                                                                        <div class="dropdown">
+                                                                            <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown"
+                                                                                aria-haspopup="true" aria-expanded="false">
+                                                                               Action
+                                                                            </button>
+                                                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+
+
+                                                                       
+                                                                            <a ticketid="@item.ticketId" class="dropdown-item assginUser" href="#" data-toggle="modal" data-target="#modal-assign">Assgin to</a>
+
+                                                                            <a ticketid="@item.ticketId" class="dropdown-item changeStatus" href="#" data-toggle="modal" data-target="#modal-status">Change Status</a>
+                                                                            @if (item.serviceId == 0)
+                                                                            {
+                                                                                <a ticketid="@item.ticketId" companyId="@item.CompanyId" class="dropdown-item createService" href="#" data-toggle="modal" data-target="#modal-creatService">Create A Service</a>
+
+                                                                            }
+                                                                            <a ticketid="@item.ticketId" class="dropdown-item closeTicket" href="#">Close</a>
+
+                                                                       
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>   
+                                                              }
+                                                            </tr>
+                                                    }
+                                                }
+                                                         
+
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+
+                        <!-- /.row -->
+                    </div>
+                    <!-- /.card-body -->
+
+                </div>
+                <!-- /.card -->
+
+
+            </div>
+
+
+
+            <!-- /.card-body -->
+        </div>
+
+
+
+
+
+
+
+
+        <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+
+    <input type="hidden" id="APIURI" name="APIURI" value="@Model.apiurl" />
+    <input type="hidden" id="Arole" name="Arole" value="@Model.role" />
+</div>
+
+
+
+<div class="modal fade" id="modal-status">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Change the ticket  <span class="statusTicketId"></span>  status </h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label for="exampleInputEmail1">
+                                The ticket <span class="statusTicketId"></span> status will be Change to the selected
+                                status
+                            </label>
+                            <form name="changeStatus" id="changeStatus" enctype="multipart/form-data">
+                                <select name="ddStatus" id="ddStatus" class="form-control select2 " style="width: 100%;">
+                                <option value="">Please Select Status</option>
+                                <option value="1">New</option>
+                                <option value="2">Inprocess</option>
+                                <option value="3">Tch. Waiting</option>
+                                <option value="4">Waiting for Client Res.</option>
+                                <option value="8">Waiting For Offer.</option>
+                                <option value="5">Breach </option>
+                                <option value="6">Onhold</option>
+                          
+
+
+                            </select>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+         
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-default" id="changestatusclose" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-info" id="doChangeStatus" name="doChangeStatus">Change Status</button>
+                    <input type="hidden" name="changeStatusServiceId" id="changeStatusServiceId" />
+                </div>
+            
+
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+
+</div>
+<!-- /.modal -->
+
+
+<div class="modal fade" id="modal-assign">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Assgin to ticket <span id="assginTicketId"></span>  to user </h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <form method="post" id="assignForm" enctype="multipart/form-data">
+                            <label for="exampleInputEmail1">The ticket will be assgin to the selected user</label>
+                            <select name="ddAssgin" id="ddAssgin" class="form-control select2" style="width: 100%;">
+                                <option value="">Please Select User</option>
+                                    @if (Model.ViewUser!=null){
+                                        @foreach (var user in @Model.ViewUser)
+                                        {
+                                            <option value="@user.userId">@user.firstName  @user.lastName</option>
+                                        }
+
+                                    }
+                               
+
+
+                            </select>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-default" data-dismiss="modal" id="assignClose">Close</button>
+                    <button type="button" class="btn btn-info" id="doAssignUser">Assgin</button>
+                    <input type="hidden" id="assginServiceId" name="assginServiceId" />
+                </div>
+            
+
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+    </div>
+
+
+    <div class="modal fade" id="modal-creatService">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Create a Service for Ticket #<span id="assginTicketId"></span> </h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <form method="post" id="creatServiceForm" enctype="multipart/form-data">
+                                <div class="form-group">
+                                    <label for="exampleInputEmail1">Create  service for ticket <span id="createaserviceTicket"></span></label>
+                                    <select name="ddBranch" id="ddBranch" class="form-control select2" style="width: 100%;">
+                                      
+                                      
+
+
+                                    </select>
+                                    </div>
+                                <div class="form-group">
+                                   
+                                    <select name="ddtechnicain" id="ddtechnicain" class="form-control select2" style="width: 100%;">
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                <label>Site Vist Type</label>
+                                <select name="ddVistType" id="ddVistType" class="form-control select2" style="width: 100%;">
+                                    <option value="">Select the vist type</option>
+                                    <option value="1">Planned</option>
+                                    <option value="2">Warranty</option>
+                                    <option value="3">Repairing</option>
+                                    <option value="4">Commissioning and Startup</option>
+                                    <option value="5">Installation</option>
+                                    <option value="6">Site Inspection</option>
+                                    <option value="7">Emergency</option>
+                                    <option value="7">Breakdown Emergency</option>
+
+
+                                </select>
+                            </div>
+                                <div class="form-group">
+                                    <label>Select Visit Time </label>
+                                    <div class="input-group date" id="startDateHolder" data-target-input="nearest">
+                                        <input type="text" class="form-control datetimepicker-input"
+                                               data-target="#VisitDate" id="VisitDate" name="VisitDate" placeholder="Select Visit Time" />
+                                        <div class="input-group-append" data-target="#VisitDate" data-toggle="datetimepicker">
+                                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-default" data-dismiss="modal" id="createserviceClose">Close</button>
+                    <button type="button" class="btn btn-info" id="docreateaservice">create a service</button>
+                    <input type="hidden" id="createServiceId" name="createServiceId" />
+                </div>
+
+
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+      </div>
+                   
+<!-- jQuery -->
+<script src="plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 4 -->
+<script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Tempusdominus Bootstrap 4 -->
+<!-- Select2 -->
+<script src="plugins/select2/js/select2.full.min.js"></script>
+<!-- InputMask -->
+<script src="plugins/moment/moment.min.js"></script>
+<script src="plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+<!-- date-range-picker -->
+<script src="plugins/daterangepicker/daterangepicker.js"></script>
+
+
+
+<!-- dropzonejs -->
+<script src="plugins/dropzone/min/dropzone.min.js"></script>
+<script src="plugins/momentjs/momentjs.js"></script>
+<script src="plugins/momentjs/momentTinezone.js"></script>
+<script src="plugins/momentjs/momentwithdata.js"></script>
+
+<script src="~/js/tickets/tickets.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
+<!-- DataTables  & Plugins -->
+
+<script src="plugins/datatables/jquery.dataTables.min.js" ></script>
+<script src="plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+<script src="plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
+<script src="plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
+<script src="plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+<script src="plugins/datatables-buttons/js/buttons.bootstrap4.min.js"></script>
+<script src="plugins/jszip/jszip.min.js"></script>
+<script src="plugins/pdfmake/pdfmake.min.js"></script>
+<script src="plugins/pdfmake/vfs_fonts.js"></script>
+<script src="plugins/datatables-buttons/js/buttons.html5.min.js"></script>
+<script src="plugins/datatables-buttons/js/buttons.print.min.js"></script>
+<script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
+
+
+
+
+
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/tus-js-client@latest/dist/tus.min.js"></script>
+
+<!-- default icons used in the plugin are from Bootstrap 5.x icon library (which can be enabled by loading CSS below) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.min.css" crossorigin="anonymous">
+
+<!-- piexif.min.js is needed for auto orienting image files OR when restoring exif data in resized images and when you
+wish to resize images before upload. This must be loaded before fileinput.min.js -->
+<script src="https://cdn.jsdelivr.net/gh/kartik-v/bootstrap-fileinput@5.2.5/js/plugins/piexif.min.js" type="text/javascript"></script>
+
+<!-- sortable.min.js is only needed if you wish to sort / rearrange files in initial preview.
+    This must be loaded before fileinput.min.js -->
+<script src="https://cdn.jsdelivr.net/gh/kartik-v/bootstrap-fileinput@5.2.5/js/plugins/sortable.min.js" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+
+
+
+<script src="plugins/jquery-validation/jquery.validate.min.js"></script>
+<script src="plugins/jquery-validation/additional-methods.min.js"></script>

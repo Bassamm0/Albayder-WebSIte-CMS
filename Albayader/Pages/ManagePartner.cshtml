@@ -1,0 +1,206 @@
+﻿@page
+@model AlbayaderWeb.Pages.ManagePartnerModel
+@{
+    ViewData["Title"] = "Manage Partner";
+}
+
+
+<link rel="stylesheet" href="plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+<div class="content-wrapper">
+
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-left">
+                        <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
+                        <li class="breadcrumb-item "><a href="Partner">partner</a></li>
+                        <li class="breadcrumb-item active" id="currentLable">@Model.pageTitle </li>
+                    </ol>
+                </div>
+
+            </div>
+
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+
+
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="card card-default">
+                <div class="card-header">
+                    <h3 class="card-title">Partner form</h3>
+
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+
+                    </div>
+                </div>
+                <!-- /.card-header -->
+                <div class="card-body">
+                    <div class="row">
+                        <form id="PartnerForm" method="post" style="width:90%;">
+                            @if (Model.editMode)
+                            {
+
+                                <div class="col">
+                                    <div class="form-group">
+                                        <label for="companyname">URL</label>
+                                        <input type="text" class="form-control" name="URL" id="URL" placeholder="Enter URL http://wwww.google.com" value="@Model._Partner.URL" />
+                                    </div>
+
+
+                                    <div class="col-md-12">
+                                        <div class="form-group col-md-12">
+                                            <label for="exampleInputFile">Attach </label>
+                                            <div class="input-group " id="uploadBeforeHolder">
+
+                                                <input id="Pictures" name="Pictures" class="file fa-2x fileImage " type="file" multiple="false" style="height:50px;" EquId="1" pictureType="1">
+
+
+
+                                                <div class="fielUploadValidationHolder" id="fielUploadValidationHolder">
+
+
+                                                    <progress id="fileProgress" style="display: none" class="progress"></progress>
+                                                    <span id="lblMessage" class="uploadSccessMessage lblMessage"></span>
+                                                    <span id="uploadError" class="errorMessage uploadError"></span>
+                                                    <div id="thumbHolder" class="thumbHolder">
+                                                    </div>
+                                                    <input type="hidden" id="fileName" name="fileName" value="@Model._Partner.fileName" />
+                                                </div>
+                                                <a href="@(@Model._Partner.fileName==""?"":@Model.uploadurl+@Model._Partner.fileName)" target="_b">@Model._Partner.fileName</a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                   
+
+                                </div>
+
+
+
+                                <input type="hidden" id="hdPartnerId" name="hdPartnerId" value="@Model._Partner.PartnerId" />
+
+                               
+                            }
+                            else
+                            {
+
+
+                                <div class="col">
+                                    <div class="form-group">
+                                        <label for="companyname">URL</label>
+                                        <input type="text" class="form-control" name="URL" id="URL" placeholder="Enter URL  http://wwww.google.com" />
+                                    </div>
+
+
+                                    <div class="col-md-12">
+                                        <div class="form-group col-md-12">
+                                            <label for="exampleInputFile">Attach </label>
+                                            <div class="input-group " id="uploadBeforeHolder">
+
+                                                <input id="Pictures" name="Pictures" class="file fa-2x fileImage " type="file" multiple="false" style="height:50px;" EquId="1" pictureType="1">
+
+
+
+                                                <div class="fielUploadValidationHolder" id="fielUploadValidationHolder">
+
+
+                                                    <progress id="fileProgress" style="display: none" class="progress"></progress>
+                                                    <span id="lblMessage" class="uploadSccessMessage lblMessage"></span>
+                                                    <span id="uploadError" class="errorMessage uploadError"></span>
+                                                    <div id="thumbHolder" class="thumbHolder">
+                                                    </div>
+                                                    <input type="hidden" id="fileName" name="fileName" />
+                                                </div>
+                                                <a href=""></a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                   
+
+                                </div>
+
+
+
+
+
+                            }
+
+                            <input type="hidden" id="Smode" name="Smode" value="@Model.PageActionMode" />
+                        </form>
+
+                    </div>
+
+
+
+
+                    <!-- /.row -->
+                    <div class="dropdown-divider"></div>
+
+                    <div class="row" style="float: right;">
+                        <div class="col">
+                            <div style="padding: 20px;float:left">
+                                <a href='Partner' class="btn btn-block btn-default btn-lg" style="width: 200px;">Cancel</a>
+
+                            </div>
+
+                            <div style="padding: 20px;float:left">
+                                <button type="button" id="SavePartner" class="btn btn-block btn-info btn-lg" style="width: 200px;">Save</button>
+
+                            </div>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+                </div>
+                <!-- /.card-body -->
+
+            </div>
+            <!-- /.card -->
+
+
+        </div>
+    </section>
+    <!-- /.content -->
+
+</div>
+
+<input type="hidden" id="APIURI" name="APIURI" value="@Model.apiurl" />
+<input type="hidden" id="Uploadlocation" name="Uploadlocation" value="@Model.uploadurl" />
+<!-- summernote -->
+<link rel="stylesheet" href="plugins/summernote/summernote-bs4.min.css">
+
+<!-- jQuery -->
+<script src="plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 4 -->
+<script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Tempusdominus Bootstrap 4 -->
+<!-- Select2 -->
+<script src="plugins/select2/js/select2.full.min.js"></script>
+<!-- InputMask -->
+<script src="plugins/moment/moment.min.js"></script>
+<script src="plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+<!-- date-range-picker -->
+
+
+<script src="~/js/Partner/ManagePartner.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
+
+<!-- Summernote -->
+<script src="plugins/summernote/summernote-bs4.min.js"></script>
+<script src="plugins/jquery-validation/jquery.validate.min.js"></script>
+<script src="plugins/jquery-validation/additional-methods.min.js"></script>
+
+
+
+<link rel="stylesheet" type="text/css" href="~/plugins/fileInput/fileinput.css" />
+<script type="text/javascript" src="~/plugins/fileInput/fileinput.js"></script>

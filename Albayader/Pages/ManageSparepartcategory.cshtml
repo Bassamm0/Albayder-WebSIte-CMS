@@ -1,0 +1,210 @@
+﻿@page
+@model AlbayaderWeb.Pages.ManageSparepartcategoryModel
+@{
+
+    ViewData["Title"] = "Manage Sparepart Category";
+}
+
+<link rel="stylesheet" href="plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+<div class="content-wrapper">
+
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-left">
+                        <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
+                        <li class="breadcrumb-item "><a href="SparepartCategory">SparepartCategory</a></li>
+                        <li class="breadcrumb-item active" id="currentLable">@Model.pageTitle </li>
+                    </ol>
+                </div>
+
+            </div>
+
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+
+
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="card card-default">
+                <div class="card-header">
+                    <h3 class="card-title">SparepartCategory form</h3>
+
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+
+                    </div>
+                </div>
+                <!-- /.card-header -->
+                <div class="card-body">
+                    <div class="row">
+                        <form id="SparepartCategoryForm" method="post" style="width:90%;">
+                            @if (Model.editMode)
+                            {
+
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label for="companyname">Sparepart Category Name</label>
+                                        <input type="text" class="form-control" name="SparepartCategoryName" id="SparepartCategoryName" placeholder="Enter Sparepart Category Name" value="@Model._SparepartCategory.SpareparteCategoryName" />
+                                    </div>
+
+                      
+ 
+
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail1">Spare Parts Category Description</label>
+                                        <textarea class="form-control" id="txtdescription" name="txtdescription" rows="3" maxlength="250">@if (!String.IsNullOrEmpty(@Model._SparepartCategory.description))
+                                            {
+                                                @Model._SparepartCategory.description
+                                            }</textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group col-md-12">
+                                        <label for="exampleInputFile">Header (1920 × 467)</label>
+                                        <div class="input-group " id="uploadBeforeHolder">
+
+                                            <input id="Pictures" name="Pictures" class="file fa-2x fileImage " type="file" multiple="false" style="height:50px;" EquId="1" pictureType="1">
+
+
+
+                                            <div class="fielUploadValidationHolder" id="fielUploadValidationHolder">
+
+
+                                                <progress id="fileProgress" style="display: none" class="progress"></progress>
+                                                <span id="lblMessage" class="uploadSccessMessage lblMessage"></span>
+                                                <span id="uploadError" class="errorMessage uploadError"></span>
+                                                <div id="thumbHolder" class="thumbHolder">
+                                                </div>
+                                                <input type="hidden" id="fileName" name="fileName" value="@Model._SparepartCategory.fileName" />
+                                            </div>
+                                            <a href="@Model.uploadurl@Model._SparepartCategory.fileName" target="_b">@Model._SparepartCategory.fileName</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <input type="hidden" id="hdSparepartCategoryId" name="hdSparepartCategoryId" value="@Model._SparepartCategory.SpareparteCategoryId" />
+
+
+                            }
+                            else
+                            {
+
+
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label for="companyname">Sparepart Category Name</label>
+                                        <input type="text" class="form-control" name="SparepartCategoryName" id="SparepartCategoryName" placeholder="Enter Sparepart Category Name" />
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail1">Spare Parts Category Description</label>
+                                        <textarea class="form-control" id="txtdescription" name="txtdescription" rows="3" maxlength="250">@if (!String.IsNullOrEmpty(@Model._SparepartCategory.description))
+                                            {
+                                                @Model._SparepartCategory.description
+                                            }</textarea>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="form-group col-md-12">
+                                        <label for="exampleInputFile">Header (1920 × 467) </label>
+                                        <div class="input-group " id="uploadBeforeHolder">
+
+                                            <input id="Pictures" name="Pictures" class="file fa-2x fileImage " type="file" multiple="false" style="height:50px;" EquId="1" pictureType="1">
+
+
+
+                                            <div class="fielUploadValidationHolder" id="fielUploadValidationHolder">
+
+
+                                                <progress id="fileProgress" style="display: none" class="progress"></progress>
+                                                <span id="lblMessage" class="uploadSccessMessage lblMessage"></span>
+                                                <span id="uploadError" class="errorMessage uploadError"></span>
+                                                <div id="thumbHolder" class="thumbHolder">
+                                                </div>
+                                                <input type="hidden" id="fileName" name="fileName" />
+                                            </div>
+                                            <a href=""></a>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                            }
+
+                            <input type="hidden" id="Smode" name="Smode" value="@Model.PageActionMode" />
+                        </form>
+
+                    </div>
+
+
+
+
+                    <!-- /.row -->
+                    <div class="dropdown-divider"></div>
+
+                    <div class="row" style="float: right;">
+                        <div class="col">
+                            <div style="padding: 20px;float:left">
+                                <a href='SparepartCategory' class="btn btn-block btn-default btn-lg" style="width: 200px;">Cancel</a>
+
+                            </div>
+
+                            <div style="padding: 20px;float:left">
+                                <button type="button" id="SaveSparepartCategoryh" class="btn btn-block btn-info btn-lg" style="width: 200px;">Save</button>
+
+                            </div>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+                </div>
+                <!-- /.card-body -->
+
+            </div>
+            <!-- /.card -->
+
+
+        </div>
+    </section>
+    <!-- /.content -->
+
+</div>
+<input type="hidden" id="APIURI" name="APIURI" value="@Model.apiurl" />
+<input type="hidden" id="Uploadlocation" name="Uploadlocation" value="@Model.uploadurl" />
+
+
+<!-- jQuery -->
+<script src="plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 4 -->
+<script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Tempusdominus Bootstrap 4 -->
+<!-- Select2 -->
+<script src="plugins/select2/js/select2.full.min.js"></script>
+<!-- InputMask -->
+<script src="plugins/moment/moment.min.js"></script>
+<script src="plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+<!-- date-range-picker -->
+
+
+<script src="~/js/SparepartCategory/ManageSparepartCategory.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"> </script>
+
+<script src="plugins/jquery-validation/jquery.validate.min.js"></script>
+<script src="plugins/jquery-validation/additional-methods.min.js"></script>
+
+<link rel="stylesheet" type="text/css" href="~/plugins/fileInput/fileinput.css" />
+<script type="text/javascript" src="~/plugins/fileInput/fileinput.js"></script>

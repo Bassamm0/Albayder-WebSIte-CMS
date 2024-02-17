@@ -1,0 +1,405 @@
+﻿@page
+@model AlbayaderWeb.Pages.ManageQuoteModel
+@{
+    ViewData["Title"] = "Manage Quote";
+}
+
+<link rel="stylesheet" href="plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+<div class="content-wrapper">
+
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-left">
+                        <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
+                        <li class="breadcrumb-item "><a href="quote">Quote</a></li>
+                        <li class="breadcrumb-item active" id="currentLable">@Model.pageTitle </li>
+                    </ol>
+                </div>
+
+            </div>
+
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+
+
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="card card-default">
+                <div class="card-header">
+                    <h3 class="card-title">Qoute form</h3>
+
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+
+                    </div>
+                </div>
+                <!-- /.card-header -->
+                <div class="card-body">
+                    <div class="row">
+                        <form id="quoteForm" method="post" style="width:90%;">
+                            @if (Model.editMode)
+                            {
+
+                                <div class="col">
+                                        <div class="col-md-12">
+                                             <div class="form-group">
+                           
+                                            <label>Clients</label>
+                                            <select name="ddCompanies" id="ddCompanies" class="form-control select2" style="width: 100%;" >
+                 
+    
+                                            </select>
+                                          </div>
+                                        </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+
+                                            <label>Status</label>
+                                            <select name="ddStatus" id="ddStatus" class="form-control select2" style="width: 100%;">
+                                                <option value="1">Prospect</option>
+                                                <option value="2">Open job</option>
+                                                <option value="3">Done job</option>
+                                                <option value="4">Cancelled</option>
+                                                <option value="5">Stamped</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                        <div class="col-md-12">
+                                             <div class="form-group">
+                           
+                                            <label>Client Branch</label>
+                                            <select name="ddBranch" id="ddBranch" class="form-control select2" style="width: 100%;" >
+                 
+    
+                                            </select>
+                                          </div>
+                                        </div>
+                                    <div class="col-md-12">
+                                                 <div class="form-group">
+                           
+                                                 <label>Servcies Ref </label>
+                                                <select name="ddService" id="ddService" class="form-control select2" style="width: 100%;" >
+                 
+    
+                                                </select>
+                                              </div>
+                                            </div>
+
+
+                                             <div class="form-group">
+                                                <label for="firstname">Quotation Ref.</label>
+                                                <input type="text" class="form-control" name="ReferenceId" id="ReferenceId" placeholder="Quotation Ref" value="@Model._Quote.ReferenceId" />
+                                              </div>
+                                             <div class="form-group">
+                                                <label for="logo">PDF Quotation</label>
+                                                <div class="input-group">
+                                                  <div class="custom-file">
+                                                    <input type="file" class="custom-file-input" id="logoFile"name="logoFile" accept="application/pdf">
+                                                    <label class="custom-file-label" for="exampleInputFile" id="logoFilelbl">Choose file</label>
+                                                  </div>
+                                                    <div class="input-group-append">
+                                                    <div class="btn btn-block btn-info remove" id="UploadLogobtn">Upload</div>
+                                                     <div class="btn btn-warning remove" id="RemoveLogobtn" >Remove</div>
+                                                  </div>
+                                                </div>
+                                            </div>
+                                            <div id="pictureHolder">
+                                              <a href="@Model.uploadurl@Model._Quote.ServiceQuoteFile" target="_blank" >@Model._Quote.ServiceQuoteFile</a>
+                                              <span id="uploadError" class="errorMessage" ></span>
+                                              <progress id="fileProgress" style="display: none"></progress>
+                                              <span id="lblMessage" style="color: Green"></span>
+                                            </div>
+                                              <input type="hidden" id="uploadedfile" name="uploadedfile" value="@Model._Quote.ServiceQuoteFile"/>
+                                     <label><h3>Material Details</h3></label>
+                                        <div id="allElementHolder">
+                                    @if (@Model._Quote.QouteDetails.Count > 0)
+                                    {
+
+
+
+                                       
+                                             <span id="AddItemMessage">Get Started by adding items</span>
+                                            @for (int i = 0; i < @Model._Quote.QouteDetails.Count; i++)
+                                            {
+
+                                              
+
+                                                <div class="row" id="@("item"+i)" qoutedetialsid="@Model._Quote.QouteDetails[i].QuotationDetailsId" elemno="@(i)" >
+                                                    <fieldset class="form-group border p-3">
+
+                                                        <div class="row">
+
+                                                            <div class="col-md-3">
+                                                                <div class="form-group">
+                                                                    <label>-Material</label>
+                                                                    <select name="@("Material"+i)" id="@("Material"+i)" class="form-control select2 materialLoad" style="width: 100%;" required>
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-3">
+                                                                <div class="form-group">
+                                                                    <label for="lat">Price</label>
+                                                                    <input type="text" class="form-control priceClass" name="@("price"+i)" id="@("Price"+i)" placeholder="Enter Price" required value="@Model._Quote.QouteDetails[i].QuotationPrice" />
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-3">
+                                                                <div class="form-group">
+                                                                    <label for="lat">Qty</label>
+                                                                    <input type="text" class="form-control qtyClass" name="@("qty"+i)" id="@("qty"+i)" placeholder="Enter Qty" value="@Model._Quote.QouteDetails[i].Qty" required />
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-3">
+                                                                <div style="padding: 20px;float:right">
+                                                                    <button type="button" class="btn btn-default removeitem" elemno="@(i)"  qoutedetialsid="@Model._Quote.QouteDetails[i].QuotationDetailsId" style="background-color: rgb(250, 245, 245);"><i class="fa-solid fa-xmark"></i></button>
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-12">
+                                                            <div class="form-group">
+                                                                <label for="exampleInputEmail1">Description</label>
+                                                                <textarea class="form-control descClass" id="@("description"+i)" name="@("description"+i)" rows="3">@Model._Quote.QouteDetails[i].Description.Trim()</textarea>
+                                                            </div>
+                                                        </div>
+
+                                                    </fieldset>
+                                                </div>
+                                            }
+                                       
+
+
+
+                                    }
+                                     </div>
+                                    <div style="padding: 20px;float:right">
+                                        <button type="button" id="addItem" class="btn btn-info addItem">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+
+                                    </div>
+
+
+                                </div>
+
+
+                                <input type="hidden" id="hdServiceQuoteId" name="hdServiceQuoteId" value="@Model._Quote.ServiceQuoteId" />
+                                <input type="hidden" id="hdServiceId" name="hdServiceId" value="@Model._Quote.ServiceId" />
+                                <input type="hidden" id="materialcount" name="materialcount" value="@Model._Quote.QouteDetails.Count" />
+                                <input type="hidden" id="itemsids" name="itemsids" value="" />
+
+
+
+
+                                    List<int> arrayused =new List<int>();
+                                    @if (@Model._Quote.QouteDetails.Count > 0)
+                                    {
+                    
+                                        for (int u = 0; u <@Model._Quote.QouteDetails.Count; u++)
+                                        {
+                                            arrayused.Add(Convert.ToInt16(@Model._Quote.QouteDetails[u].MaterialId));
+                                        }
+
+                                    }
+                                    else
+                                    {
+                    
+                                    }
+                                @section Scripts{
+                                        <script type="text/javascript">
+                                                $(document).ready(function () {
+                                                     var arr = @Html.Raw(@Json.Serialize(@arrayused));
+                                                    var items=[];
+                                                var count =0;
+                                                if (@Model._Quote.QouteDetails.Count > 0)
+                                                    {
+                                                      count = @Model._Quote.QouteDetails.Count;
+
+                                                         for(var i=0;i<count;i++){
+                                                            
+                                                            $('#Material'+(i)).select2();
+                                                            $('#Material'+(i)).val(arr[i]).trigger('change');
+                                                            items.push(i);
+                                                        }
+                                                    
+                                                    }
+
+                                                    $('#ddStatus').val(@Model._Quote.QuotationStatusId).trigger('change');
+                                                    $('#ddCompanies').val(@Model._Quote.CompanyId).trigger('change');
+                                                    $('#ddBranch').val(@Model._Quote.BranchId).trigger('change');
+                                                    $('#ddService').val(@Model._Quote.ServiceId).trigger('change');
+                                                    $('#itemsids').val(items)
+                                     
+                                                })
+                                        </script>
+                                        }
+
+                                        }
+                                        else
+                                        {
+
+
+
+
+                                       <div class="col">
+                                             <div class="col-md-12">
+                                                 <div class="form-group">
+                           
+                                                <label>Clients</label>
+                                                <select name="ddCompanies" id="ddCompanies" class="form-control select2" style="width: 100%;" >
+                 
+    
+                                                </select>
+                                              </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                 <div class="form-group">
+                           
+                                                <label>Branch</label>
+                                                <select name="ddBranch" id="ddBranch" class="form-control select2" style="width: 100%;" >
+                 
+    
+                                                </select>
+                                              </div>
+                                            </div>
+                                             <div class="col-md-12">
+                                                 <div class="form-group">
+                           
+                                                <label>Servcies Ref </label>
+                                                <select name="ddService" id="ddService" class="form-control select2" style="width: 100%;">
+                 
+    
+                                                </select>
+                                              </div>
+                                            </div>
+                                   
+                                            
+                                        <div class="form-group">
+                                            <label for="firstname">Quotation Ref.</label>
+                                            <input type="text" class="form-control" name="ReferenceId" id="ReferenceId" placeholder="Enter Quotation Ref" value="" />
+                                        </div>
+
+
+                                          <div class="form-group">
+                                                <label for="logo">PDF Quotation</label>
+                                                <div class="input-group">
+                                                  <div class="custom-file">
+                                                    <input type="file" class="custom-file-input" id="logoFile" name="logoFile" accept="application/pdf">
+                                                    <label class="custom-file-label" for="exampleInputFile" id="logoFilelbl">Choose file</label>
+                                                  </div>
+                                                    <div class="input-group-append">
+                                                    <div class="btn btn-block btn-info remove" id="UploadLogobtn">Upload</div>
+                                                     <div class="btn btn-warning remove" id="RemoveLogobtn" >Remove</div>
+                                                  </div>
+                                                </div>
+                                            </div>
+                                            <div id="pictureHolder">
+                                              <a href="" target="_blank" ></a>
+                                              <span id="uploadError" class="errorMessage" ></span>
+                                              <progress id="fileProgress" style="display: none"></progress>
+                                              <span id="lblMessage" style="color: Green"></span>
+                                            </div>
+                                             <input type="hidden" id="uploadedfile"  name="uploadedfile" value=""/>
+                                            
+                                        <label><h3>Material Details</h3></label>
+                                        <div id="allElementHolder">
+                                           <span id="AddItemMessage">Get Started by adding items</span>
+                                              
+
+                                                
+                                             
+                                        </div>
+
+
+
+
+                                    <div style="padding: 20px;float:right">
+                                        <button type="button" id="addItem" class="btn btn-info addItem">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+
+                                    </div>
+
+
+                                </div>
+
+
+                                 <input type="hidden" id="materialcount" name="materialcount" value="0" />
+                                <input type="hidden" id="itemsids" name="itemsids" value="" />
+
+
+
+                                        }
+
+                            <input type="hidden" id="Smode" name="Smode" value="@Model.PageActionMode" />
+
+                        </form>
+
+
+
+                        <span class="errorMessage" id="errorMessage">@Model.errorMessage</span>
+
+
+                    </div>
+
+                    <input type="hidden" id="APIURI" name="APIURI" value="@Model.apiurl" />
+                    <input type="hidden" id="UPLOADURL" name="APIURI" value="@Model.uploadurl"/>
+
+
+                    <!-- /.row -->
+                    <div class="dropdown-divider"></div>
+
+                    <div class="row" style="float: right;">
+                        <div class="col">
+                            <div style="padding: 20px;float:left">
+                                <a href='quote' class="btn btn-block btn-default btn-lg" style="width: 200px;">Cancel</a>
+
+                            </div>
+
+                            <div style="padding: 20px;float:left">
+                                <button type="button" id="Savequote" class="btn btn-block btn-info btn-lg" style="width: 200px;">Save</button>
+
+                            </div>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+                </div>
+                <!-- /.card-body -->
+
+            </div>
+            <!-- /.card -->
+
+
+        </div>
+    </section>
+    <!-- /.content -->
+
+</div>
+
+
+<!-- jQuery -->
+<script src="plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 4 -->
+<script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Tempusdominus Bootstrap 4 -->
+<!-- Select2 -->
+<script src="plugins/select2/js/select2.full.min.js"></script>
+<!-- InputMask -->
+<script src="plugins/moment/moment.min.js"></script>
+<script src="plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+<!-- date-range-picker -->
+
+
+<script src="~/js/quote/quoteManegment.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
+
+
+<script src="plugins/jquery-validation/jquery.validate.min.js"></script>
+<script src="plugins/jquery-validation/additional-methods.min.js"></script>
+
