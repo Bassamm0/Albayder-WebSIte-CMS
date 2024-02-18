@@ -78,13 +78,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Update="wwwroot\js\Corrective\correctiveaws-delete.js">
-      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-    </Content>
-  </ItemGroup>
-
-  <ItemGroup>
     <UpToDateCheckInput Remove="Pages\CorrectiveSignatureNew.cshtml" />
   </ItemGroup>
 
