@@ -19,8 +19,12 @@ namespace AlbayaderWeb.Pages
         public List<EServiceModel> _services = new List<EServiceModel>();
         public string timezone { get; set; }
         public string errorMessage { get; set; }
+        public string correctiveURL { get; set; }
+        public string correctiveawsURL { get; set; }
+        public string preventiveURL { get; set; }
+        public string preventiveawsURL { get; set; }
 
-        public async Task<IActionResult> OnGet()
+        public async Task<IActionResult> OnGet(string st)
         {
             if (HttpContext.Session.GetString("token") == null || HttpContext.Session.GetString("token") == "")
             {
@@ -40,8 +44,30 @@ namespace AlbayaderWeb.Pages
             apiurl = AppConfig.APIUrl;
             uploadurl = AppConfig.UploadURL;
             Cloudstore = Convert.ToBoolean(AppConfig.Cloudstore);
+            if (String.IsNullOrEmpty(st))
+            {
 
-            _services = await getAllDraftservices(3);
+                return null;
+            }
+
+           
+            int statusId = Convert.ToInt16(st);
+            if(statusId == 4)
+            {
+                preventiveawsURL = "PreventiveSignatureaws";
+                correctiveawsURL = "correctiveSignatureawsnew";
+                preventiveURL = "PreventiveSignature";
+                correctiveURL = "correctiveSignature";
+
+            }
+            else
+            {
+                preventiveawsURL = "preventiveaws";
+                correctiveURL = "corrective";
+                preventiveURL = "preventive";
+                correctiveawsURL = "correctivenew";
+            }
+            _services = await getAllDraftservices(statusId);
             foreach (EServiceModel eService in _services)
             {
                 eService.CreatedDate = UtilityHelper.convertUTCtoTimeZone(eService.CreatedDate, timezone);

@@ -117,12 +117,12 @@
                                                                 @if (@item.ServiceTypeId == 1)
                                                                 {
 
-                                                                    <td><a href="preventiveaws?ServiceId=@item.ServiceId">View</a></td>
+                                                                    <td><a href="@Model.preventiveawsURL?ServiceId=@item.ServiceId">View</a></td>
 
                                                                 }
                                                                 else
                                                                 {
-                                                                    <td><a href="correctivenew?ServiceId=@item.ServiceId">View</a></td>
+                                                                    <td><a href="@Model.correctiveawsURL?ServiceId=@item.ServiceId">View</a></td>
 
                                                                 }
                                                             }
@@ -131,12 +131,12 @@
                                                                 @if (@item.ServiceTypeId == 1)
                                                                 {
 
-                                                                    <td><a href="preventive?ServiceId=@item.ServiceId">View</a></td>
+                                                                    <td><a href="@Model.preventiveURL?ServiceId=@item.ServiceId">View</a></td>
 
                                                                 }
                                                                 else
                                                                 {
-                                                                    <td><a href="corrective?ServiceId=@item.ServiceId">View</a></td>
+                                                                    <td><a href="@Model.correctiveURL?ServiceId=@item.ServiceId">View</a></td>
 
                                                                 }
                                                             }
