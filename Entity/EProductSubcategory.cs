@@ -17,6 +17,9 @@ namespace Entity
         public string ProductSubcategoryName { get; set; }
         public DateTime? endDate { get; set; }
         public int userId { get; set; }
+        public  string subCategoryThumb { get; set; }
+        public string subDescription { get; set; }
+
 
         [NotMapped]
         public List<EProducts>? lProducts { get; set; }

@@ -43,6 +43,8 @@ namespace DAL.Functions
                             if (dataReader["ProductSubcategoryName"] != DBNull.Value) { oEProductSubcategory.ProductSubcategoryName = (string)dataReader["ProductSubcategoryName"]; }
                             if (dataReader["endDate"] != DBNull.Value) { oEProductSubcategory.endDate = (DateTime)dataReader["endDate"]; }
                             if (dataReader["userId"] != DBNull.Value) { oEProductSubcategory.userId = (int)dataReader["userId"]; }
+                            if (dataReader["subCategoryThumb"] != DBNull.Value) { oEProductSubcategory.subCategoryThumb = (string)dataReader["subCategoryThumb"]; }
+                            if (dataReader["subDescription"] != DBNull.Value) { oEProductSubcategory.subDescription = (string)dataReader["subDescription"]; }
 
                             users.Add(oEProductSubcategory);
                         }
@@ -92,6 +94,9 @@ namespace DAL.Functions
 							if (dataReader["description"] != DBNull.Value) { oEProductSubcategory.description = (string)dataReader["description"]; }
                             if (dataReader["endDate"] != DBNull.Value) { oEProductSubcategory.endDate = (DateTime)dataReader["endDate"]; }
                             if (dataReader["userId"] != DBNull.Value) { oEProductSubcategory.userId = (int)dataReader["userId"]; }
+                            if (dataReader["subCategoryThumb"] != DBNull.Value) { oEProductSubcategory.subCategoryThumb = (string)dataReader["subCategoryThumb"]; }
+                            if (dataReader["subDescription"] != DBNull.Value) { oEProductSubcategory.subDescription = (string)dataReader["subDescription"]; }
+
                             oEProductSubcategory.lProducts = products.getAllSubCategoryProducts(oEProductSubcategory.ProductSubcategoryId);
                             users.Add(oEProductSubcategory);
                         }
@@ -138,6 +143,9 @@ namespace DAL.Functions
 							if (dataReader["description"] != DBNull.Value) { oEProductSubcategory.description = (string)dataReader["description"]; }
                             if (dataReader["endDate"] != DBNull.Value) { oEProductSubcategory.endDate = (DateTime)dataReader["endDate"]; }
                             if (dataReader["userId"] != DBNull.Value) { oEProductSubcategory.userId = (int)dataReader["userId"]; }
+
+                            if (dataReader["subCategoryThumb"] != DBNull.Value) { oEProductSubcategory.subCategoryThumb = (string)dataReader["subCategoryThumb"]; }
+                            if (dataReader["subDescription"] != DBNull.Value) { oEProductSubcategory.subDescription = (string)dataReader["subDescription"]; }
                             oEProductSubcategory.lProducts = products.getAllSubCategoryProducts(oEProductSubcategory.ProductSubcategoryId);
                             users.Add(oEProductSubcategory);
                         }
@@ -182,6 +190,9 @@ namespace DAL.Functions
                             if (dataReader["ProductSubcategoryName"] != DBNull.Value) { oEProductSubcategory.ProductSubcategoryName = (string)dataReader["ProductSubcategoryName"]; }
                             if (dataReader["endDate"] != DBNull.Value) { oEProductSubcategory.endDate = (DateTime)dataReader["endDate"]; }
                             if (dataReader["userId"] != DBNull.Value) { oEProductSubcategory.userId = (int)dataReader["userId"]; }
+                            if (dataReader["subCategoryThumb"] != DBNull.Value) { oEProductSubcategory.subCategoryThumb = (string)dataReader["subCategoryThumb"]; }
+                            if (dataReader["subDescription"] != DBNull.Value) { oEProductSubcategory.subDescription = (string)dataReader["subDescription"]; }
+
                             oEProductSubcategory.lProducts = products.getAllSubCategoryProducts(oEProductSubcategory.ProductSubcategoryId);
                             users.Add(oEProductSubcategory);
                         }
@@ -229,6 +240,8 @@ namespace DAL.Functions
                             if (dataReader["ProductSubcategoryName"] != DBNull.Value) { oEProductSubcategory.ProductSubcategoryName = (string)dataReader["ProductSubcategoryName"]; }
                             if (dataReader["endDate"] != DBNull.Value) { oEProductSubcategory.endDate = (DateTime)dataReader["endDate"]; }
                             if (dataReader["userId"] != DBNull.Value) { oEProductSubcategory.userId = (int)dataReader["userId"]; }
+                            if (dataReader["subCategoryThumb"] != DBNull.Value) { oEProductSubcategory.subCategoryThumb = (string)dataReader["subCategoryThumb"]; }
+                            if (dataReader["subDescription"] != DBNull.Value) { oEProductSubcategory.subDescription = (string)dataReader["subDescription"]; }
 
                             users.Add(oEProductSubcategory);
                         }
@@ -273,6 +286,8 @@ namespace DAL.Functions
                             if (dataReader["ProductSubcategoryName"] != DBNull.Value) { oEProductSubcategory.ProductSubcategoryName = (string)dataReader["ProductSubcategoryName"]; }
                             if (dataReader["endDate"] != DBNull.Value) { oEProductSubcategory.endDate = (DateTime)dataReader["endDate"]; }
                             if (dataReader["userId"] != DBNull.Value) { oEProductSubcategory.userId = (int)dataReader["userId"]; }
+                            if (dataReader["subCategoryThumb"] != DBNull.Value) { oEProductSubcategory.subCategoryThumb = (string)dataReader["subCategoryThumb"]; }
+                            if (dataReader["subDescription"] != DBNull.Value) { oEProductSubcategory.subDescription = (string)dataReader["subDescription"]; }
 
                         }
                     }
