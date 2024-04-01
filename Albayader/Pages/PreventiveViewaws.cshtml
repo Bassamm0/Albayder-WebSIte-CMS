@@ -141,25 +141,24 @@
 
                                 @foreach (var item in Model._service.ServiceDetails)
                                 {
-
-                                    <div class="col-md-12" style="padding-left: 0px;">
+                                    
+                                    <div class="col" style="padding-left: 0px;">
                                         <div class="text-primary">
-                                            <i class="fa-solid fa-gear"></i> <label class="primary" style="font-size:30px;"> @Html.DisplayFor(modelItem => item.EquipmentName) </label>
-                                           
+                                            <i class="fa-solid fa-gear"></i> <label class="primary" > @Html.DisplayFor(modelItem => item.EquipmentName) </label>
                                         </div>
                                     </div>
-                                    <div class="dropdown-divider"></div>
-                                    <div class="col-md-12">
+                                    
+                                    <div class="col">
 
-                                        <i class="fa-thin fa-gear"></i> <label class="ServiceViewHeaders">Equipment Type:</label> @item.EquipmentTypeName
+                                        <label>Equipment Type:</label> @item.EquipmentTypeName
 
                                     </div>
-                                    <div class="dropdown-divider"></div>
-                                    <div class="col-md-12">
+                                
+                                    <div class="col">
                                         <span class="labelsView">Serial No: </span>@item.SerialNo
                                     </div>
-                                    <div class="dropdown-divider"></div>
-                                    <div class="col-md-12">
+                               
+                                    <div class="col">
                                         <span class="labelsView">Model: </span>@item.model
                                     </div>
                                     <div class="dropdown-divider"></div>
