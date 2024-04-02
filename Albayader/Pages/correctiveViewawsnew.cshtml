@@ -196,22 +196,25 @@
                                         <div class="col">
                                             <span class="labelsView">Model: </span>@item.Model
                                         </div>
-                                     
+                                        <div class="col" style="white-space: nowrap;">
+
+                                             <label class="">Equipment Type:</label> @item.EquipmentTypeName
+
+                                        </div>
+                                        <div class="row">
+                                            <div class="col">
+
+                                                <i class="fa-solid fa-wrench"></i> <label class="">AMC Type: </label>@(@item.AMCTypeId == 1 ? "AMC" : "Non-AMC")
+
+                                            </div>
                                         <div class="col">
                                             <span class="labelsView">Condition: </span>@item.ConditionName
                                         </div>
-                                        <div class="dropdown-divider"></div>
-                                        <div class="col-md-12">
-
-                                            <i class="fa-solid fa-wrench"></i> <label class="ServiceViewHeaders">AMC Type: </label>@(@item.AMCTypeId == 1 ? "AMC" : "Non-AMC")
-
+                                       
+                                   
                                         </div>
-                                        <div class="dropdown-divider"></div>
-                                        <div class="col-md-12">
 
-                                            <i class="fa-thin fa-gear"></i> <label class="ServiceViewHeaders">Equipment Type:</label> @item.EquipmentTypeName
-
-                                        </div>
+                                       
 
                                         <div class="dropdown-divider"></div>
                                         <div class="col-md-12">

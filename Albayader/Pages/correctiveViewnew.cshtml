@@ -180,37 +180,37 @@
                                             {
 
 
-                                                <div class="col" style="padding-left: 0px;">
-                                                    <div class="text-primary">
-                                                        <i class="fa-solid fa-gear"></i> <label class="primary"> @item.EquipmentName </label>
+                                        <div class="col" style="padding-left: 0px;">
+                                            <div class="text-primary">
+                                                <i class="fa-solid fa-gear"></i> <label class="primary"> @item.EquipmentName </label>
 
-                                                    </div>
-                                                </div>
+                                            </div>
+                                        </div>
 
-                                                <div class="col">
-                                                    <span class="labelsView">Serial No: </span>@item.SerialNo
-                                                </div>
+                                        <div class="col">
+                                            <span class="labelsView">Serial No: </span>@item.SerialNo
+                                        </div>
 
-                                                <div class="col">
-                                                    <span class="labelsView">Model: </span>@item.Model
-                                                </div>
+                                        <div class="col">
+                                            <span class="labelsView">Model: </span>@item.Model
+                                        </div>
+                                        <div class="col" style="white-space: nowrap;">
 
-                                                <div class="col">
-                                                    <span class="labelsView">Condition: </span>@item.ConditionName
-                                                </div>
-                                                <div class="dropdown-divider"></div>
-                                                <div class="col-md-12">
+                                            <label class="">Equipment Type:</label> @item.EquipmentTypeName
 
-                                                    <i class="fa-solid fa-wrench"></i> <label class="ServiceViewHeaders">AMC Type: </label>@(@item.AMCTypeId == 1 ? "AMC" : "Non-AMC")
+                                        </div>
+                                        <div class="row">
+                                            <div class="col">
 
-                                                </div>
-                                                <div class="dropdown-divider"></div>
-                                                <div class="col-md-12">
+                                                <i class="fa-solid fa-wrench"></i> <label class="">AMC Type: </label>@(@item.AMCTypeId == 1 ? "AMC" : "Non-AMC")
 
-                                                    <i class="fa-thin fa-gear"></i> <label class="ServiceViewHeaders">Equipment Type:</label> @item.EquipmentTypeName
+                                            </div>
+                                            <div class="col">
+                                                <span class="labelsView">Condition: </span>@item.ConditionName
+                                            </div>
 
-                                                </div>
 
+                                        </div>
                                                 <div class="dropdown-divider"></div>
                                                 <div class="col-md-12">
                                                     <div class="form-group">
