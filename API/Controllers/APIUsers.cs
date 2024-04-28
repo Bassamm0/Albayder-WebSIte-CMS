@@ -221,6 +221,127 @@ namespace API
 
             return result;
         }
+        [Route("addmobileuser")]
+        [HttpPost]
+        public async Task<EUser> AddMobileUser([FromBody] JsonElement objData)
+        {
+
+            bool isUserExist =await IsEmailExist(objData);
+            if (isUserExist)
+            {
+                throw new DomainValidationFundException("Validation : email alread exist");
+
+            }
+            string firstName = objData.GetProperty("firstName").GetString();
+            string lastname = objData.GetProperty("lastname").GetString();
+            string mobile = objData.GetProperty("mobile").GetString();
+            string email = objData.GetProperty("email").GetString();
+            string password = objData.GetProperty("password").GetString();
+
+            EUser newUser = new EUser();
+
+            newUser.Title = "";
+            newUser.FirstName = firstName;
+            newUser.Lastname= lastname;
+            newUser.Mobile= mobile;
+            newUser.Email = email;
+            newUser.Password = password;
+
+            newUser.UserId = 0;
+            newUser.Username = email;
+            newUser.AuthLevelRefId = 5;
+            newUser.IsDeleted=false;
+            newUser.Nationality = 226;
+            newUser.CountryId = 226;
+            newUser.PositionId = 5590;
+            //newUser.Birthday =Convert.ToDateTime("1985-02-05");
+            newUser.Birthday = DateTime.Now;
+            newUser.OpId= 1; ;
+
+
+
+
+            EUser result = new EUser();
+            try
+            {
+
+                if (newUser != null)
+                {
+                   return result = await userLogic.AddMobileUser(newUser);
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+                if (ex.Message == "The given key was not present in the dictionary.")
+                {
+                    throw new DomainValidationFundException("Validation : One or more paramter are missing in the request,Error could be becuase of case sensetive");
+                }
+                if (ex.InnerException != null && ex.InnerException.ToString().Contains("Cannot insert the value NULL into column"))
+                {
+                    throw new DomainValidationFundException("Validation : null value not allowed to one of the parameters");
+                }
+                return null;
+            }
+
+            return result;
+        }
+
+
+        [Route("updateuseronmobile")]
+        [HttpPost]
+        public async Task<Boolean> updateUserOnMobile([FromBody] JsonElement objData)
+        {
+
+            EUser eUser = new EUser();
+            eUser = GetCurrentUser();
+            string firstName = objData.GetProperty("firstName").GetString();
+            string lastname = objData.GetProperty("lastname").GetString();
+            string mobile = objData.GetProperty("mobile").GetString();
+       
+
+            EUser newUser = new EUser();
+
+           
+            newUser.FirstName = firstName;
+            newUser.Lastname = lastname;
+            newUser.Mobile = mobile;
+
+
+            newUser.UserId = eUser.UserId;
+
+
+
+            bool result = false;
+
+
+            try
+            {
+                      result = await userLogic.updateUserOnMobile(newUser);
+         
+
+
+            }
+            catch (Exception ex)
+            {
+                if (ex.Message == "The given key was not present in the dictionary.")
+                {
+                    throw new DomainValidationFundException("Validation : One or more paramter are missing in the request,Error could be becuase of case sensetive");
+                }
+                if (ex.InnerException != null && ex.InnerException.ToString().Contains("Cannot insert the value NULL into column"))
+                {
+                    throw new DomainValidationFundException("Validation : null value not allowed to one of the parameters");
+                }
+                return false;
+            }
+
+            return result;
+        }
+
+
+
+
         [Route("addwithbranch")]
         [Authorize(Roles = "Administrator,Manager,Support,Technicion")]
         [HttpPost]
@@ -323,7 +444,7 @@ namespace API
 
 
         [Route("isemailexist")]
-        [Authorize(Roles = "Administrator,Manager,Support")]
+       // [Authorize(Roles = "Administrator,Manager,Support")]
         [HttpPost]
         public async Task<Boolean> IsEmailExist([FromBody] JsonElement objData)
         {
@@ -422,6 +543,36 @@ namespace API
                 }
             if (ex.InnerException != null && ex.InnerException.ToString().Contains("Cannot insert the value NULL into column"))
             {
+                    throw new DomainValidationFundException("Validation : null value not allowed to one of the parameters");
+                }
+                return false;
+            }
+
+            return result;
+        }
+
+
+        [Route("updateusercontry")]
+        [Authorize]
+        [HttpPost]
+        public async Task<Boolean> updateUserCountry([FromBody] JsonElement objData)
+        {
+            bool result = false;
+            EUser eUser = new EUser();
+            eUser = GetCurrentUser();
+            try
+            {
+                var countryId = objData.GetProperty("countryid").GetInt16();
+                result = await userLogic.updateUserCountry(countryId,eUser.UserId);
+            }
+            catch (Exception ex)
+            {
+                if (ex.Message == "The given key was not present in the dictionary.")
+                {
+                    throw new DomainValidationFundException("Validation : One or more paramter are missing in the request,Error could be becuase of case sensetive");
+                }
+                if (ex.InnerException != null && ex.InnerException.ToString().Contains("Cannot insert the value NULL into column"))
+                {
                     throw new DomainValidationFundException("Validation : null value not allowed to one of the parameters");
                 }
                 return false;

@@ -15,6 +15,7 @@ namespace Entity
         public string? description { get; set; }
         public DateTime? EndDate { get; set; }
         public string fileName { get; set; }
+        public string icon { get; set; }
         public int UserId { get; set; } 
     }
 }

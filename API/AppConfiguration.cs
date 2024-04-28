@@ -24,7 +24,10 @@ namespace API
             SecretKey = secretKey.Value;
             var region = root.GetSection("AWSSettings:Region");
             Region = region.Value;
-
+            var mobileComapnyId = root.GetSection("mobileAppSettings:mobileComapnyId");
+            MobileComapnyId = mobileComapnyId.Value;
+            var mobileBranchId = root.GetSection("mobileAppSettings:mobileBranchId");
+            MobileBranchId = mobileBranchId.Value;
         }
         public string BucketName { get; set; }
         public string ServiceURL { get; set; }
@@ -32,5 +35,8 @@ namespace API
         public string AccessKey { get; set; }
         public string SecretKey { get; set; }
         public string Region { get; set; }
+        public string MobileComapnyId { get; set;}
+        public string MobileBranchId { get; set;}
+
     }
 }

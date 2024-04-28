@@ -6,6 +6,7 @@ using static DAL.DALException;
 using Microsoft.AspNetCore.Authorization;
 using Entity;
 using System.Security.Claims;
+using LOGIC.UserLogic;
 
 namespace API.Controllers
 {
@@ -14,6 +15,7 @@ namespace API.Controllers
     public class APIUploadFile : ControllerBase
     {
         UploadFileLogic _uploadFileLogic= new UploadFileLogic();
+        UserLogic _Buser = new UserLogic();
         private readonly IWebHostEnvironment env;
         public APIUploadFile(IWebHostEnvironment webHostEnvironment)
         {
@@ -437,6 +439,94 @@ namespace API.Controllers
 
 
             return lfileName;
+        }
+        [Route("uploadprofileimage")]
+        [Authorize]
+        [HttpPost]
+        public async Task<List<string>> UploadProfileImage(IFormFile file)
+        {
+
+            List<string> lfileName = new List<string>();
+
+            string fileName = "";
+            EUser eUser = new EUser();
+            eUser = GetCurrentUser();
+
+            try
+            {
+                bool StoreImage = false;
+                string directoryPath = Path.Combine(env.ContentRootPath, "Uploads");
+
+                fileName = API.UtilityHelper.changeFilename(file.FileName);
+                string filePath = Path.Combine(directoryPath, fileName);
+
+                if (Path.GetExtension(fileName).ToLower() != ".pdf")
+                {
+                    StoreImage = API.UtilityHelper.comperssImage(file, filePath);
+                }
+                else
+                {
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    {
+                        file.CopyTo(stream);
+                    }
+                }
+
+                var result = await _Buser.updateProfileImage(eUser.UserId, fileName);
+                if (result)
+                {
+                    lfileName.Add(fileName);
+                }
+
+
+            }
+
+            catch (Exception ex)
+            {
+                if (ex.Message == "The given key was not present in the dictionary.")
+                {
+                    throw new DomainValidationFundException("Validation : One or more paramter are missing in the request,Error could be becuase of case sensetive");
+                }
+                if (ex.InnerException.ToString().Contains("Cannot insert the value NULL into column"))
+                {
+                    throw new DomainValidationFundException("Validation : null value not allowed to one of the parameters");
+                }
+
+            }
+
+
+            return lfileName;
+        }
+        private EUser GetCurrentUser()
+        {
+            var identity = HttpContext.User.Identity as ClaimsIdentity;
+            if (identity != null)
+            {
+                var userClaims = identity.Claims;
+                return new EUser
+                {
+                    Username = userClaims.FirstOrDefault(o => o.Type == ClaimTypes.NameIdentifier)?.Value,
+                    Email = userClaims.FirstOrDefault(o => o.Type == ClaimTypes.Email)?.Value,
+                    FirstName = userClaims.FirstOrDefault(o => o.Type == ClaimTypes.GivenName)?.Value,
+                    Lastname = userClaims.FirstOrDefault(o => o.Type == ClaimTypes.Surname)?.Value,
+                    UserRole = userClaims.FirstOrDefault(o => o.Type == ClaimTypes.Role)?.Value,
+                    UserId = Convert.ToInt32(userClaims.FirstOrDefault(o => o.Type == ClaimTypes.Sid)?.Value),
+                    Mobile = userClaims.FirstOrDefault(o => o.Type == ClaimTypes.MobilePhone)?.Value,
+                    PositionId = Convert.ToInt32(userClaims.FirstOrDefault(o => o.Type == ClaimTypes.Actor)?.Value),
+                    NationalityName = userClaims.FirstOrDefault(o => o.Type == ClaimTypes.Country)?.Value,
+                    ResidentContry = userClaims.FirstOrDefault(o => o.Type == ClaimTypes.Locality)?.Value,
+                    Birthday = Convert.ToDateTime(userClaims.FirstOrDefault(o => o.Type == ClaimTypes.DateOfBirth)?.Value),
+                    PictureFileName = userClaims.FirstOrDefault(o => o.Type == ClaimTypes.Thumbprint)?.Value,
+                    City = userClaims.FirstOrDefault(o => o.Type == ClaimTypes.StateOrProvince)?.Value,
+                    CompanyId = Convert.ToInt32(userClaims.FirstOrDefault(o => o.Type == ClaimTypes.PrimarySid)?.Value),
+                    BranchId = Convert.ToInt32(userClaims.FirstOrDefault(o => o.Type == ClaimTypes.GroupSid)?.Value),
+                    CompanyName = userClaims.FirstOrDefault(o => o.Type == ClaimTypes.PrimaryGroupSid)?.Value,
+                    BranchName = userClaims.FirstOrDefault(o => o.Type == ClaimTypes.DenyOnlySid)?.Value,
+
+                };
+
+            }
+            return null;
         }
 
     }

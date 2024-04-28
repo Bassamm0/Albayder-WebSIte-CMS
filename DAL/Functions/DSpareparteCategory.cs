@@ -43,6 +43,7 @@ namespace DAL.Functions
                             if (dataReader["fileName"] != DBNull.Value) { oESpareparteCategory.fileName = (string)dataReader["fileName"]; }
                             if (dataReader["description"] != DBNull.Value) { oESpareparteCategory.description = (string)dataReader["description"]; }
                              if (dataReader["UserId"] != DBNull.Value) { oESpareparteCategory.UserId = (int)dataReader["UserId"]; }
+                            if (dataReader["icon"] != DBNull.Value) { oESpareparteCategory.icon = (string)dataReader["icon"]; }
 
                             lSpareparteCategory.Add(oESpareparteCategory);
                         }
@@ -88,6 +89,7 @@ namespace DAL.Functions
                              if (dataReader["UserId"] != DBNull.Value) { oESpareparteCategory.UserId = (int)dataReader["UserId"]; }
                             if (dataReader["fileName"] != DBNull.Value) { oESpareparteCategory.fileName = (string)dataReader["fileName"]; }
                             if (dataReader["description"] != DBNull.Value) { oESpareparteCategory.description = (string)dataReader["description"]; }
+                            if (dataReader["icon"] != DBNull.Value) { oESpareparteCategory.icon = (string)dataReader["icon"]; }
 
 
                             lSpareparteCategory.Add(oESpareparteCategory);
@@ -134,6 +136,7 @@ namespace DAL.Functions
                             if (dataReader["fileName"] != DBNull.Value) { oESpareparteCategory.fileName = (string)dataReader["fileName"]; }
                             if (dataReader["UserId"] != DBNull.Value) { oESpareparteCategory.UserId = (int)dataReader["UserId"]; }
                             if (dataReader["description"] != DBNull.Value) { oESpareparteCategory.description = (string)dataReader["description"]; }
+                            if (dataReader["icon"] != DBNull.Value) { oESpareparteCategory.icon = (string)dataReader["icon"]; }
 
 
                         }
@@ -173,6 +176,7 @@ namespace DAL.Functions
                  context.Entry(SpareparteCategory).Property(x => x.SpareparteCategoryName).IsModified = true;
                 context.Entry(SpareparteCategory).Property(x => x.UserId).IsModified = true;
                 context.Entry(SpareparteCategory).Property(x => x.fileName).IsModified = true;
+                context.Entry(SpareparteCategory).Property(x => x.icon).IsModified = true;
                 context.Entry(SpareparteCategory).Property(x => x.description).IsModified = true;
 
                 await context.SaveChangesAsync();

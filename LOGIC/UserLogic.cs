@@ -9,11 +9,14 @@ using Entity;
 using DAL.Functions;
 using static DAL.DALException;
 using System.Text.RegularExpressions;
+using DAL.DataContext;
+
 
 namespace LOGIC.UserLogic
 {
     public class UserLogic
     {
+        AppConfiguration AppConfig = new AppConfiguration();
         private UserFunctions _userFunction =new UserFunctions();
         DUser _DUser = new DUser();
         //With Iuser interface
@@ -123,6 +126,37 @@ namespace LOGIC.UserLogic
                 return false;
             }
         }
+        public async Task<EUser> AddMobileUser(EUser newUser)
+        {
+
+            //validate the username and email already existed
+        
+            //bool isUserExist=await getSingleUserByEmail(newUser.Email);
+            //if (isUserExist)
+            //{
+               
+            //    return "use exist";
+
+            //}
+            EUser resul = await _DUser.AddMobileUser(newUser);
+
+
+            if (resul.UserId > 0)
+            {
+                // insert user and branch
+                EUserAndBranch _eUserAndBranch = new EUserAndBranch();
+                DUserAndBranch _dUserAndBranch = new DUserAndBranch();
+                int mobileBranchId =Convert.ToInt32(AppConfig.mobileBranchId);
+
+                _eUserAndBranch.UserId = resul.UserId;
+                _eUserAndBranch.BranchId = mobileBranchId;// the mobile branch of mobile company;
+                var branchRes = await _dUserAndBranch.addUserAndBranch(_eUserAndBranch);
+
+
+            }
+            return resul;
+          
+        }
         public async Task<Boolean> AddUserWithBranch(EUser newUser)
         {
 
@@ -162,6 +196,7 @@ namespace LOGIC.UserLogic
             }
         }
 
+
         public async Task<Boolean> updateUser(EUser user)
         {
            
@@ -174,8 +209,23 @@ namespace LOGIC.UserLogic
                 {
                     return false;
                 }
-                    
+
         }
+        public async Task<Boolean> updateUserOnMobile(EUser user)
+        {
+
+            var resul = await _DUser.updateUserOnMobile(user);
+            if (resul != null && resul.UserId > 0)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+
+        }
+
         public async Task<Boolean> updateUserwithbranch(EUser user)
         {
 
@@ -232,6 +282,20 @@ namespace LOGIC.UserLogic
         {
 
             var resul = await _DUser.removeUser(id);
+            if (resul != null && resul.UserId > 0)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+
+        }
+        public async Task<Boolean> updateUserCountry(int countryId, int UserId)
+        {
+
+            var resul = await _DUser.updateUserCountry(countryId, UserId);
             if (resul != null && resul.UserId > 0)
             {
                 return true;
@@ -357,6 +421,20 @@ namespace LOGIC.UserLogic
                 return false;
             }
 
+        }
+
+        public async Task<Boolean> updateProfileImage(int UserId, string FileName)
+        {
+
+            var resul = await _DUser.updateProfileImage(UserId, FileName);
+            if (resul != null && resul.UserId > 0)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
         public async Task<List<EPositions>> getPostions()
         {

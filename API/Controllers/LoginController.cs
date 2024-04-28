@@ -75,7 +75,8 @@ namespace API.Controllers
 
             };
 
-            var token = new JwtSecurityToken(_config["Jwt:Issuer"],
+            var token = new JwtSecurityToken(
+              _config["Jwt:Issuer"],
               _config["Jwt:Audience"],
               claims,
               expires: DateTime.Now.AddHours(24),
@@ -87,15 +88,9 @@ namespace API.Controllers
         private EUser Authenticate(UserLogin userLogin)
         {
 
-            // 
             UserLogic _userLogic = new UserLogic();
 
-            //var users =  _userLogic.getAllUsersForAuthNew();
             EUser currentUser = _userLogic.getLoginUser(userLogin.Email.ToLower(), userLogin.Password);
-
-            //var currentUser = users.FirstOrDefault(o => o.Username.ToLower() == userLogin.Username.ToLower() && o.Password == userLogin.Password);
-           // var currentUser = UserConstants.Users.FirstOrDefault(o => o.Username.ToLower() == userLogin.Username.ToLower() && o.Password == userLogin.Password);
-
             if (currentUser != null)
             {
                 return currentUser;

@@ -18,7 +18,8 @@ namespace DAL.Functions
      DsparepartMedia dsparepartMedia = new DsparepartMedia();
 
 
-        public List<ESpareParts> getAllSpareParts()
+      
+       public List<ESpareParts> getAllSpareParts()
         {
             List<ESpareParts> users = new List<ESpareParts>();
 
@@ -31,11 +32,10 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append(" select distinct *,SPM.fileName,SPM.mediaTypeId,SPM.thumbFileName from Spareparts SP ");
+                    sQuery.Append(" select distinct *  from Spareparts SP ");
                     sQuery.Append(" left join SpareparteCategory SPC on SPC.SpareparteCategoryId=SP.SpareparteCategoryId ");
                     sQuery.Append(" left join supplier S on S.supplierId=SP.supplierId ");
-                    sQuery.Append(" left join sparepartMedia SPM on SPM.sparepartId=SP.sparepartId ");
-                    sQuery.Append(" left join inventery inv on inv.inventeryId=SP.inventeryId where SP.endDate is null order by SP.sparepartId desc ");
+                    sQuery.AppendFormat(" left join inventery inv on inv.inventeryId=SP.inventeryId where  SP.endDate is null " );
 
                     command.CommandText = sQuery.ToString();
                     DbDataReader dataReader = command.ExecuteReader();
@@ -46,8 +46,10 @@ namespace DAL.Functions
                         {
                             ESpareParts oESpareParts = new ESpareParts();
                             if (dataReader["sparepartId"] != DBNull.Value) { oESpareParts.sparepartId = (int)dataReader["sparepartId"]; }
+                            if (dataReader["description"] != DBNull.Value) { oESpareParts.description = (string)dataReader["description"]; }
                             if (dataReader["supplierName"] != DBNull.Value) { oESpareParts.supplierName = (string)dataReader["supplierName"]; }
                             if (dataReader["sparepartName"] != DBNull.Value) { oESpareParts.sparepartName = (string)dataReader["sparepartName"]; }
+                            if (dataReader["fileName"] != DBNull.Value) { oESpareParts.fileName = (string)dataReader["fileName"]; }
                             if (dataReader["quantity"] != DBNull.Value) { oESpareParts.quantity = (int)dataReader["quantity"]; }
                             if (dataReader["sparepartDescription"] != DBNull.Value) { oESpareParts.sparepartDescription = (string)dataReader["sparepartDescription"]; }
                             if (dataReader["supplierId"] != DBNull.Value) { oESpareParts.supplierId = (int)dataReader["supplierId"]; }
@@ -58,7 +60,7 @@ namespace DAL.Functions
                             if (dataReader["userId"] != DBNull.Value) { oESpareParts.userId = (int)dataReader["userId"]; }
                             if (dataReader["SpareparteCategoryId"] != DBNull.Value) { oESpareParts.SpareparteCategoryId = (int)dataReader["SpareparteCategoryId"]; }
                             if (dataReader["SpareparteCategoryName"] != DBNull.Value) { oESpareParts.SpareparteCategoryName = (string)dataReader["SpareparteCategoryName"]; }
-							if (dataReader["brief"] != DBNull.Value) { oESpareParts.brief = (string)dataReader["brief"]; }
+                            if (dataReader["brief"] != DBNull.Value) { oESpareParts.brief = (string)dataReader["brief"]; }
                             oESpareParts.lSpareMedia = dsparepartMedia.getSparePartMedia(oESpareParts.sparepartId);
                             users.Add(oESpareParts);
                         }
@@ -73,7 +75,8 @@ namespace DAL.Functions
 
             return users;
         }
-		public List<ESpareParts> getsparepartbycategory(int id)
+
+        public List<ESpareParts> getsparepartbycategory(int id)
 		{
 			List<ESpareParts> users = new List<ESpareParts>();
 

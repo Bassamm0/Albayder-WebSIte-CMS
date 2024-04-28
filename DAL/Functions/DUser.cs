@@ -635,8 +635,26 @@ namespace DAL.Functions
 
             return newUser;
         }
-       
 
+        public async Task<EUser> AddMobileUser(EUser newUser)
+        {
+            newUser.Password = m_oEncrption.Encrypt(newUser.Password);
+
+            if (string.IsNullOrEmpty(newUser.PictureFileName))
+            {
+                newUser.PictureFileName = "";
+            }
+
+            newUser.EndDate = null;
+
+            using (var context = new DatabaseContext(DatabaseContext.ops.dbOptions))
+            {
+                await context.Users.AddAsync(newUser);
+                await context.SaveChangesAsync();
+            }
+
+            return newUser;
+        }
         public async Task<EUser> updateUser(EUser user)
         {
             EUser eUser = new EUser();
@@ -665,7 +683,22 @@ namespace DAL.Functions
 
             return user;
         }
+        public async Task<EUser> updateUserOnMobile(EUser user)
+        {
+           
+            using (var context = new DatabaseContext(DatabaseContext.ops.dbOptions))
+            {
+                context.Users.Attach(user);
+               
+                context.Entry(user).Property(x => x.FirstName).IsModified = true;
+                context.Entry(user).Property(x => x.Lastname).IsModified = true;
+                context.Entry(user).Property(x => x.Mobile).IsModified = true;
+               
+                await context.SaveChangesAsync();
+            }
 
+            return user;
+        }
         public async Task<EUser> updateProfile(EUser user)
         {
             EUser eUser = new EUser();
@@ -728,6 +761,30 @@ namespace DAL.Functions
                 context.Users.Attach(eUser);
                 context.Entry(eUser).Property(x => x.EndDate).IsModified = true;
                 context.Entry(eUser).Property(x => x.IsDeleted).IsModified = true;
+
+                await context.SaveChangesAsync();
+            }
+
+            return eUser;
+        }
+
+        public async Task<EUser> updateUserCountry(int countryId, int UserId)
+        {
+            EUser eUser = new EUser();
+
+
+            eUser = getSingleUser(UserId);
+            eUser.CountryId= countryId;
+
+            if (eUser == null)
+            {
+                throw new DomainValidationFundException("Validation : The user is not found, make sure you are removing the correct user");
+            }
+            using (var context = new DatabaseContext(DatabaseContext.ops.dbOptions))
+            {
+                context.Users.Attach(eUser);
+                context.Entry(eUser).Property(x => x.CountryId).IsModified = true;
+              
 
                 await context.SaveChangesAsync();
             }
@@ -990,6 +1047,23 @@ namespace DAL.Functions
             {
                 throw new DomainInternalException("Email can't be sent, plesae try again later");
             }
+            return eUser;
+        }
+        public async Task<EUser> updateProfileImage(int id, string FileName)
+        {
+            EUser eUser = new EUser();
+            eUser = getSingleUser(id);
+            eUser.PictureFileName = FileName;
+
+
+            using (var context = new DatabaseContext(DatabaseContext.ops.dbOptions))
+            {
+                context.Users.Attach(eUser);
+                context.Entry(eUser).Property(x => x.PictureFileName).IsModified = true;
+
+                await context.SaveChangesAsync();
+            }
+
             return eUser;
         }
 
