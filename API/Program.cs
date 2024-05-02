@@ -81,7 +81,7 @@ builder.Services.AddSignalR();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromDays(3);
+    options.IdleTimeout = TimeSpan.FromDays(300);
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });

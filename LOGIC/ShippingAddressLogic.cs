@@ -65,7 +65,13 @@ namespace LOGIC
         public async Task<Boolean> updateShippingAddress(EShippingAddress ShippingAddress)
         {
 
+
+            if (ShippingAddress.IsDefault == true)
+            {
+                dShippingAddress.setAllAddressNotDefualt(ShippingAddress.UserId);
+            }
             var resul = await dShippingAddress.updateShippingAddress(ShippingAddress);
+
             if (resul != null && resul.AddressId > 0)
             {
                 return true;

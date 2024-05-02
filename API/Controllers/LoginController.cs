@@ -79,7 +79,7 @@ namespace API.Controllers
               _config["Jwt:Issuer"],
               _config["Jwt:Audience"],
               claims,
-              expires: DateTime.Now.AddHours(24),
+              expires: DateTime.Now.AddHours(8760),//one yar
               signingCredentials: credentials);
 
             return new JwtSecurityTokenHandler().WriteToken(token);

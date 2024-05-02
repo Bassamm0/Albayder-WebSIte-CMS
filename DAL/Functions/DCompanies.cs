@@ -235,6 +235,7 @@ namespace DAL.Functions
                             if (dataReader["CountryId"] != DBNull.Value) { oECountries.CountryId = (int)dataReader["CountryId"]; }
                             if (dataReader["Name"] != DBNull.Value) { oECountries.Name = (string)dataReader["Name"]; }
                             if (dataReader["sortname"] != DBNull.Value) { oECountries.sortname = (string)dataReader["sortname"]; }
+                            if (dataReader["Internationaldialing"] != DBNull.Value) { oECountries.Internationaldialing = (string)dataReader["Internationaldialing"]; }
                         
 
 

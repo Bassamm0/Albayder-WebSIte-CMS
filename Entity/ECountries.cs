@@ -17,6 +17,8 @@ namespace Entity
 
         [StringLength(3, ErrorMessage = "Name cannot be longer than 150 characters.")]
         public string ?sortname { get; set; }
+        public string ? Internationaldialing { get; set; }
+
 
         [Required]
         [ForeignKey("CountryId,Nationality")]

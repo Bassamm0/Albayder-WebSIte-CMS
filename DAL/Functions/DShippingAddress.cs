@@ -83,7 +83,7 @@ namespace DAL.Functions
                     StringBuilder sQuery = new StringBuilder();
                     sQuery.Append("  Select *,C.Name CountryName from ShippingAddress S ");
                     sQuery.Append("   inner join Countries C on C.CountryId=S.Country ");
-                    sQuery.AppendFormat(" where S.UserId={0} and S.EndDate is null order by S.CreatedAt", userId);
+                    sQuery.AppendFormat(" where S.UserId={0} and S.EndDate is null order by IsDefault,S.CreatedAt", userId);
 
                     command.CommandText = sQuery.ToString();
                     DbDataReader dataReader = command.ExecuteReader();
