@@ -218,6 +218,13 @@ namespace DAL.Functions
         {
             EShippingAddress eShippingAddress = new EShippingAddress();
             eShippingAddress = getSingleShippingAddress(Id);
+
+            if (eShippingAddress.IsDefault)
+            {
+                throw new DomainValidationFundException("Defualt address can't be delete, make another address as defualt address then try to delete this address! ");
+
+            }
+
             if (eShippingAddress == null)
             {
                 throw new DomainValidationFundException("Validation : The ShippingAddress is not found, make sure you are deleting the correct ShippingAddress");
@@ -240,7 +247,11 @@ namespace DAL.Functions
 
             eShippingAddress = getSingleShippingAddress(id);
             eShippingAddress.EndDate = DateTime.UtcNow;
+            if (eShippingAddress.IsDefault)
+            {
+                throw new DomainValidationFundException("Defualt address can not be delete!");
 
+            }
             if (eShippingAddress == null)
             {
                 throw new DomainValidationFundException("Validation : The ShippingAddress is not found, make sure you are removing the correct ShippingAddress");

@@ -186,12 +186,23 @@ namespace API.Controllers
                 return null;
             }
 
-            //string directoryPath = Path.Combine(AppContext.BaseDirectory, "/Albayader/Uploads");
+            string[] imageExtensions = { ".jpg", ".jpeg", ".png", ".gif",".pdf" };
+            string[] videoExtensions = { ".mp4", ".avi", ".mkv", ".mov" };
+
+
             try
             {
                 string directoryPath = Path.Combine(env.ContentRootPath, "Uploads");
                 foreach (var file in files)
                 {
+                    string strExtn = Path.GetExtension(file.FileName);
+                    if (!imageExtensions.Contains(strExtn.ToLower()) && !videoExtensions.Contains(strExtn.ToLower()))
+                    {
+                        // Not an image or video, handle accordingly (e.g., return an error)
+                        throw new DomainValidationFundException("File type not supported.");
+                       
+                    }
+
                     fileName = UtilityHelper.changeFilename(file.FileName);
                     string filePath = Path.Combine(directoryPath, fileName);
                     using (var stream = new FileStream(filePath, FileMode.Create))

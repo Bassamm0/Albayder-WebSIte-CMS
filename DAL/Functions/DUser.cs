@@ -397,8 +397,8 @@ namespace DAL.Functions
                     sQuery.Append("inner join UserAndBranch UAB on UAB.UserId=U.UserId ");
                     sQuery.Append("inner join Branchs BR on BR.branchId=UAB.BranchId ");
                     sQuery.Append("inner join Companies CO on CO.CompanyID = BR.compnayId ");
-                    sQuery.Append("inner join Countries CON on CON.CountryId=U.CountryId ");
-                    sQuery.Append("inner join Countries CONN on CONN.CountryId=U.Nationality ");
+                    sQuery.Append("left join Countries CON on CON.CountryId=U.CountryId ");
+                    sQuery.Append("left join Countries CONN on CONN.CountryId=U.Nationality ");
                     sQuery.Append("inner join Positions PO on PO.PositionId=U.PositionId ");
                     sQuery.Append("inner join AuthenticationLevels AU on AU.AuthId=U.AuthLevelRefId ");
 

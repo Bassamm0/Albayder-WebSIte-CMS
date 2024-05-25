@@ -320,9 +320,11 @@ namespace API.Controllers
                 ForcePathStyle = true
             };
 
+            string[] imageExtensions = { ".jpg", ".jpeg", ".png", ".gif" };
+            string[] videoExtensions = { ".mp4", ".avi", ".mkv", ".mov" };
+            string[] otherExtensions = { ".pdf" };
 
-            // this will allow you to call whatever profile you have
-            // var credentials = new StoredProfileAWSCredentials(AppConfig.wasabiCredentails);
+
             List<fileNameAndUrl> fileNames = new List<fileNameAndUrl>();
             fileNameAndUrl ofileNames = new fileNameAndUrl();
 
@@ -335,6 +337,16 @@ namespace API.Controllers
 
                 foreach (var file in files)
                 {
+
+
+                    string strExtn = Path.GetExtension(file.FileName);
+                    if (!imageExtensions.Contains(strExtn.ToLower()) && !videoExtensions.Contains(strExtn.ToLower())&&!otherExtensions.Contains(strExtn.ToLower()))
+                    {
+                        // Not an image or video, handle accordingly (e.g., return an error)
+                        throw new DomainValidationFundException("File type not supported.");
+
+                    }
+
                     ofileNames = new fileNameAndUrl();
 
                     string fileName = UtilityHelper.changeFilename(file.FileName);
@@ -343,7 +355,7 @@ namespace API.Controllers
                         throw new("file is required to upload");
                     _s3Client = new AmazonS3Client(AppConfig.AccessKey, AppConfig.SecretKey, config);
 
-                    if (Path.GetExtension(file.Name).ToLower() != ".pdf")
+                    if (imageExtensions.Contains(strExtn.ToLower()))
                     {
 
                         string filePath = Path.Combine(directoryPath, fileName);

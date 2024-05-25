@@ -199,30 +199,30 @@ namespace LOGIC
 
 
                 ousers.Add(Creator);
+                
+                //string emailclientBody = buildEmailbody(resul, Creator, "Client");
 
-                string emailclientBody = buildEmailbody(resul, Creator, "Client");
+                //string emailadmintBody = buildEmailbody(resul, Creator, "admin");
 
-                string emailadmintBody = buildEmailbody(resul, Creator, "admin");
+                //Thread T1 = new Thread(delegate ()
+                //{
 
-                Thread T1 = new Thread(delegate ()
-                {
+                //    utilityHelper.SendEmail(ousers, "[#" + resul.ticketId + "] " + resul.subject, emailclientBody);
 
-                    utilityHelper.SendEmail(ousers, "[#" + resul.ticketId + "] " + resul.subject, emailclientBody);
+                //});
+                //T1.Start();
 
-                });
-                T1.Start();
+                //ousers = dUser.getAllAdminAndManagerAndSupport();
 
-                ousers = dUser.getAllAdminAndManagerAndSupport();
-
-                //  send email
+                ////  send email
 
 
-                Thread T2 = new Thread(delegate ()
-                {
-                    utilityHelper.SendEmail(ousers, "New Ticket [#" + resul.ticketId + "] " + resul.subject, emailadmintBody);
+                //Thread T2 = new Thread(delegate ()
+                //{
+                //    utilityHelper.SendEmail(ousers, "New Ticket [#" + resul.ticketId + "] " + resul.subject, emailadmintBody);
 
-                });
-                T2.Start();
+                //});
+                //T2.Start();
 
 
                 // notfication

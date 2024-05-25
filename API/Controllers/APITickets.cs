@@ -49,7 +49,6 @@ namespace API.Controllers
         [HttpGet]
         public async Task<List<EticketViews>> getAllOpentickets()
         {
-
             var identity = HttpContext.User.Identity as ClaimsIdentity;
             EUser logeduser = claimHellper.GetCurrentUser(identity);
             List<EticketViews> tickets = new List<EticketViews>();
@@ -57,8 +56,8 @@ namespace API.Controllers
 
             return tickets;
         }
-        [Route("openforview")]
 
+        [Route("openforview")]
         [HttpGet]
         public async Task<List<EticketViews>> getAllOpenticketsview()
         {
@@ -273,7 +272,7 @@ namespace API.Controllers
 
 
         [Route("changestatus")]
-        [Authorize(Roles = "Administrator,Manager,Technicion,Support,Supervisor,Client User")]
+        [Authorize]
         [HttpPost]
         public async Task<Boolean> changeStatus([FromBody] EticketAndStatus ticketAndStatus)
         {

@@ -29,10 +29,10 @@ namespace LOGIC
 
             return ShippingAddress;
         }
-        public async Task<List<EShippingAddress>> getAllUserShippingAddress(int companyid)
+        public async Task<List<EShippingAddress>> getAllUserShippingAddress(int userId)
         {
 
-            List<EShippingAddress> ShippingAddress = dShippingAddress.getAllUserShippingAddress(companyid);
+            List<EShippingAddress> ShippingAddress = dShippingAddress.getAllUserShippingAddress(userId);
 
             return ShippingAddress;
         }
@@ -46,13 +46,19 @@ namespace LOGIC
         public async Task<Boolean> addShippingAddress(EShippingAddress newShippingAddress)
         {
 
-
+           
 
             if (newShippingAddress.IsDefault == true)
             {
                 dShippingAddress.setAllAddressNotDefualt(newShippingAddress.UserId);
             }
+            List<EShippingAddress> ShippingAddress = await getAllUserShippingAddress(newShippingAddress.UserId);
+            if (ShippingAddress.Count == 0)
+            {
+                newShippingAddress.IsDefault = true;
+            }
             var resul = await dShippingAddress.addShippingAddress(newShippingAddress);
+
             if (resul.AddressId > 0)
             {
                 return true;

@@ -137,10 +137,10 @@ namespace API.Controllers
         public async Task<Boolean> deleteShippingAddress([FromBody] JsonElement objData)
 
         {
-            var Id = objData.GetProperty("id").GetInt16();
+            var addressId = objData.GetProperty("addressId").GetInt16();
 
             bool result = false;
-            result = await ShippingAddressLogic.deleteShippingAddress(Id);
+            result = await ShippingAddressLogic.deleteShippingAddress(addressId);
 
             return result;
         }
@@ -154,10 +154,10 @@ namespace API.Controllers
 
             try
             {
-                var id = objData.GetProperty("id").GetInt16();
+                var addressId = objData.GetProperty("addressId").GetInt16();
 
 
-                result = await ShippingAddressLogic.removeShippingAddress(id);
+                result = await ShippingAddressLogic.removeShippingAddress(addressId);
             }
             catch (Exception ex)
             {
@@ -165,9 +165,9 @@ namespace API.Controllers
                 {
                     throw new DomainValidationFundException("Validation : One or more paramter are missing in the request,Error could be becuase of case sensetive");
                 }
-                if (ex.InnerException.ToString().Contains("Cannot insert the value NULL into column"))
+                if (ex.Message=="Defualt address can not be delete!")
                 {
-                    throw new DomainValidationFundException("Validation : null value not allowed to one of the parameters");
+                    throw new DomainValidationFundException("Validation : Defualt address can not be delete!");
                 }
                 return false;
             }
