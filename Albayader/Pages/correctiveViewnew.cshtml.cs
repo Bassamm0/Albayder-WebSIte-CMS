@@ -37,7 +37,7 @@ namespace AlbayaderWeb.Pages
                 timezone = HttpContext.Session.GetString("timezone");
 
             }
-            if (role.ToLower() != "administrator" && role.ToLower() != "manager" && role.ToLower() != "client manager")
+            if (role.ToLower() != "administrator" && role.ToLower() != "manager" && role.ToLower() != "client manager" && role.ToLower() != "branch manager")
             {
                 return Redirect("Index");
             }

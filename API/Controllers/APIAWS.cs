@@ -307,7 +307,7 @@ namespace API.Controllers
         //*************************************************** ticket
 
         [Route("uploadticketimages")]
-        [Authorize(Roles = "Administrator,Manager,Technicion,Client User,Support,Client Manager,Supervisor")]
+        [Authorize()]
         [HttpPost]
         public async Task<List<fileNameAndUrl>> UploadTicketImages(List<IFormFile> files, [FromForm] int ticketId)
         {
@@ -372,9 +372,12 @@ namespace API.Controllers
                     else
                     {
 
+
                         string ObjectName = file.FileName;
+
                         await UploadObjectFromFileAsync(_s3Client, AppConfig.BucketName, file);
                         fileName = await copyObject(ObjectName, AppConfig.BucketName, AppConfig.BucketName);
+                        
                         var url = await GeneratePreSignedURL(_s3Client, AppConfig.BucketName, timeoutDuration, fileName);
                         ofileNames.URL = url;
                         ofileNames.fileName = fileName;
@@ -399,7 +402,7 @@ namespace API.Controllers
         //*************************************************** ticket
 
         [Route("uploadimage")]
-        [Authorize(Roles = "Administrator,Manager,Technicion,Client User,Support,Client Manager,Supervisor")]
+        [Authorize()]
         [HttpPost]
         public async Task<fileNameAndUrl> Uploadimage(List<IFormFile> files)
         {
@@ -471,9 +474,8 @@ namespace API.Controllers
             return ofileNames;
         }
 
-
         [Route("uploadticketLogimages")]
-        [Authorize(Roles = "Administrator,Manager,Technicion,Client User,Support,Client Manager,Supervisor")]
+        [Authorize]
         [HttpPost]
         public async Task<List<fileNameAndUrl>> UploadTicketLogImages(List<IFormFile> files, [FromForm] int ticketLogId)
         {
@@ -486,9 +488,11 @@ namespace API.Controllers
                 ForcePathStyle = true
             };
 
+            string[] imageExtensions = { ".jpg", ".jpeg", ".png", ".gif" };
+            string[] videoExtensions = { ".mp4", ".avi", ".mkv", ".mov" };
+            string[] otherExtensions = { ".pdf" };
 
-            // this will allow you to call whatever profile you have
-            // var credentials = new StoredProfileAWSCredentials(AppConfig.wasabiCredentails);
+
             List<fileNameAndUrl> fileNames = new List<fileNameAndUrl>();
             fileNameAndUrl ofileNames = new fileNameAndUrl();
 
@@ -501,6 +505,17 @@ namespace API.Controllers
 
                 foreach (var file in files)
                 {
+
+
+                    string strExtn = Path.GetExtension(file.FileName);
+                    if (!imageExtensions.Contains(strExtn.ToLower()) && !videoExtensions.Contains(strExtn.ToLower()) && !otherExtensions.Contains(strExtn.ToLower()))
+                    {
+                        // Not an image or video, handle accordingly (e.g., return an error)
+                        throw new DomainValidationFundException("File type not supported.");
+
+                    }
+
+
                     ofileNames = new fileNameAndUrl();
 
                     string fileName = UtilityHelper.changeFilename(file.FileName);
@@ -509,8 +524,11 @@ namespace API.Controllers
                         throw new("file is required to upload");
                     _s3Client = new AmazonS3Client(AppConfig.AccessKey, AppConfig.SecretKey, config);
 
-                    if (Path.GetExtension(file.Name).ToLower() != ".pdf")
+                    if (imageExtensions.Contains(strExtn.ToLower()))
                     {
+
+
+
 
                         string filePath = Path.Combine(directoryPath, fileName);
                         string StoreImage = UtilityHelper.comperssImage2(file, filePath);
@@ -993,7 +1011,7 @@ namespace API.Controllers
 
 
         [Route("getservicebyid")]
-        [Authorize(Roles = "Administrator,Manager,Technicion,Client Manager")]
+        [Authorize()]
         [HttpPost]
         public async Task<EServiceModel> getSingleService(JsonElement objData)
         {
@@ -1033,7 +1051,7 @@ namespace API.Controllers
 
 
         [Route("getcorrectiveservicebyid")]
-        [Authorize(Roles = "Administrator,Manager,Technicion,Client Manager")]
+        [Authorize()]
         [HttpPost]
         public async Task<ECorrectiveServiceModel> getCorrectiveSingleService(JsonElement objData)
         {

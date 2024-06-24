@@ -78,35 +78,35 @@ namespace LOGIC
             if (resul.ticketLogId > 0)
             {
 
-                //send email
-                string status = dticketLog.getTicketstatus(resul.ticketId);
+                ////send email
+                //string status = dticketLog.getTicketstatus(resul.ticketId);
 
-                ousers.Add(euser);
+                //ousers.Add(euser);
 
-                string emailclientBody = buildEmailbody(resul, replyUser, "Client",status);
+                //string emailclientBody = buildEmailbody(resul, replyUser, "Client",status);
 
-                string emailadmintBody = buildEmailbody(resul, replyUser, "admin", status);
+                //string emailadmintBody = buildEmailbody(resul, replyUser, "admin", status);
                
 
-                Thread T1 = new Thread(delegate ()
-                {
+                //Thread T1 = new Thread(delegate ()
+                //{
 
-                    utilityHelper.SendEmail(ousers, "[#" + resul.ticketId + "] Reply" , emailclientBody);
+                //    utilityHelper.SendEmail(ousers, "[#" + resul.ticketId + "] Reply" , emailclientBody);
 
-                });
-                T1.Start();
+                //});
+                //T1.Start();
 
-                ousers = dUser.getAllAdminAndManagerAndSupport();
+                //ousers = dUser.getAllAdminAndManagerAndSupport();
 
-                //  send email
+                ////  send email
 
 
-                Thread T2 = new Thread(delegate ()
-                {
-                    utilityHelper.SendEmail(ousers, "New Ticket [#" + resul.ticketId + "] Reply" , emailadmintBody);
+                //Thread T2 = new Thread(delegate ()
+                //{
+                //    utilityHelper.SendEmail(ousers, "New Ticket [#" + resul.ticketId + "] Reply" , emailadmintBody);
 
-                });
-                T2.Start();
+                //});
+                //T2.Start();
 
             }
             return resul;

@@ -59,6 +59,10 @@ namespace LOGIC
             {
                 services = dservice.getAllCompletedServiceCompany(logeduser.CompanyId);
             }
+            else if (logeduser.CompanyTypeId != 1 && logeduser.UserRole.ToLower() == "branch manager")
+            {
+                services = dservice.getAllCompletedServiceReportBranch(logeduser.BranchId);
+            }
 
             // if manager
 
@@ -119,6 +123,10 @@ namespace LOGIC
             else if (logeduser.CompanyTypeId != 1 && logeduser.UserRole.ToLower() == "client manager")
             {
                 services = dservice.getAllCompletedServiceCompanydate(logeduser.CompanyId,startDate,endDate);
+            }
+            else if (logeduser.CompanyTypeId != 1 && logeduser.UserRole.ToLower() == "branch manager")
+            {
+                services = dservice.getAllCompletedServiceBranchdate(logeduser.BranchId, startDate, endDate);
             }
 
             // if manager

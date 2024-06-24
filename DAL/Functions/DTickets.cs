@@ -848,6 +848,7 @@ namespace DAL.Functions
                     sQuery.Append(" inner join UserAndBranch UAB on UAB.UserId=U.UserId ");
                     sQuery.Append(" inner join Branchs B on B.branchId=UAB.BranchId ");
                     sQuery.Append(" inner join Companies C on C.CompanyID=B.compnayId ");
+                    sQuery.Append(" inner join Severity SV on SV.severityId=t.severityId ");
                     sQuery.Append(" left join");
                     sQuery.Append(" (   ");
                     sQuery.Append(" select * from ticketAndUser ");

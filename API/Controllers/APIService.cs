@@ -58,7 +58,7 @@ namespace API.Controllers
 
 
         [Route("servicereport")]
-        [Authorize(Roles = "Administrator,Manager,Client Manager")]
+        [Authorize(Roles = "Administrator,Manager,Client Manager,Branch Manager")]
         [HttpPost]
         public async Task <IActionResult> getServiceReport()
         {
@@ -126,7 +126,7 @@ namespace API.Controllers
 
 
         [Route("servicereportdatefilter")]
-        [Authorize(Roles = "Administrator,Manager,Client Manager")]
+        [Authorize(Roles = "Administrator,Manager,Client Manager,Branch Manager")]
         [HttpPost]
         public async Task<IActionResult> getServiceReportdateFilter()
         {
@@ -196,7 +196,7 @@ namespace API.Controllers
         }
 
         [Route("exportexcel")]
-        [Authorize(Roles = "Administrator,Manager,Client Manager")]
+        [Authorize(Roles = "Administrator,Manager,Client Manager,Branch Manager")]
         [HttpPost]
         public async Task<ActionResult> exportexcel()
         {
@@ -235,7 +235,7 @@ namespace API.Controllers
 
 
         [Route("unpublished")]
-        [Authorize(Roles = "Administrator,Manager,Client Manager")]
+        [Authorize(Roles = "Administrator,Manager")]
         [HttpPost]
         public async Task<IActionResult> getUnpublishedService()
         {
@@ -301,7 +301,7 @@ namespace API.Controllers
         }
 
         [Route("completedservicebyBranch")]
-        [Authorize(Roles = "Administrator,Manager,Client Manager")]
+        [Authorize(Roles = "Administrator,Manager,Client Manager,Branch Manager")]
             [HttpPost]
         public async Task<List<EServiceModel>> getAllCompletedServiceByBranch(JsonElement objData)
         {
@@ -317,7 +317,7 @@ namespace API.Controllers
 
 
         [Route("getequipmenthistory")]
-        [Authorize(Roles = "Administrator,Manager,Client Manager")]
+        [Authorize(Roles = "Administrator,Manager,Client Manager,Branch Manager")]
         [HttpPost]
         public async Task <List<EServiceModel>> getEquipmentHistory(JsonElement objData)
         {
@@ -334,7 +334,7 @@ namespace API.Controllers
         }
 
         [Route("completedservicedate")]
-        [Authorize(Roles = "Administrator,Manager,Client Manager")]
+        [Authorize(Roles = "Administrator,Manager,Client Manager,Branch Manager")]
         [HttpPost]
         public async Task<List<EServiceModel>> getAllCompletedServiceByDate(JsonElement objData)
         {
@@ -349,7 +349,7 @@ namespace API.Controllers
             return services;
         }
         [Route("getservicebyid")]
-        [Authorize(Roles = "Administrator,Manager,Technicion,Client Manager")]
+        [Authorize(Roles = "Administrator,Manager,Technicion,Client Manager,Branch Manager")]
         [HttpPost]
         public async Task<EServiceModel> getSingleService(JsonElement objData)
         {
@@ -363,7 +363,7 @@ namespace API.Controllers
 
         
         [Route("getcorrectiveservicebyid")]
-        [Authorize(Roles = "Administrator,Manager,Technicion,Client Manager")]
+        [Authorize(Roles = "Administrator,Manager,Technicion,Client Manager,Branch Manager")]
         [HttpPost]
         public async Task<ECorrectiveServiceModel> getCorrectiveSingleService(JsonElement objData)
         {

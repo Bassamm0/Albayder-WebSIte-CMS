@@ -226,7 +226,7 @@
                                  
 
                             }
-                             @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager" || @Context.Session.GetString("Role").ToLower() == "client manager")
+                                @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager" || @Context.Session.GetString("Role").ToLower() == "client manager" )
                             {
                                 <li class="nav-item">
                                     <a href="quote" class="nav-link" id=QuoteMenu>
@@ -240,7 +240,7 @@
                             }
 
                             
-                            @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager" || @Context.Session.GetString("Role").ToLower() == "client manager")
+                                @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager" || @Context.Session.GetString("Role").ToLower() == "client manager" || @Context.Session.GetString("Role").ToLower() == "branch manager")
                             {
                                 <li class="nav-item">
                                     <a href="Reports" class="nav-link" id="reportMenu">
@@ -254,7 +254,7 @@
                                
                             }
 
-                                @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager" || @Context.Session.GetString("Role").ToLower() == "client manager")
+                                @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager" || @Context.Session.GetString("Role").ToLower() == "client manager" || @Context.Session.GetString("Role").ToLower() == "branch manager")
                                 {
                                 <li class="nav-item">
                                     <a href="equipmentHistory" class="nav-link" id="HistroyMenu">
@@ -280,7 +280,7 @@
                                 </li>
                             
                           }
-                            @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager" || @Context.Session.GetString("Role").ToLower() == "client manager" || @Context.Session.GetString("Role").ToLower() == "support"|| @Context.Session.GetString("Role").ToLower() == "supervisor")
+                                @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager" || @Context.Session.GetString("Role").ToLower() == "client manager" || @Context.Session.GetString("Role").ToLower() == "support" || @Context.Session.GetString("Role").ToLower() == "supervisor" || @Context.Session.GetString("Role").ToLower() == "branch manager")
                             {
                             <li class="nav-item">
                                 <a href="tickets" class="nav-link" id="TicketsMenu">

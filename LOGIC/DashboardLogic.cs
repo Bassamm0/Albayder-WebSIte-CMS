@@ -23,6 +23,10 @@ namespace LOGIC
             {
                 oEDashbaord = oDDashBoard.getDashboardDataUser(year,logeduser.CompanyId);
             }
+            else if (logeduser.CompanyTypeId != 1 && logeduser.UserRole.ToLower() == "branch manager")
+            {
+                oEDashbaord = oDDashBoard.getDashboardDataBranchManagerUser(year, logeduser.BranchId,logeduser.CompanyId);
+            }
             else if (logeduser.CompanyTypeId != 1 && logeduser.UserRole.ToLower() == "supervisor")
             {
                 oEDashbaord = oDDashBoard.getDashboardDataUserBranch(year, logeduser.CompanyId,logeduser.BranchId);

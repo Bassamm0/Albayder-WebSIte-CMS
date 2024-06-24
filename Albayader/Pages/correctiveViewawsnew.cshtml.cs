@@ -24,8 +24,6 @@ namespace AlbayaderWeb.Pages
         public int statusId { get; set; }
         public async Task<IActionResult> OnGet(int BranchId, int ServiceId)
         {
-
-
             if (HttpContext.Session.GetString("token") == null || HttpContext.Session.GetString("token") == "")
             {
                 return Redirect("Index");
@@ -37,7 +35,7 @@ namespace AlbayaderWeb.Pages
                 timezone = HttpContext.Session.GetString("timezone");
 
             }
-            if (role.ToLower() != "administrator" && role.ToLower() != "manager" && role.ToLower() != "client manager")
+            if (role.ToLower() != "administrator" && role.ToLower() != "manager" && role.ToLower() != "client manager" && role.ToLower() != "branch manager")
             {
                 return Redirect("Index");
             }

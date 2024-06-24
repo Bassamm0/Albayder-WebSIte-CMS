@@ -765,7 +765,7 @@ namespace API
 
         [Authorize]
         [Route("getLoginUser")]
-        [Authorize(Roles = "Administrator,Manager,Client Manager,Technicion,Client User,Support,Supervisor")]
+        [Authorize()]
         [HttpGet]
         public async Task<EUser> getLoginUserDetails()
         {

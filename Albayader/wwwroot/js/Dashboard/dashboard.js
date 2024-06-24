@@ -7,7 +7,7 @@
     var jtoken = $('#utoken').val(); 
    
 
-    if (role.toLowerCase() == 'administrator' || role.toLowerCase() == 'manager' || role.toLowerCase() == 'client manager' || role.toLowerCase() == 'support' || role.toLowerCase() == 'supervisor') {
+    if (role.toLowerCase() == 'administrator' || role.toLowerCase() == 'manager' || role.toLowerCase() == 'client manager' || role.toLowerCase() == 'branch manager' || role.toLowerCase() == 'support' || role.toLowerCase() == 'supervisor') {
         var year = new Date().getFullYear().toString();
         $('#ddyear').val(year).trigger('change')
       
@@ -65,7 +65,7 @@
                 $('#otherCount').html('<h3>' + data.otherCount + '</h3> <p>Other Service</p>')
                 $('#branchCount').html('<h3>' + data.branchCount + '</h3> <p>Branches</p>')
 
-                if (role.toLowerCase() == 'administrator' || role.toLowerCase() == 'manager' || role.toLowerCase() == 'client manager' || role.toLowerCase() == 'support' ) {
+                if (role.toLowerCase() == 'administrator' || role.toLowerCase() == 'manager' || role.toLowerCase() == 'client manager' || role.toLowerCase() == 'branch manager' || role.toLowerCase() == 'support' ) {
 
                     brancService(data.preventiveBranch, data.correctiveBranch)
                     visitTypeMonth(data.lsservicePerMonthVist)
