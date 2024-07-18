@@ -16,6 +16,8 @@ namespace AlbayaderWeb.Pages
         public string token { get; set; }
         public bool Cloudstore { get; set; }
         public string role { get; set; }
+        public string branchId { get; set; }
+        public string BranchName { get; set; }
         public string email { get; set; }
        // public List<EServiceModel> _services = new List<EServiceModel>();
         public string errorMessage { get; set; }
@@ -31,6 +33,8 @@ namespace AlbayaderWeb.Pages
             {
                 token = HttpContext.Session.GetString("token");
                 role = HttpContext.Session.GetString("Role");
+                branchId = HttpContext.Session.GetString("BranchId");
+                BranchName = HttpContext.Session.GetString("BranchName");
                 timezone = HttpContext.Session.GetString("timezone");
 
             }

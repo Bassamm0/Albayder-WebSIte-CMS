@@ -42,6 +42,10 @@ namespace LOGIC
             {
                 CalenderEvents = dCalenderEvents.getAllBranchCalenderEvents(logeduser.CompanyId);
             }
+            else if (logeduser.CompanyTypeId != 1 && logeduser.UserRole.ToLower() == "branch manager")
+            {
+                CalenderEvents = dCalenderEvents.getAllBranchCalenderEventsBranch(logeduser.BranchId);
+            }
             else 
             {
                 //CalenderEvents = dCalenderEvents.getUserCalenderEvents(logeduser.UserId);

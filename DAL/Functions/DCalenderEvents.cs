@@ -131,6 +131,64 @@ namespace DAL.Functions
 
             return users;
         }
+        public List<ECalenderEvents> getAllBranchCalenderEventsBranch(int branchId)
+        {
+            List<ECalenderEvents> users = new List<ECalenderEvents>();
+
+            var context = new DatabaseContext(DatabaseContext.ops.dbOptions);
+            var conn = context.Database.GetDbConnection();
+            try
+            {
+                conn.Open();
+                using (var command = conn.CreateCommand())
+                {
+
+                    StringBuilder sQuery = new StringBuilder();
+
+                    sQuery.Append("  Select ET.*,C.*,(U.FirstName + ' '+U.Lastname) as TechnicainName,B.BranchName from CalenderEvents C  ");
+                    sQuery.Append("   inner join eventType ET on ET.eventTypeId=C.eventTypeId ");
+                    sQuery.Append("  left join users U on C.TechnicanId=U.UserId ");
+                    sQuery.Append("  left join Branchs B on B.branchId=C.branchId  ");
+                    sQuery.AppendFormat(" where B.branchId={0}  or C.eventTypeId=3   and C.EndDate is null order by C.EventId", branchId);
+
+                    command.CommandText = sQuery.ToString();
+                    DbDataReader dataReader = command.ExecuteReader();
+
+                    if (dataReader.HasRows)
+                    {
+                        while (dataReader.Read())
+                        {
+                            ECalenderEvents oECalenderEvents = new ECalenderEvents();
+                            if (dataReader["EventId"] != DBNull.Value) { oECalenderEvents.EventId = (int)dataReader["EventId"]; }
+                            if (dataReader["title"] != DBNull.Value) { oECalenderEvents.title = (string)dataReader["title"]; }
+                            if (dataReader["eventStartDate"] != DBNull.Value) { oECalenderEvents.eventStartDate = (string)dataReader["eventStartDate"]; }
+                            if (dataReader["eventEndDate"] != DBNull.Value) { oECalenderEvents.eventEndDate = (string)dataReader["eventEndDate"]; }
+                            if (dataReader["allDay"] != DBNull.Value) { oECalenderEvents.allDay = (bool)dataReader["allDay"]; }
+                            if (dataReader["url"] != DBNull.Value) { oECalenderEvents.url = (string)dataReader["url"]; }
+                            if (dataReader["TechnicanId"] != DBNull.Value) { oECalenderEvents.TechnicanId = (int)dataReader["TechnicanId"]; }
+                            if (dataReader["createdBy"] != DBNull.Value) { oECalenderEvents.createdBy = (int)dataReader["createdBy"]; }
+                            if (dataReader["eventTypeId"] != DBNull.Value) { oECalenderEvents.eventTypeId = (int)dataReader["eventTypeId"]; }
+                            if (dataReader["description"] != DBNull.Value) { oECalenderEvents.description = (string)dataReader["description"]; }
+                            if (dataReader["branchId"] != DBNull.Value) { oECalenderEvents.branchId = (int)dataReader["branchId"]; }
+                            if (dataReader["TechnicainName"] != DBNull.Value) { oECalenderEvents.TechnicainName = (string)dataReader["TechnicainName"]; }
+                            if (dataReader["BranchName"] != DBNull.Value) { oECalenderEvents.BranchName = (string)dataReader["BranchName"]; }
+                            if (dataReader["eventType"] != DBNull.Value) { oECalenderEvents.eventType = (string)dataReader["eventType"]; }
+                            if (dataReader["statusId"] != DBNull.Value) { oECalenderEvents.statusId = (int)dataReader["statusId"]; }
+
+
+                            users.Add(oECalenderEvents);
+                        }
+                    }
+                    dataReader.Dispose();
+                }
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return users;
+        }
         public List<ECalenderEvents> getUserCalenderEvents(int UserId)
         {
             List<ECalenderEvents> users = new List<ECalenderEvents>();

@@ -75,6 +75,9 @@ namespace DAL.DataContext
 		public DbSet <ENews> News { get; set; }
         public DbSet <EEquipmentqrcode> Equipmentqrcode { get; set; }
         public DbSet <EShippingAddress> ShippingAddress { get; set; }
+        public DbSet <EDevice> device { get; set; }
+        public DbSet <EUserDevices> userDevices { get; set; }
+        public DbSet <ENotifications> Notifications { get; set; }
 
         
 

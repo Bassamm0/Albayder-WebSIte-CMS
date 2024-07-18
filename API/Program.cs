@@ -11,6 +11,12 @@ using Amazon.S3;
 using DAL.Functions;
 using Amazon.Runtime;
 using Entity;
+using FirebaseAdmin;
+using Google.Apis.Auth.OAuth2;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Win32;
+using LOGIC;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -42,6 +48,19 @@ var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
                                }
                            };
                        });
+// Register NotificationService
+//builder.Services.AddSingleton<NotificationService>();
+
+//FirebaseApp.Create(new AppOptions()
+//{
+//    Credential = GoogleCredential.FromFile("albayaderapp-firebase-adminsdk-i1jhg-22ac6061cf.json"),
+//});
+
+builder.Services.AddSingleton<LOGIC.NotificationService>();
+FirebaseApp.Create(new AppOptions()
+{
+    Credential = GoogleCredential.FromFile("albayaderapp-firebase-adminsdk-i1jhg-22ac6061cf.json"),
+});
 
 builder.Services.AddHostedService<TimedHostedService>();
 

@@ -326,7 +326,7 @@ namespace DAL.Functions
                 using (var command = conn.CreateCommand())
                 {
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append("select AU.Authname UserRole,CON.Name ResidentCountry,CONN.Name NationalityName, CO.Name CompanyName ,* from users U ");
+                    sQuery.Append("select D.deviceId, D.fcmToken,D.deviceName,AU.Authname UserRole,CON.Name ResidentCountry,CONN.Name NationalityName, CO.Name CompanyName ,* from users U ");
                     sQuery.Append("inner join UserAndBranch UAB on UAB.UserId=U.UserId ");
                     sQuery.Append("inner join Branchs BR on BR.branchId=UAB.BranchId ");
                     sQuery.Append("inner join Companies CO on CO.CompanyID = BR.compnayId ");
@@ -334,8 +334,10 @@ namespace DAL.Functions
                     sQuery.Append("inner join Countries CONN on CONN.CountryId=U.Nationality ");
                     sQuery.Append("inner join Positions PO on PO.PositionId=U.PositionId ");
                     sQuery.Append("inner join AuthenticationLevels AU on AU.AuthId=U.AuthLevelRefId ");
+                    sQuery.Append("left join userDevices UD on U.UserId=UD.userId and UD.EndDate is null  ");
+                    sQuery.Append("left join device D on D.deviceId=UD.deviceId ");
 
-                    sQuery.AppendFormat("where U.UserId ={0} ", Id);
+                   sQuery.AppendFormat("where U.UserId ={0} ", Id);
                    
                     command.CommandText = sQuery.ToString();
                     DbDataReader dataReader = command.ExecuteReader();
@@ -368,6 +370,9 @@ namespace DAL.Functions
                             if (dataReader["BranchId"] != DBNull.Value) { oEUsers.BranchId = (int)dataReader["BranchId"]; }
                             if (dataReader["UserAndBranchId"] != DBNull.Value) { oEUsers.UserAndBranchId = (int)dataReader["UserAndBranchId"]; }
                             if (dataReader["UserRole"] != DBNull.Value) { oEUsers.UserRole = (string)dataReader["UserRole"]; }
+                            if (dataReader["fcmToken"] != DBNull.Value) { oEUsers.fcmToken = (string)dataReader["fcmToken"]; }
+                            if (dataReader["deviceName"] != DBNull.Value) { oEUsers.deviceName = (string)dataReader["deviceName"]; }
+                            if (dataReader["deviceId"] != DBNull.Value) { oEUsers.deviceId = (int)dataReader["deviceId"]; }
 
 
                         }
@@ -1205,9 +1210,11 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append(" select distinct U.* from Users U  ");
+                    sQuery.Append(" select distinct U.*, D.deviceId, D.fcmToken,D.deviceName from Users U  ");
                     sQuery.Append(" inner join UserAndBranch UB on UB.UserId=U.UserId  ");
                     sQuery.Append(" inner join Branchs B on B.branchId=UB.BranchId  ");
+                    sQuery.Append("left join userDevices UD on U.UserId=UD.userId and UD.EndDate is null   ");
+                    sQuery.Append("left join device D on D.deviceId=UD.deviceId ");
                     sQuery.Append(" where U.EndDate is null and U.AuthLevelRefId in (1,3,6)  and compnayId=2  ");
 
                     command.CommandText = sQuery.ToString();
@@ -1234,6 +1241,10 @@ namespace DAL.Functions
                             if (dataReader["Telephone"] != DBNull.Value) { oEUsers.Telephone = (string)dataReader["Telephone"]; }
                             if (dataReader["AuthLevelRefId"] != DBNull.Value) { oEUsers.AuthLevelRefId = (int)dataReader["AuthLevelRefId"]; }
                             if (dataReader["PictureFileName"] != DBNull.Value) { oEUsers.PictureFileName = (string)dataReader["PictureFileName"]; }
+                            if (dataReader["fcmToken"] != DBNull.Value) { oEUsers.fcmToken = (string)dataReader["fcmToken"]; }
+                            if (dataReader["deviceName"] != DBNull.Value) { oEUsers.deviceName = (string)dataReader["deviceName"]; }
+                            if (dataReader["deviceId"] != DBNull.Value) { oEUsers.deviceId = (int)dataReader["deviceId"]; }
+
                             users.Add(oEUsers);
                         }
                     }

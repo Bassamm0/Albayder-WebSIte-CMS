@@ -9,12 +9,18 @@ using Entity;
 using DAL.Functions;
 using System.Transactions;
 using MimeKit;
+using Newtonsoft.Json.Linq;
+using Newtonsoft.Json;
 
 namespace LOGIC
 {
     public class TicketLogLogic
     {
+        NotificationService _notificationService = new NotificationService();
+
         DticketLog dticketLog = new DticketLog();
+        DNotificationService dnotficationSer = new DNotificationService();
+
         DUser dUser = new DUser();
         List<EUser> ousers = new List<EUser>();
         UtilityHelper utilityHelper = new UtilityHelper();
@@ -78,6 +84,7 @@ namespace LOGIC
             if (resul.ticketLogId > 0)
             {
 
+
                 ////send email
                 //string status = dticketLog.getTicketstatus(resul.ticketId);
 
@@ -86,7 +93,7 @@ namespace LOGIC
                 //string emailclientBody = buildEmailbody(resul, replyUser, "Client",status);
 
                 //string emailadmintBody = buildEmailbody(resul, replyUser, "admin", status);
-               
+
 
                 //Thread T1 = new Thread(delegate ()
                 //{
@@ -96,9 +103,37 @@ namespace LOGIC
                 //});
                 //T1.Start();
 
-                //ousers = dUser.getAllAdminAndManagerAndSupport();
+                // send notifcation to the user
+                Dictionary<string, object> data = new Dictionary<string, object>();
+                data.Add("screen", "ticketDetails");
+                data.Add("id", resul.ticketId);
+
+            
+                if (!String.IsNullOrEmpty(euser.fcmToken))
+                {
+                    List<string> token = new List<string>();
+                    token.Add(euser.fcmToken);
+                    await _notificationService.SendNotification("ticket reply "+ resul.ticketId +" ", resul.Message, token, data);
+                    //save notifaction in table
+                    ENotifications moNotication= new ENotifications();
+                    moNotication.UserID = CreatorId;
+                    moNotication.Title = "ticket reply " + resul.ticketId;
+                    moNotication.Body=resul.Message;
+                    moNotication.Data = JsonConvert.SerializeObject(data);
+                    moNotication.SentTime= DateTime.UtcNow;
+                    moNotication.Status = "sent";
+                    moNotication.DeviceId=euser.deviceId;
+                    moNotication.FCMToken=euser.fcmToken;
+
+                    dnotficationSer.addNotification(moNotication); ;
+
+                }
+
+
+
 
                 ////  send email
+                ousers = dUser.getAllAdminAndManagerAndSupport();
 
 
                 //Thread T2 = new Thread(delegate ()
@@ -107,6 +142,37 @@ namespace LOGIC
 
                 //});
                 //T2.Start();
+
+                // send notification to admins
+
+                foreach (var user in ousers)
+                {
+                    List<string> tokens = new List<string>();
+                    if (!String.IsNullOrEmpty(user.fcmToken))
+                    {
+                        tokens.Add(user.fcmToken);
+
+                   
+                    await _notificationService.SendNotification("ticket reply " + resul.ticketId + " ", resul.Message, tokens, data);
+
+                    ENotifications moNotication = new ENotifications();
+                    moNotication.UserID = user.UserId;
+                    moNotication.Title = "ticket reply " + resul.ticketId;
+                    moNotication.Body = resul.Message;
+                    moNotication.Data = JsonConvert.SerializeObject(data);
+                    moNotication.SentTime = DateTime.UtcNow;
+                    moNotication.Status = "sent";
+                    moNotication.DeviceId = user.deviceId;
+                    moNotication.FCMToken = user.fcmToken;
+
+                    dnotficationSer.addNotification(moNotication); 
+                     }
+                    
+                 
+
+                }
+
+
 
             }
             return resul;
@@ -160,7 +226,7 @@ namespace LOGIC
             Clientbody.Append("<ul style=\"list-style:none ;\" >");
             Clientbody.AppendFormat("<li>Ticket ID:{0}</li>", ticketLog.ticketId);
             Clientbody.AppendFormat("<li>Status:{0}</li>", status);
-             Clientbody.AppendFormat("<li>{0}</li>", ticketLog.Message);
+            Clientbody.AppendFormat("<li>{0}</li>", ticketLog.Message);
             Clientbody.Append("</ul>");
 
 

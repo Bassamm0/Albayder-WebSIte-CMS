@@ -4,7 +4,10 @@
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
     const arole = $('#Arole').val();
+    const AbranchId = $('#AbranchId').val();
+    const ABranchName = $('#ABranchName').val();
     var datefilterval = false;
+
     var getUrlParameter = function getUrlParameter(sParam) {
         var sPageURL = window.location.search.substring(1),
             sURLVariables = sPageURL.split('&'),
@@ -20,9 +23,6 @@
         }
         return false;
     };
-
-
-
 
     function convertUtcToTimeZone(utcDate) {
         return moment.utc(utcDate).tz(timezone).format('DD-MM-YYYY hh:mm:ss a');
@@ -228,8 +228,14 @@
                 }
             },
             error: function (xhr, textStatus, errorThrown) {
-                $('#ddBranch').append('<option value="">Data Not Loaded  ...</option>')
-                console.log('Error in Operation');
+                if (arole == "Administrator") {
+                    $('#ddBranch').append('<option value="">Data Not Loaded  ...</option>')
+
+                } else {
+                    $('#ddBranch').append('<option value="' + AbranchId + '">' + ABranchName +'</option>')
+
+                }
+                 console.log('Error in Operation');
             }
         });
 
@@ -407,7 +413,14 @@
                 }
             },
             error: function (xhr, textStatus, errorThrown) {
-                $('#ddchangeBranch').append('<option value="">Data Not Loaded  ...</option>')
+                if (arole == "Administrator") 
+                    {
+                        $('#ddchangeBranch').append('<option value="">Data Not Loaded  ...</option>')
+
+                    }else{
+                    $('#ddchangeBranch').css('display','none')
+
+                    }
                 console.log('Error in Operation');
             }
         });

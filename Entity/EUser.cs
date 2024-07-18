@@ -61,6 +61,12 @@ namespace Entity
         public int UserAndBranchId { get; set; }
         [NotMapped]
         public string ?UserRole { get; set; }
+        [NotMapped]
+        public string? fcmToken { get; set; }
+        [NotMapped]
+        public string? deviceName { get; set; }
+        [NotMapped]
+        public int? deviceId { get; set; }
     }
 }
 
