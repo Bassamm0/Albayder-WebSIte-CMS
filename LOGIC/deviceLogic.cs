@@ -96,6 +96,7 @@ namespace LOGIC
                 {
                     userDevice.deviceId = device.deviceId;
                     userDevice.userId = UserId;
+
                     // add user device
                     var resul = await ddevices.addUserDevice(userDevice);
 
