@@ -78,9 +78,11 @@ namespace LOGIC
             Dtickets dTicket = new Dtickets()
 ;
             int CreatorId = dTicket.getTicketCreatorId(newticketLog.ticketId);
+          
 
             EUser euser = new EUser();
             euser = dUser.getSingleUser(CreatorId);
+            string title = "Ticket reply " + resul.ticketId;
             if (resul.ticketLogId > 0)
             {
 
@@ -111,9 +113,14 @@ namespace LOGIC
             
                 if (!String.IsNullOrEmpty(euser.fcmToken))
                 {
+                   
+                    if (CreatorId == replyUser.UserId)
+                    {
+                        title = "Your reply for ticket Ref " + resul.ticketId +" is submited successfuly.";
+                    }
                     List<string> token = new List<string>();
                     token.Add(euser.fcmToken);
-                    await _notificationService.SendNotification("ticket reply "+ resul.ticketId +" ", resul.Message, token, data);
+                    await _notificationService.SendNotification(title, resul.Message, token, data);
                     //save notifaction in table
                     ENotifications moNotication= new ENotifications();
                     moNotication.UserID = CreatorId;
@@ -153,7 +160,7 @@ namespace LOGIC
                         tokens.Add(user.fcmToken);
 
                    
-                    await _notificationService.SendNotification("ticket reply " + resul.ticketId + " ", resul.Message, tokens, data);
+                    await _notificationService.SendNotification("Ticket reply " + resul.ticketId + " ", resul.Message, tokens, data);
 
                     ENotifications moNotication = new ENotifications();
                     moNotication.UserID = user.UserId;
