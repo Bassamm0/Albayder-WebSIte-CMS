@@ -78,6 +78,7 @@ namespace DAL.DataContext
         public DbSet <EDevice> device { get; set; }
         public DbSet <EUserDevices> userDevices { get; set; }
         public DbSet <ENotifications> Notifications { get; set; }
+        public DbSet <ERequestVisit> requestVisit { get; set; }
 
         
 
