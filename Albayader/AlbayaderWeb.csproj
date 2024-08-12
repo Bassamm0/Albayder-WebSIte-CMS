@@ -12,7 +12,6 @@
 
   <ItemGroup>
     <Content Remove="Pages\CorrectiveSignatureNew.cshtml" />
-    <Content Remove="Pages\equipmentHistory.cshtml" />
     <Content Remove="Pages\paging.cshtml" />
   </ItemGroup>
 
@@ -72,7 +71,6 @@
 
   <ItemGroup>
     <None Include="Pages\CorrectiveSignatureNew.cshtml" />
-    <None Include="Pages\equipmentHistory.cshtml" />
     <None Include="Pages\paging.cshtml" />
     <None Include="wwwroot\css\bootstrap4\bootstrap.min.js" />
     <None Include="wwwroot\css\bootstrap4\popper.js" />

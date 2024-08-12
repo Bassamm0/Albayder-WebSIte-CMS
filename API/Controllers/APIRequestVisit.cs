@@ -205,7 +205,7 @@ namespace API.Controllers
                 var statusId = objData.GetProperty("statusId").GetInt16();
 
 
-                result = await RequestVisitLogic.changeStatus(requestVisitId, requestVisitId);
+                result = await RequestVisitLogic.changeStatus(requestVisitId, statusId);
             }
             catch (Exception ex)
             {
