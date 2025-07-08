@@ -134,7 +134,10 @@ namespace AlbayaderWeb.Pages
             uploadurl = AppConfig.UploadURL;
 
 
-            postqrcode.SerialNo = $"{DateTime.Now:yyMMddHHmmss}{Guid.NewGuid().ToString("N").Substring(0, 4)}";
+            //postqrcode.SerialNo = $"{DateTime.Now:yyMMddHHmmss}{Guid.NewGuid().ToString("N").Substring(0, 4)}";
+            var timestamp = DateTime.UtcNow.ToString("yyMMddHHmmssfff"); // e.g., "250708112355123"
+            var random = new Random().Next(1000, 9999);                   // 4-digit random number
+            postqrcode.SerialNo = $"{timestamp}{random}";                // e.g., "2507081123551236789"
 
             if (PageActionMode == "Add")
             {

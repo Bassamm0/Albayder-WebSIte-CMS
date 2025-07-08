@@ -1,12 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using DAL.Interfaces;
-using DAL;
+﻿using DAL.Functions;
 using Entity;
-using DAL.Functions;
 using Net.Codecrete.QrCodeGenerator;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -182,7 +175,7 @@ namespace LOGIC
             }
         }
 
-        //public async Task<string> GenerateQrCode(int EquipmentId, string SerialNo,string Model)
+        //public async Task<string> GenerateQrCode(int EquipmentId, string SerialNo, string Model)
         //{
         //    string code = string.Format("qrid:{0},serial:{1}", EquipmentId, SerialNo);
 
@@ -219,7 +212,7 @@ namespace LOGIC
         //    string imgName = string.Format("{0}{1}qr.png", EquipmentId, SerialNo);
 
         //    // Save the bitmap to a file
-        //    qrCodeBitmap.Save("Uploads/"+imgName);
+        //    qrCodeBitmap.Save("Uploads/" + imgName);
 
         //    return imgName;
         //}
