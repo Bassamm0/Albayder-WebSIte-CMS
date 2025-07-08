@@ -368,10 +368,10 @@
 
         $("#ddchangeBranch").html('')
         $.ajax({
-            type: "POST",
-            url: APIURL + "branch/companybranchs",
+            type: "GET",
+            url: APIURL + "branch/all",
             contentType: "application/json; charset=utf-8",
-            data: JSON.stringify({ 'companyid': parseInt(_companyId) }),
+            //data: JSON.stringify({ 'companyid': parseInt(_companyId) }),
             async: false,
             headers: {
                 RequestVerificationToken:

@@ -251,8 +251,8 @@ namespace API
             newUser.Username = email;
             newUser.AuthLevelRefId = 5;
             newUser.IsDeleted=false;
-            newUser.Nationality = 226;
-            newUser.CountryId = 226;
+            newUser.Nationality = 266;
+            newUser.CountryId = 266;
             newUser.PositionId = 5590;
             //newUser.Birthday =Convert.ToDateTime("1985-02-05");
             newUser.Birthday = DateTime.Now;

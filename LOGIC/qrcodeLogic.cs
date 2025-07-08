@@ -9,6 +9,7 @@ using Entity;
 using DAL.Functions;
 using Net.Codecrete.QrCodeGenerator;
 using System.Drawing;
+using System.Drawing.Imaging;
 
 namespace LOGIC
 {
@@ -43,7 +44,7 @@ namespace LOGIC
             if (resul.EquipmentqrcodeId > 0)
             {
 
-                string filename = await generateqr(resul.EquipmentId, resul.SerialNo);
+                string filename = await GenerateQrCode(resul.EquipmentId, resul.SerialNo,resul.Model);
                 newqrcode.fileName = filename;
                 var res= await dqrcode.updateFileEquipmentqrcode(newqrcode);
                 if (res != null && res.EquipmentqrcodeId > 0)
@@ -67,7 +68,7 @@ namespace LOGIC
         {
 
             // check if the serial number used for the same equipment
-            string filename = await generateqr(qrcode.EquipmentId, qrcode.SerialNo);
+            string filename = await GenerateQrCode(qrcode.EquipmentId, qrcode.SerialNo,qrcode.Model);
             qrcode.fileName=filename;
               var resul = await dqrcode.updateEquipmentqrcode(qrcode);
 
@@ -98,46 +99,130 @@ namespace LOGIC
             }
 
         }
-
-
-        public async Task<string> generateqr(int EquipmentId, string SerialNo)
+        public async Task<string> GenerateQrCode(int equipmentId, string serialNo, string model)
         {
-            string code = string.Format("qrid:{0},serial:{1}", EquipmentId, SerialNo);
-
-            var qrCode = QrCode.EncodeText(code, QrCode.Ecc.Medium);
-
-            // Create a bitmap from the QR code data
-            var qrCodeBitmap = qrCode.ToBitmap(5, 10);
-
-            //using (Graphics graphics = Graphics.FromImage(qrCodeBitmap))
-            //{
-
-            //    using (Font font = new Font(FontFamily.GenericSansSerif, 10, FontStyle.Bold))
-            //    {
-            //        graphics.DrawString("Al Bayader", font, Brushes.Black, new PointF(20, 10));
-            //    }
-            //}
-
-            var logoImage = Image.FromFile("uploads/logo-albyader.png");
-
-            logoImage = ResizeImage(logoImage, 150, 30);
-            // Calculate the position to center the logo on the QR code
-            float x = (qrCodeBitmap.Width - logoImage.Width) / 2f;
-            float y =5;
-
-            // Draw the logo on the bitmap
-            using (Graphics graphics = Graphics.FromImage(qrCodeBitmap))
+            try
             {
-                graphics.DrawImage(logoImage, x, y);
+                // Create the QR code content
+                string code = $"qrid:{equipmentId},serial:{serialNo},model:{model}";
+
+                // Generate QR code
+                var qrCode = QrCode.EncodeText(code, QrCode.Ecc.Medium);
+
+                // Create the base QR code bitmap
+                var qrCodeBitmap = qrCode.ToBitmap(5, 3);
+
+                // Load logo image if exists
+                var logoImagePath = Path.Combine("images", "b.png");
+                if (File.Exists(logoImagePath))
+                {
+                    using (var logoImage = Image.FromFile(logoImagePath))
+                    {
+                        // Calculate the position to center the logo on the QR code
+                        float x = (qrCodeBitmap.Width - logoImage.Width) / 2f;
+                        float y = (qrCodeBitmap.Height - logoImage.Height) / 2f;
+
+                        // Draw the logo on the QR code
+                        using (Graphics graphics = Graphics.FromImage(qrCodeBitmap))
+                        {
+                            graphics.DrawImage(logoImage, x, y);
+                        }
+                    }
+                }
+
+                // Create a new bitmap with white background for the text
+                using (Graphics graphics = Graphics.FromImage(qrCodeBitmap))
+                {
+                    // Measure text size
+                    using (Font font = new Font("Arial", 12, FontStyle.Bold, GraphicsUnit.Pixel))
+                    {
+                        SizeF textSize = graphics.MeasureString(model, font);
+
+                        // Create rectangle for text background
+                        RectangleF textBgRect = new RectangleF(
+                            (qrCodeBitmap.Width - textSize.Width) / 2 - 5, // Padding
+                            5, // Top margin
+                            textSize.Width + 10, // Width with padding
+                            textSize.Height + 5); // Height with padding
+
+                        // Draw white background for text
+                        graphics.FillRectangle(Brushes.White, textBgRect);
+
+                        // Draw text
+                        graphics.DrawString(
+                            model,
+                            font,
+                            Brushes.Black,
+                            (qrCodeBitmap.Width - textSize.Width) / 2,
+                            10); // Adjusted top position
+                    }
+                }
+
+                // Create uploads directory if it doesn't exist
+                var uploadsDir = "Uploads";
+                if (!Directory.Exists(uploadsDir))
+                {
+                    Directory.CreateDirectory(uploadsDir);
+                }
+
+                // Generate unique filename
+                string imgName = $"{equipmentId}{serialNo}qr.png";
+                string filePath = Path.Combine(uploadsDir, imgName);
+
+                // Save the bitmap to a file
+                qrCodeBitmap.Save(filePath, ImageFormat.Png);
+
+                return imgName;
             }
-
-            string imgName = string.Format("{0}{1}qr.png", EquipmentId, SerialNo);
-
-            // Save the bitmap to a file
-            qrCodeBitmap.Save("Uploads/"+imgName);
-
-            return imgName;
+            catch (Exception ex)
+            {
+                // Log the error
+                Console.WriteLine($"Error generating QR code: {ex.Message}");
+                throw;
+            }
         }
+
+        //public async Task<string> GenerateQrCode(int EquipmentId, string SerialNo,string Model)
+        //{
+        //    string code = string.Format("qrid:{0},serial:{1}", EquipmentId, SerialNo);
+
+        //    var qrCode = QrCode.EncodeText(code, QrCode.Ecc.Medium);
+
+        //    // Create a bitmap from the QR code data
+        //    var qrCodeBitmap = qrCode.ToBitmap(5, 3);
+
+        //    //using (Graphics graphics = Graphics.FromImage(qrCodeBitmap))
+        //    //{
+
+        //    //    using (Font font = new Font(FontFamily.GenericSansSerif, 10, FontStyle.Bold))
+        //    //    {
+        //    //        graphics.DrawString("Al Bayader", font, Brushes.Black, new PointF(20, 10));
+        //    //    }
+        //    //}
+
+        //    var logoImage = Image.FromFile("images/b.png");
+
+        //    //logoImage = ResizeImage(logoImage, 150, 30);
+        //    // Calculate the position to center the logo on the QR code
+        //    //logo at top
+        //    //float x = (qrCodeBitmap.Width - logoImage.Width) / 2f;
+        //    //float y =5;
+
+        //    float x = (qrCodeBitmap.Width - logoImage.Width) / 2f;
+        //    float y = (qrCodeBitmap.Height - logoImage.Height) / 2f;
+        //    // Draw the logo on the bitmap
+        //    using (Graphics graphics = Graphics.FromImage(qrCodeBitmap))
+        //    {
+        //        graphics.DrawImage(logoImage, x, y);
+        //    }
+
+        //    string imgName = string.Format("{0}{1}qr.png", EquipmentId, SerialNo);
+
+        //    // Save the bitmap to a file
+        //    qrCodeBitmap.Save("Uploads/"+imgName);
+
+        //    return imgName;
+        //}
         private Image ResizeImage(Image image, int width, int height)
         {
             var resizedImage = new Bitmap(width, height);
