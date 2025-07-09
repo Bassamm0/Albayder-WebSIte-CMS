@@ -138,6 +138,7 @@
                        </select>
                     </div>
                         <!-- AREA CHART -->
+                    <div id="dashboardContainer"></div>
                           <div class="col-md-6 col-lg-6 col-sm">
                          <div class="card card">
                             <div class="card-header">
@@ -300,6 +301,7 @@
     @*<input type="hidden" id="utoken" name="utoken" value="@Model.token" />*@
 
 </div>
+<div id="dashboardLoading" style="display:none;">Loading...</div>
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
 <!-- Bootstrap 4 -->
@@ -307,4 +309,5 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<script src="js/Dashboard/dashboard.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
+
+<script type="module" src="/js/pages/dashboardModule.js"></script>

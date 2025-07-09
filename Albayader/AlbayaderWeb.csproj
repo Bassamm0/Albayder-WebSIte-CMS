@@ -43,6 +43,7 @@
   <ItemGroup>
     <Folder Include="wwwroot\js\components\" />
     <Folder Include="wwwroot\js\lib\" />
+    <Folder Include="wwwroot\js\modules\api\" />
     <Folder Include="wwwroot\js\services\auth\" />
     <Folder Include="wwwroot\plugins\lightBox\" />
   </ItemGroup>

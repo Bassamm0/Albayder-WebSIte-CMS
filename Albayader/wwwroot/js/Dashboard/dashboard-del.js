@@ -1,8 +1,7 @@
 ﻿$(document).ready(function () {
 
 
-    const APIURL = $('#APIURI').val();
-    const UploadUrl = $('#Uploadlocation').val();
+    const APIURL = $('#APIURI').val()
     const role = $('#uRol').val();
     var jtoken = $('#utoken').val(); 
    
