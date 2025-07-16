@@ -4,7 +4,7 @@ import { setupResponsiveElements } from './modules/utils/coreUtils.js';
 import { resetForm, resetErrorValidation } from './modules/utils/formUtils.js';
 import { registerCustomValidations } from './modules/validation/customRules.js';
 
-import { configureLoginValidation } from '../modules/validation/loginValidation.js';
+import { configureLoginValidation } from './modules/validation/loginValidation.js';
 
 export const initLoginPage = () => {
     // Set timezone

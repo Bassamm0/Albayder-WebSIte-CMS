@@ -52,7 +52,7 @@
                   </div>
                    <div class="form-group">
                     <label>Country</label>
-                    <select name="ddCountry" id="ddCountry" class="form-control select2" style="width: 100%;">
+                                        <select name="ddCountry" id="ddCountry" class="form-control select2" style="width: 100%;" data-selected="@Model._companay.CountryId">
                  
     
                     </select>
@@ -107,15 +107,7 @@
                      <input type="hidden" id="hdCompanyId" name="hdCompanyId" value="@Model._companay.CompanyID"/>
                      
                    
-                   @section Scripts{
-                        <script type="text/javascript">
-                        $(document).ready(function () {
-                        $('.select2').select2();
-                        $("#ddCountry").val(@Model._companay.CountryId).trigger('change');
-                        })
-                         </script>
-                       }
-
+                 
                         }
                         else
                         {
@@ -245,8 +237,7 @@
             <!-- Select2 -->
             <script src="plugins/select2/js/select2.full.min.js"></script>
 
-            <script src="~/js/company/companyValidation.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
-            <script src="~/js/company/manageCompany.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
+            <script type="module" src="~/js/pages/manageCompanyModule.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
 
             <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/tus-js-client@latest/dist/tus.min.js"></script>
 
@@ -255,8 +246,5 @@
 
             <script src="plugins/jquery-validation/jquery.validate.min.js"></script>
             <script src="plugins/jquery-validation/additional-methods.min.js"></script>
-
-           
-
 
            

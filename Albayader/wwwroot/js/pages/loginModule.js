@@ -1,5 +1,5 @@
 ﻿// Import only what's needed (validation rules)
-import { configureLoginValidation } from '../modules/validation/loginValidation.js';
+import { configureLoginValidation } from '../modules/validation/loginvalidation.js';
 
 // Main login initialization
 const initLogin = () => {
