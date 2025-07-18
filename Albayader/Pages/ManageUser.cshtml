@@ -179,21 +179,28 @@
                      
                      <input type="hidden" id="hdUserId" name="hdUserId" value="@Model._User.UserId"/>
                      <input type="hidden" id="hdUserAndBranchId" name="hdUserAndBranchId" value="@Model._User.UserAndBranchId"/>
-                    
-                
-                     
-                    @section Scripts{
-                        <script type="text/javascript">
-                        $(document).ready(function () {
-                        $('.select2').select2();
-                        $("#ddCountry").val(@Model._User.CountryId).trigger('change');
-                        $("#ddNationality").val(@Model._User.Nationality).trigger('change');
-                        $("#ddBranch").val(@Model._User.BranchId).trigger('change');     
-                        $("#ddPosition").val(@Model._User.PositionId).trigger('change');
-                        $("#ddAuth").val(@Model._User.AuthLevelRefId).trigger('change');
-                        })
-                         </script>
-                       }
+
+
+
+                                @section Scripts {
+                                    <script type="text/javascript">
+                                        $(document).ready(function () {
+                                            // Initialize Select2 once all dropdowns are loaded
+                                            $('.select2').select2();
+
+                                            // Use a small delay to ensure select2 is fully initialized before setting values
+                                            setTimeout(function () {
+                                             
+                                                $("#ddCountry").val(@Model._User.CountryId).trigger('change');
+                                                $("#ddNationality").val(@Model._User.Nationality).trigger('change');
+                                                $("#ddBranch").val(@Model._User.BranchId).trigger('change');
+                                                $("#ddPosition").val(@Model._User.PositionId).trigger('change');
+                                                $("#ddAuth").val(@Model._User.AuthLevelRefId).trigger('change');
+                                            }, 200); // Adjust delay if needed
+                                        });
+                                    </script>
+                                }
+
 
                    }else{
  
@@ -408,7 +415,8 @@
         <script src="plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
         <!-- date-range-picker -->
 <script src="plugins/daterangepicker/daterangepicker.js"></script>
-            <script src="~/js/Users/ManageUsers.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
+ 
+<script type="module" src="~/js/pages/manageusersmodule.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
 
             <script src="plugins/jquery-validation/jquery.validate.min.js"></script>
             <script src="plugins/jquery-validation/additional-methods.min.js"></script>
