@@ -108,8 +108,10 @@
                                 @section Scripts {
                                 <script type="text/javascript">
                                     $(document).ready(function () {
+                                        setTimeout(()=>{
+                                            $('#ddequipment').val(@Model._qrcode.EquipmentId).trigger('change');
 
-                                        $('#ddequipment').val(@Model._qrcode.EquipmentId).trigger('change');
+                                        },200)
                                        
                                            
                                         })
@@ -225,7 +227,8 @@
 <!-- date-range-picker -->
 <!-- Select2 -->
 <script src="plugins/select2/js/select2.full.min.js"></script>
-<script src="~/js/qr/Manageqrcode.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
+
+<script src="~/js/pages/manageqrmodule.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
 
 <!-- Summernote -->
 <script src="plugins/summernote/summernote-bs4.min.js"></script>

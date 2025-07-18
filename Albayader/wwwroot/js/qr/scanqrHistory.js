@@ -1,9 +1,6 @@
 ﻿
 $(document).ready(function () {
 
-    const APIURL = $('#APIURI').val();
-
-    var controlId;
     $('#closebtn').css('display', 'none')
 
     var video = document.createElement("video");

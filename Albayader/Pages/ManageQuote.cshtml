@@ -211,34 +211,41 @@
                                     {
                     
                                     }
-                                @section Scripts{
-                                        <script type="text/javascript">
-                                                $(document).ready(function () {
-                                                     var arr = @Html.Raw(@Json.Serialize(@arrayused));
-                                                    var items=[];
-                                                var count =0;
-                                                if (@Model._Quote.QouteDetails.Count > 0)
-                                                    {
-                                                      count = @Model._Quote.QouteDetails.Count;
+                                @section Scripts {
+                                    <script type="text/javascript">
+                                        $(document).ready(function () {
+                                            const materials = @Html.Raw(Json.Serialize(@arrayused));
+                                            const items = [];
+                                            const quoteDetailsCount = @Model._Quote.QouteDetails.Count;
 
-                                                         for(var i=0;i<count;i++){
-                                                            
-                                                            $('#Material'+(i)).select2();
-                                                            $('#Material'+(i)).val(arr[i]).trigger('change');
-                                                            items.push(i);
-                                                        }
-                                                    
-                                                    }
+                                            if (quoteDetailsCount > 0) {
+                                                for (let i = 0; i < quoteDetailsCount; i++) {
+                                                    const materialId = materials[i];
+                                                    const $select = $(`#Material${i}`);
 
-                                                    $('#ddStatus').val(@Model._Quote.QuotationStatusId).trigger('change');
-                                                    $('#ddCompanies').val(@Model._Quote.CompanyId).trigger('change');
-                                                    $('#ddBranch').val(@Model._Quote.BranchId).trigger('change');
-                                                    $('#ddService').val(@Model._Quote.ServiceId).trigger('change');
-                                                    $('#itemsids').val(items)
-                                     
-                                                })
-                                        </script>
-                                        }
+                                                    // Delay ensures options are rendered before selection
+                                                    setTimeout(() => {
+                                                        $select.val(materialId).trigger('change');
+                                                    }, 100);
+
+                                                    // Initialize select2 AFTER setting the value
+                                                    $select.select2();
+                                                    items.push(i);
+                                                }
+                                            }
+
+                                            setTimeout(() => {
+                                                $('#ddStatus').val(@Model._Quote.QuotationStatusId).trigger('change');
+                                                $('#ddCompanies').val(@Model._Quote.CompanyId).trigger('change');
+                                                $('#ddBranch').val(@Model._Quote.BranchId).trigger('change');
+                                                $('#ddService').val(@Model._Quote.ServiceId).trigger('change');
+                                            }, 100);
+
+                                            $('#itemsids').val(items);
+                                        });
+                                    </script>
+                                }
+
 
                                         }
                                         else
@@ -397,8 +404,9 @@
 <!-- date-range-picker -->
 
 
-<script src="~/js/quote/quoteManegment.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
-
+@* <script src="~/js/quote/quoteManegment.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
+ *@
+ <script type="module" src="~/js/pages/qoutemanagementmodule.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
 
 <script src="plugins/jquery-validation/jquery.validate.min.js"></script>
 <script src="plugins/jquery-validation/additional-methods.min.js"></script>
