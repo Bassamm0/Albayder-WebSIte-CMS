@@ -4,9 +4,6 @@
 
     const jtoken = $('#utoken').val();
 
-
-
-
     $(".fileImage").fileinput({
         initialPreviewAsData: true,
         allowedFileExtensions: ['jpg', 'png', 'gif', 'jpeg', 'pdf', 'mov', 'mp4'],
@@ -184,9 +181,6 @@
                 $('#uploadError').text('Please choose image to upload')
                 return;
             }
-
-      
-
 
       var  branchId= $('#ddBranch').val();
         if ($("#preStartForm").valid()) {

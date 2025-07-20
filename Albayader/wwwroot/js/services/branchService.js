@@ -1,6 +1,7 @@
 ﻿// /wwwroot/js/services/branchService.js
 
 export function setupBranchDeletion(jtoken) {
+    
     $('body').on('click', '.deleteBtn', function () {
         const branchName = $(this).attr('branchName');
         const branchId = $(this).attr('branchid');
@@ -10,6 +11,7 @@ export function setupBranchDeletion(jtoken) {
     });
 
     $('body').on('click', '#Deletebranch', function () {
+       
         const branchId = $('#deletedbranchId').val();
         const url = `branchs?handler=Deletebranch&id=${branchId}`;
 
