@@ -112,9 +112,10 @@
                         if (arole == "Administrator") {
                             editData = '<li class="changeDatecss" serviceid="' + data.serviceId + '"><a  class="dropdown-item " href="#"  data-toggle="modal" data-target="#modal-ChangeDate">Change Date</a></li>'
                             if (data.serviceTypeId == 1) {
-                                editData += '<li class="editDatecss" serviceid="' + data.serviceId + '"><a target="_blank"  class="dropdown-item " href="editpreventiveaws?ServiceId=' + data.serviceId + '" >Edit</a></li>'
+                                editData += '<li class="editDatecss" serviceid="' + data.serviceId + '"><a target="_blank"  class="dropdown-item " href="preventiveaws?ServiceId=' + data.serviceId + '&sMode=Edit" >Edit</a></li>'
+
                             } else {
-                                editData += '<li class="editDatecss" serviceid="' + data.serviceId + '"><a target="_blank"  class="dropdown-item " href="editcorrectivenew?ServiceId=' + data.serviceId + '" >Edit</a></li>'
+                                editData += '<li class="editDatecss" serviceid="' + data.serviceId + '"><a target="_blank"  class="dropdown-item " href="correctivenew?ServiceId=' + data.serviceId + '&sMode=Edit" >Edit</a></li>'
 
                             }
                             editData += '<li class="changeBranchcss" serviceid="' + data.serviceId + '" companyId="' + data.companyId + '"><a  class="dropdown-item " href="#"  data-toggle="modal" data-target="#modal-updateBranch">Change Branch</a></li>'

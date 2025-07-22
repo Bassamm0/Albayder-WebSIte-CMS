@@ -21,10 +21,12 @@ namespace AlbayaderWeb.Pages
         public string errorMessage { get; set; }
         public string timezone { get; set; }
         public string role { get; set; }
+        public int statusId { get; set; }
+        public string _sMode { get; set; } = "Save Draft";
 
         public ECorrectiveServiceModel _service = new ECorrectiveServiceModel();
 
-        public async Task<IActionResult> OnGet(int ServiceId)
+        public async Task<IActionResult> OnGet(int ServiceId,string sMode)
         {
 
             if (HttpContext.Session.GetString("token") == null || HttpContext.Session.GetString("token") == "")
@@ -46,22 +48,46 @@ namespace AlbayaderWeb.Pages
             apiurl = AppConfig.APIUrl;
             uploadurl = AppConfig.UploadURL;
             Cloudstore = Convert.ToBoolean(AppConfig.Cloudstore);
-
+            _sMode = sMode;
             _ServiceId = ServiceId;
             _service = await getService(ServiceId);
             //convert datetime to timezone          
             _service.CreatedDate = UtilityHelper.convertUTCtoTimeZone(_service.CreatedDate, timezone);
 
-            if (_service.ServiceDetails.Count > 0)
+            if (_service.ServiceDetails.Count > 0 && !string.IsNullOrEmpty(_service.ServiceDetails[0].ReportedDate))
             {
-                DateTime oDate = DateTime.ParseExact(_service.ServiceDetails[0].ReportedDate, "M/d/yyyy hh:mm:ss tt", System.Globalization.CultureInfo.InvariantCulture);
+                try
+                {
+                    // Parse the original date string (e.g., "7/20/2025 12:00:00AM")
+                    DateTime oDate = DateTime.ParseExact(
+                        _service.ServiceDetails[0].ReportedDate.Trim(),
+                        "M/d/yyyy h:mm:ss tt",  // Note: "h" instead of "hh" for 12-hour format
+                        System.Globalization.CultureInfo.InvariantCulture
+                    );
 
-                _service.ServiceDetails[0].ReportedDate = oDate.ToString("dd-MM-yyyy");
+                    // Convert to your desired format (e.g., "20-07-2025")
+                    _service.ServiceDetails[0].ReportedDate = oDate.ToString("dd-MM-yyyy");
+                }
+                catch (FormatException ex)
+                {
+                    // Fallback to current date if parsing fails
+                    _service.ServiceDetails[0].ReportedDate = DateTime.Now.ToString("dd-MM-yyyy");
+                    // Consider logging the error
+
+                }
             }
 
 
-            int statusId = _service.StatusId;
-            if (statusId != 1 && statusId != 3)
+             statusId = _service.StatusId;
+            if (sMode == "Edit")
+            {
+                _sMode = "Update";
+            }
+            else
+            {
+                _sMode = "Save Draft";
+             }
+            if (statusId != 1 && statusId != 3 && sMode != "Edit")
             {
                 return Redirect("Dashboard");
             }

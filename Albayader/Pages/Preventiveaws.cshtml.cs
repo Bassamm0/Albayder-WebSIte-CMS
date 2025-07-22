@@ -19,12 +19,13 @@ namespace AlbayaderWeb.Pages
         public int _ServiceId { get; set; }
         public string errorMessage { get; set; }
         public string timezone { get; set; }
-
+        public int statusId { get; set; }
+        public string _sMode { get; set; } = "Save Draft";
 
         public EServiceModel _service = new EServiceModel();
 
 
-        public async Task<IActionResult> OnGet(int BranchId, int ServiceId)
+        public async Task<IActionResult> OnGet(int ServiceId,string sMode)
         {
 
             if (HttpContext.Session.GetString("token") == null || HttpContext.Session.GetString("token") == "")
@@ -46,15 +47,25 @@ namespace AlbayaderWeb.Pages
             apiurl = AppConfig.APIUrl;
             uploadurl = AppConfig.UploadURL;
 
-
+            _sMode = sMode;
 
             _service = await getService(ServiceId);
             //convert datetime to timezone          
             _service.CreatedDate = UtilityHelper.convertUTCtoTimeZone(_service.CreatedDate, timezone);
 
 
-            int statusId = _service.StatusId;
-            if (statusId != 1 && statusId != 3)
+             statusId = _service.StatusId;
+
+            if (sMode == "Edit")
+            {
+                _sMode = "Update";
+            }
+            else
+            {
+                _sMode = "Save Draft";
+             }
+
+            if (statusId != 1 && statusId != 3 && sMode != "Edit")
             {
                 return Redirect("Dashboard");
             }

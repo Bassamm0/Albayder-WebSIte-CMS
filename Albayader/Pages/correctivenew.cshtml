@@ -406,10 +406,27 @@
                             </button>
 
                         </div>
+                        
+                        @if (@Model._sMode=="Update"){
                         <div class="col">
+                            <button type="button" id="SaveDraft" class="btn btn-block btn-info btn-lg">
+
+                                <i class="fa-solid fa-pen-nib"></i> @Model._sMode
+                            </button>
+                        </div>
+                        <div class="col">
+
+                            <button type="button" class="btn btn-block btn-default btn-lg" id="cancelbtn" >
+                                <i class="fa-solid fa-arrow-right"></i>
+                                Cancel
+                            </button>
+
+                        </div>
+                        }else{
+                         <div class="col">
                             <button type="button" id="SaveDraft" class="btn btn-block btn-default btn-lg">
 
-                                <i class="fa-solid fa-pen-nib"></i> Save Draft
+                                <i class="fa-solid fa-pen-nib"></i> @Model._sMode
                             </button>
                         </div>
                         <div class="col">
@@ -419,6 +436,8 @@
                                 Continue
                             </button>
                         </div>
+                        }
+                       
 
                     </div>
                 </div>
@@ -443,6 +462,8 @@
         <input type="hidden" id="APIURI" name="APIURI" value="@Model.apiurl" />
         <input type="hidden" id="Uploadlocation" name="Uploadlocation" value="@Model.uploadurl" />
         <input type="hidden" id="serviceid" name="serviceid" value="@Model._ServiceId" />
+        <input type="hidden" id="retreiveStatusId" name="retreiveStatusId" value="@Model.statusId" />
+        <input type="hidden" id="sMode" name="sMode" value="@Model._sMode" />
 
 
         <!-- /.container-fluid -->
@@ -554,14 +575,15 @@
 <!-- InputMask -->
 
 
-@if (Model.Cloudstore)
-{
-<script src="~/js/Corrective/correctivenewaws.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
+@* @if (Model.Cloudstore)
+{ *@
+@* <script src="~/js/Corrective/correctivenewaws.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script> *@
+<script type="module" src="~/js/pages/correctiveModule.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
 
-}else{
+@* }else{
 <script src="~/js/Corrective/correctivenew.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
 
-}
+} *@
 
 
 

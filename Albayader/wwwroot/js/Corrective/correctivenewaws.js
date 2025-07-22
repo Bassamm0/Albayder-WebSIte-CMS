@@ -1,4 +1,4 @@
-﻿$(document).ready(function () {
+﻿    $(document).ready(function () {
 
     const APIURL = $('#APIURI').val();
     const UploadUrl = $('#Uploadlocation').val();

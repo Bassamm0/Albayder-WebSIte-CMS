@@ -385,10 +385,27 @@
                             </button>
 
                         </div>
+
+                        @if (@Model._sMode=="Update"){
                         <div class="col">
+                            <button type="button" id="SaveDraft" class="btn btn-block btn-info btn-lg">
+
+                                <i class="fa-solid fa-pen-nib"></i> @Model._sMode
+                            </button>
+                        </div>
+                        <div class="col">
+
+                            <button type="button" class="btn btn-block btn-default btn-lg" id="cancelbtn" >
+                                <i class="fa-solid fa-arrow-right"></i>
+                                Cancel
+                            </button>
+
+                        </div>
+                        }else{
+                         <div class="col">
                             <button type="button" id="SaveDraft" class="btn btn-block btn-default btn-lg">
 
-                                <i class="fa-solid fa-pen-nib"></i> Save Draft
+                                <i class="fa-solid fa-pen-nib"></i> @Model._sMode
                             </button>
                         </div>
                         <div class="col">
@@ -398,6 +415,7 @@
                                 Continue
                             </button>
                         </div>
+                        }
 
                     </div>
                 </div>
@@ -410,6 +428,10 @@
     <input type="hidden" id="APIURI" name="APIURI" value="@Model.apiurl" />
     <input type="hidden" id="Uploadlocation" name="Uploadlocation" value="@Model.uploadurl" />
     <input type="hidden" id="serviceid" name="serviceid" value="@Model._service.ServiceId" />
+    <input type="hidden" id="retreiveStatusId" name="retreiveStatusId" value="@Model.statusId" />
+    <input type="hidden" id="sMode" name="sMode" value="@Model._sMode" />
+
+
 </div>
 
 
@@ -520,7 +542,8 @@
 <!-- Select2 -->
 <script src="plugins/select2/js/select2.full.min.js"></script>
 
-<script src="~/js/preventive/preventiveaws.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
+@* <script src="~/js/preventive/preventiveaws.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script> *@
+<script type="module" src="~/js/pages/preventiveModule.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
 
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/tus-js-client@latest/dist/tus.min.js"></script>
 <script src="~/js/preventive/Equipments.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>

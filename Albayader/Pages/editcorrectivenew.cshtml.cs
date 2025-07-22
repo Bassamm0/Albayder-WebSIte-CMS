@@ -55,13 +55,31 @@ namespace AlbayaderWeb.Pages
 
             if (_service.ServiceDetails.Count > 0)
             {
-                DateTime oDate = DateTime.ParseExact(_service.ServiceDetails[0].ReportedDate, "M/d/yyyy hh:mm:ss tt", System.Globalization.CultureInfo.InvariantCulture);
 
-                _service.ServiceDetails[0].ReportedDate = oDate.ToString("dd-MM-yyyy");
+                try
+                {
+                    // Parse the original date string (e.g., "7/20/2025 12:00:00AM")
+                    DateTime oDate = DateTime.ParseExact(
+                        _service.ServiceDetails[0].ReportedDate.Trim(),
+                        "M/d/yyyy h:mm:ss tt",  // Note: "h" instead of "hh" for 12-hour format
+                        System.Globalization.CultureInfo.InvariantCulture
+                    );
+
+                    // Convert to your desired format (e.g., "20-07-2025")
+                    _service.ServiceDetails[0].ReportedDate = oDate.ToString("dd-MM-yyyy");
+                }
+                catch (FormatException ex)
+                {
+                    // Fallback to current date if parsing fails
+                    _service.ServiceDetails[0].ReportedDate = DateTime.Now.ToString("dd-MM-yyyy");
+                    // Consider logging the error
+
+                }
+
             }
 
 
-           
+
             statusId = _service.StatusId;
             if (statusId != 5 && statusId != 7)
             {

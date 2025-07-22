@@ -1,9 +1,9 @@
 import { fetchCompanies, fetchCompanyBranches, fetchOwnerUsers, uploadPreventiveImages } from '../services/initiatePreventiveApi.js';
 import { populate } from '../utils/utils.js';
-import { setupFileInput } from '../ui/fileInputSetup.js';
+import { setupMultiFileInput } from '../ui/fileInputSetup.js';
 import { setupPreventiveFormValidation } from '../validation/initPreventiveformValidation.js';
 
-setupFileInput();
+setupMultiFileInput();
 
 $(document).ready(() => {
   $('.select2').select2();
