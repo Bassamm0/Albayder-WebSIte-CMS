@@ -117,17 +117,7 @@
             EndtDate: { greaterThan: "#startDate" }
 
         },
-        //messages: {
-        //    LoginEmailName: {
-        //        required: "Please enter a email address",
-        //        email: "Please enter a valid email address"
-        //    },
-        //    LoginPasswordName: {
-        //        required: "Please provide a password",
-        //        minlength: "Your password must be at least 8 characters long"
-        //    },
-
-        //},
+       
         errorElement: 'span',
         errorPlacement: function (error, element) {
             error.addClass('invalid-feedback');

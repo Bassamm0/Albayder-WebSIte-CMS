@@ -346,16 +346,10 @@
 <script src="plugins/momentjs/momentjs.js"></script>
 <script src="plugins/momentjs/momentTinezone.js"></script>
 <script src="plugins/momentjs/momentwithdata.js"></script>
-@if (Model.Cloudstore)
-{
-    <script src="~/js/Report/unpublishedaws.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
 
-}
-else
-{
-    <script src="~/js/Report/unpublished.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
+<script type="module" src="~/js/pages/upublishedModule.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
 
-}
+
 
 
 <script src="~/js/Report/export.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>

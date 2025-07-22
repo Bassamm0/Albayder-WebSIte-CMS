@@ -178,9 +178,10 @@
                        @section Scripts{
                         <script type="text/javascript">
                         $(document).ready(function () {
+                          setTimeout(() => {
                         $('.select2').select2();
-                                        $("#ddType").val(@Model._event.eventTypeId).trigger('change');
-                        console.log('type',$('#hdEventTypeId').val())
+                            $("#ddType").val(@Model._event.eventTypeId).trigger('change');
+                            console.log('type',$('#hdEventTypeId').val())
                             if($('#hdEventTypeId').val() == 1 || $('#hdEventTypeId').val() == 2){
                                 $('#eventFixHolder').css('display', 'block')
                                
@@ -188,7 +189,7 @@
                                 $("#ddBranch").val(@Model._event.branchId).trigger('change');
                                 $("#ddTechnicain").val(@Model._event.TechnicanId).trigger('change');
                             }
-                     
+                      }, 100);
                         })
                          </script>
                        }
@@ -368,7 +369,7 @@
         <!-- date-range-picker -->
 
         
-            <script src="~/js/Calendar//manageEvent.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
+            <script type="module" src="~/js/pages/manageEventModule.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
 
 
             <script src="plugins/jquery-validation/jquery.validate.min.js"></script>

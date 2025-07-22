@@ -2,7 +2,6 @@
 $(document).ready(function () {
 
     const APIURL = $('#APIURI').val();
-    const UploadUrl = $('#Uploadlocation').val();
     var jtoken = $('#utoken').val();
     var eventObj = []
     getevents()
