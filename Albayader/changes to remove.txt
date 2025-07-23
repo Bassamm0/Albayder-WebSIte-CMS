@@ -1,0 +1,5 @@
+            
+AppConfiguration.cs
+var path = Path.Combine(Directory.GetCurrentDirectory(), "albayader/appsettings.json");
+remove albayader/
+

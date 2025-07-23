@@ -1,0 +1,5 @@
+
+run deguger 
+create launch.json
+create tasks.json
+dotnet run --urls=https://localhost:44322
