@@ -1,27 +1,27 @@
 using AlbayaderWeb.Pages;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.Extensions.Options;
 using System.Globalization;
-
-
 
 var builder = WebApplication.CreateBuilder(args);
 
+// 1️⃣ Add localization and set resource path
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
+// 2️⃣ Add MVC with view and data annotation localization
 builder.Services
     .AddControllersWithViews()
-    .AddRazorRuntimeCompilation();
+    .AddRazorRuntimeCompilation()
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization();
 
-// Add services to the container.
+// 3️⃣ Register Razor Pages and HTTP client
 builder.Services.AddHttpClient<ManageqrcodeModel>();
 builder.Services.AddRazorPages();
 
-// session
+// 4️⃣ Register session services
 builder.Services.AddDistributedMemoryCache();
-
-builder.Services.AddControllersWithViews();
-
-builder.Services.AddDistributedMemoryCache();
-
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromDays(3);
@@ -29,41 +29,58 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 
+// 5️⃣ Configure supported cultures
+var supportedCultures = new List<CultureInfo>
+{
+    new CultureInfo("en"),
+    new CultureInfo("ar")
+};
+
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture("en");
+    options.SupportedCultures = supportedCultures;
+    options.SupportedUICultures = supportedCultures;
+
+    // Enable query string switching (?culture=ar)
+    options.RequestCultureProviders.Insert(0, new QueryStringRequestCultureProvider());
+});
+
 
 var app = builder.Build();
+
+// 6️⃣ Enable session
 app.UseSession();
-// Configure the HTTP request pipeline.
+
+// 7️⃣ Setup global error handler
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
-
 }
 
+// 8️⃣ Standard middleware
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
 
-var cultures = new List<CultureInfo> {
-    new CultureInfo("en"),
-    new CultureInfo("fr")
-};
-app.UseRequestLocalization(options => {
-    options.DefaultRequestCulture = new Microsoft.AspNetCore.Localization.RequestCulture("en");
-    options.SupportedCultures = cultures;
-    options.SupportedUICultures = cultures;
-});
+// 9️⃣ Enable localization middleware
+var locOptions = app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>();
+app.UseRequestLocalization(locOptions.Value);
+
 app.UseAuthorization();
+
+// 10️⃣ Routes
 app.UseEndpoints(endpoints =>
 {
     endpoints.MapRazorPages();
     endpoints.MapControllerRoute(
         name: "default",
         pattern: "{controller=Home}/{action=Index}/{id?}");
-
 });
+
+// 11️⃣ Disable static file caching
 app.UseStaticFiles(new StaticFileOptions
 {
     OnPrepareResponse = ctx =>
@@ -75,7 +92,5 @@ app.UseStaticFiles(new StaticFileOptions
 });
 
 app.MapRazorPages();
-
-
 
 app.Run();

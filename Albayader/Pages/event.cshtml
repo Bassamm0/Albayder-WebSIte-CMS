@@ -100,18 +100,18 @@
                                                                       <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
                                   
 
-                                                                           <li class="ViewEvent" EventId="@item.EventId"  data-toggle="modal" data-target="#modal-view"><a  class="dropdown-item " href="#"  >View Event</a></li>
+                                                                           <li class="ViewEvent" EventId="@item.EventId"  data-toggle="modal" data-target="#modal-view"><a  class="dropdown-item " href="#"  >View</a></li>
                                                                           <li class="EditEvent" EventId="@item.EventId">
                                                                              @* <a  class="dropdown-item " href="ManageEvent?Smode=edit&id=@item.EventId"  >Edit Event</a></li>*@
                                                                           
                                                                           <button type="submit" class="dropdown-item" asp-page-handler="EditEvent"
                                                                               asp-route-companyid="@item.EventId"
                                                                              asp-route-id="@item.EventId" >
-                                                                                 Edit Event</button></li>
+                                                                                 Edit</button></li>
 
 
                                                                                 <li class="deleteEvent" EventName="@item.title" EventId="@item.EventId" data-toggle="modal" data-target="#modal-delete">
-                                                                                    <a class="dropdown-item text-danger" href="#">Delete Event</a>
+                                                                                    <a class="dropdown-item text-danger" href="#">Delete</a>
                                                                                 </li>
                                                                           
                                                                           @if (@item.statusId != 5)
