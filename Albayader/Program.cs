@@ -1,15 +1,16 @@
-using System.Globalization;
-using Microsoft.AspNetCore.Localization;
 using AlbayaderWeb.Pages;
-using Microsoft.Extensions.Options;
+using AlbayaderWeb.Resources.Pages;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Razor;
+using Microsoft.Extensions.Options;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ✅ Localization - Configure resource path
+// 1. Add Localization Services
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
-// ✅ Supported Cultures Configuration
+// 2. Configure Supported Cultures
 var supportedCultures = new[]
 {
     new CultureInfo("en"),
@@ -21,25 +22,33 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     options.DefaultRequestCulture = new RequestCulture("en");
     options.SupportedCultures = supportedCultures;
     options.SupportedUICultures = supportedCultures;
-    
-    // Optional: Add culture providers if needed
-    options.RequestCultureProviders.Insert(0, new QueryStringRequestCultureProvider());
-    options.RequestCultureProviders.Insert(1, new CookieRequestCultureProvider());
+
+    // Add culture providers (optional)
+    options.RequestCultureProviders = new List<IRequestCultureProvider>
+    {
+        new QueryStringRequestCultureProvider(),
+        new CookieRequestCultureProvider(),
+        new AcceptLanguageHeaderRequestCultureProvider()
+    };
 });
 
-// ✅ Razor Pages & Controllers with localization
+// 3. Add Controllers and Views with Localization
 builder.Services
     .AddControllersWithViews()
-    .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix) // Add suffix format
-    .AddDataAnnotationsLocalization()
-    .AddRazorRuntimeCompilation();
+    .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
+    .AddDataAnnotationsLocalization(options =>
+    {
+        options.DataAnnotationLocalizerProvider = (type, factory) =>
+            factory.Create(typeof(SharedResource));
+    });
 
-builder.Services.AddRazorPages();
+// 4. Add Razor Pages with Localization
+builder.Services.AddRazorPages()
+    .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
+    .AddDataAnnotationsLocalization();
 
-// ✅ Add HttpClient for injected model (if needed)
+// 5. Add other services (keep your existing services)
 builder.Services.AddHttpClient<ManageqrcodeModel>();
-
-// ✅ Session Support
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
@@ -50,7 +59,7 @@ builder.Services.AddSession(options =>
 
 var app = builder.Build();
 
-// ✅ Middleware order is important
+// 6. Configure the HTTP request pipeline
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
@@ -61,15 +70,15 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 
-// ✅ Session before localization
 app.UseSession();
 
-// ✅ Use Localization (using the pre-configured options from services)
-app.UseRequestLocalization(app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>().Value);
+// 7. Enable Request Localization
+app.UseRequestLocalization(app.Services
+    .GetRequiredService<IOptions<RequestLocalizationOptions>>().Value);
 
 app.UseAuthorization();
 
-// ✅ Endpoint routing
+// 8. Configure Endpoints
 app.UseEndpoints(endpoints =>
 {
     endpoints.MapRazorPages();
