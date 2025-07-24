@@ -200,7 +200,7 @@
     <value>Delete Confirmation</value>
   </data>
   <data name="Delete_Confirmation_MSG" xml:space="preserve">
-    <value>Are you sure you want to delete the company</value>
+    <value>Are you sure you want to delete the </value>
   </data>
   <data name="Delete_Confirmation_Picture_MSG" xml:space="preserve">
     <value>Are you sure you want to delete this picture</value>
