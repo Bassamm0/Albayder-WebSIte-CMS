@@ -86,7 +86,7 @@
 
                                     </button>
                                     <div class="dropdown-menu" style="border-top:0px;">
-                                        <div style="padding:10px;">Hi  @Context.Session.GetString("FullName")</div>
+                                        <div style="padding:10px;">Hi @Context.Session.GetString("FullName")</div>
                                         <div class="dropdown-divider" style="padding: 0;margin: 0;"></div>
                                         <a class="dropdown-item" href="ChangePassword">
                                             <i class="fa-solid fa-key"></i>  Change Password
@@ -148,13 +148,8 @@
 
                             </li>
 
-
-
-
-                            @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager" || @Context.Session.GetString("Role").ToLower() == "technicion")
-                            {
-
-
+                         @if (@Context.Session.GetString("Role").ToLower() == "administrator" || @Context.Session.GetString("Role").ToLower() == "manager" || @Context.Session.GetString("Role").ToLower() == "technicion")
+                             {
                                 <li class="nav-item">
                                     <a href="#" class="nav-link" id="serviceStartMenu">
                                         <i class="fa-solid fa-play"></i>
