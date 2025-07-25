@@ -1,5 +1,6 @@
 using AlbayaderWeb.Pages;
 using AlbayaderWeb.Resources.Pages;
+using AlbayaderWeb.Services;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.Extensions.Options;
@@ -56,7 +57,7 @@ builder.Services.AddSession(options =>
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
-
+builder.Services.AddSingleton<SharedResourceService>();
 var app = builder.Build();
 
 // 6. Configure the HTTP request pipeline

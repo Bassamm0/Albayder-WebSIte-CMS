@@ -1,17 +1,17 @@
 ﻿@page
 @model AlbayaderWeb.Pages.CompanyModel
+@using System.Resources
+@using System.Reflection
 @using AlbayaderWeb.Resources
-@using AlbayaderWeb.Resources.Pages
-@using Microsoft.AspNetCore.Mvc.Localization
-
-@inject IViewLocalizer Localizer
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
+  
     ViewData["Title"] ="Companies";
 }
 
-
 <div class="content-wrapper">
-    <h1>@Localizer["AL_Bayader_Users"]</h1>
+    <h1>@Localizer.GetString("Supervisor_Signature")</h1>
     <section class="content-header">
           <div class="container-fluid">
             <div class="row mb-2">

@@ -1,19 +1,24 @@
 ﻿@page
 @model AlbayaderWeb.Pages.branchsModel
+@using System.Resources
+@using System.Reflection
+@using AlbayaderWeb.Resources
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
-    ViewData["Title"] = @Model.title + " Branchs";
+ 
+    ViewData["Title"] = @Model.title + @Localizer.GetString("Branchs");
 }
-
 <div class="content-wrapper">
-     
+
     <section class="content-header">
           <div class="container-fluid">
             <div class="row mb-2">
               <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-left">
-                  <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                  <li class="breadcrumb-item " ><a href="company" >Companies</a> </li>
-                  <li class="breadcrumb-item active" id="titleBranch">@Model.title Branches</li>
+                  <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
+                  <li class="breadcrumb-item " ><a href="company" >@Localizer.GetString("Companies")</a> </li>
+                  <li class="breadcrumb-item active" id="titleBranch">@Model.title @Localizer.GetString("Branches")</li>
                 </ol>
               </div>
                <div class="col-sm-6">
@@ -82,12 +87,12 @@
                                                  <button type="submit" class="dropdown-item" asp-page-handler="EditBranch"
                                                  asp-route-companyname="@Model.title" asp-route-companyid="@Model.companyId"
                                                  asp-route-id="@item.BranchId" style="color: rgb(124, 123, 123);">
-                                                     <i class="fas fa-pen"></i> Edit</button>
+                                                     <i class="fas fa-pen"></i> @Localizer.GetString("Edit")</button>
                                              
                                              
                                             <div class="dropdown-divider"></div>
                                             <button class="dropdown-item text-danger deleteBtn" type="button" id="deleteBtn" name="deletBtn" branchid="@item.BranchId" branchName="@item.BranchName" data-toggle="modal" data-target="#modal-delete">
-                                                <i class="fas fa-trash"></i> Delete</button>
+                                                <i class="fas fa-trash"></i> @Localizer.GetString("Delete")</button>
                                         </div>
                                       </div>
                                     </div>  
@@ -116,24 +121,24 @@
         <div class="modal-dialog">
           <div class="modal-content">
             <div class="modal-header">
-              <h4 class="modal-title">Delete Confirmation</h4>
+              <h4 class="modal-title">@Localizer.GetString("Delete_Confirmation")</h4>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
             <div class="modal-body">
               <div id="Deletetext">
-                  Are you sure you want to delete the branch
+                 @Localizer.GetString("Delete_Confirmation_MSG")
                   <span style="font-weight:bold;" id=branchToDeleteName>
 
                   </span>
-                  <div class="deleteWarning" > Please note that this action can't be rolled back and the deleted data can't be retrived</div>
+                  <div class="deleteWarning" > @Localizer.GetString("Delete_Confirmation_RollBack")</div>
               </div>
             </div>
             <form method="post" id="deleteForm" enctype="multipart/form-data">
               <div class="modal-footer justify-content-between">
-              <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <button type="button" class="btn btn-danger" asp-page-handler="Deletebranch" asp-route-id="" id="Deletebranch">Delete</button>
+              <button type="button" class="btn btn-default" data-dismiss="modal">@Localizer.GetString("Close")</button>
+              <button type="button" class="btn btn-danger" asp-page-handler="Deletebranch" asp-route-id="" id="Deletebranch">@Localizer.GetString("Delete")</button>
               <input type="hidden" id="deletedbranchId" name="deletedbranchId" />
             </div>
             </form>
