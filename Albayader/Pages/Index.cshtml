@@ -1,7 +1,9 @@
 ﻿@page
 @model IndexModel
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
-    ViewData["Title"] = "Login";
+    ViewData["Title"] = @Localizer.GetString("Login");
      Layout = "~/Pages/Shared/_PlanLayout.cshtml";
 
 }
@@ -25,7 +27,7 @@
   <!-- /.login-logo -->
   <div class="card">
     <div class="card-body login-card-body">
-      <p class="login-box-msg">Sign in to Al Bayader Service</p>
+      <p class="login-box-msg">@Localizer.GetString("Sign_in_to_Al_Bayader_Service")</p>
 
       <form method="post" id="loginForm">
            <div class="form-group">
@@ -58,7 +60,7 @@
           </div>
           <!-- /.col -->
           <div class="col-4">
-            <button type="button" class="btn btn-info btn-block" id="lognBtn">Sign In</button>
+            <button type="button" class="btn btn-info btn-block" id="lognBtn">@Localizer.GetString("Sign_In")</button>
           </div>
           <!-- /.col -->
         </div>
@@ -69,7 +71,7 @@
       <!-- /.social-auth-links -->
 
       <p class="mb-1">
-        <a href="forgetpassword">I forgot my password</a>
+        <a href="forgetpassword">@Localizer.GetString("I_forgot_my_password")</a>
 
       </p>
      

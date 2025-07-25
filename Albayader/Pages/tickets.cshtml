@@ -1,7 +1,9 @@
 ﻿@page
 @model AlbayaderWeb.Pages.ticketsModel
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
-    ViewData["Title"] = "Tickets";
+    ViewData["Title"] = @Localizer.GetString("Tickets");
 }
 
 
@@ -20,15 +22,15 @@
             <div class="row mb-2">
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-left">
-                        <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                        <li class="breadcrumb-item active">Tickets</li>
+                        <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
+                        <li class="breadcrumb-item active">@Localizer.GetString("Tickets")</li>
                     </ol>
                 </div>
                 <div class="col-sm-6">
                    <div style="float:right;;" >
                   <ol class="breadcrumb float-sm-right">
                         <a href="request" class="btn btn-info" style="width:200px;">
-                            <i class="fa fa-headset"></i>    Submit A Ticket
+                            <i class="fa fa-headset"></i>    @Localizer.GetString("Submit_A_Ticket")
                         </a>
                     </ol>
                 </div>
@@ -37,7 +39,7 @@
                 <div style="float:right; padding-right:10px">
                       <ol class="breadcrumb float-sm-right">
                         <a href="requestforclient" class="btn btn-default" style="width:300px;">
-                            <i class="fa fa-headset"></i>    Submit A Ticket For Client
+                            <i class="fa fa-headset"></i>   @Localizer.GetString("Submit_A_Ticket_For_Client")
                         </a>
                     </ol>
                     
@@ -108,12 +110,12 @@
                                 </div>
                                 <div class="" style="width:165px;">
                                     <div style="float:left;padding-right:10px;">
-                                        <button type="button" class="btn btn-block btn-info" id="DateSearch">Apply</button>
+                                        <button type="button" class="btn btn-block btn-info" id="DateSearch">@Localizer.GetString("Apply")</button>
 
                                     </div>
 
                                     <div style="float:left;">
-                                        <button type="button" class="btn btn-block btn-default" id="DateReset">Reset</button>
+                                        <button type="button" class="btn btn-block btn-default" id="DateReset">@Localizer.GetString("Reset")</button>
 
                                     </div>
                                 </div>
@@ -121,7 +123,7 @@
                                
                                 <div class="col">
                                     <div class="form-group">
-                                        <a href="ticketclosed" class="btn btn-block btn-success" style="width: 160px;float: right;">Closed</a>
+                                        <a href="ticketclosed" class="btn btn-block btn-success" style="width: 160px;float: right;">@Localizer.GetString("Closed")</a>
                                     </div>
 
                                 </div>
@@ -140,23 +142,23 @@
                                         <table id="DrasftTbl" class="table table-bordered table-striped">
                                             <thead>
                                                 <tr>
-                                                    <th>Ref.</th>
-                                                    <th>Subject</th>
+                                                    <th>@Localizer.GetString("Ref")</th>
+                                                    <th>@Localizer.GetString("Subject")</th>
                                                      @if (Model.CompanyId == "2"){
-                                                    <th>Client</th>
+                                                    <th>@Localizer.GetString("Client")</th>
                                                      }
-                                                    <th>Branch</th>
-                                                    <th>Severity</th>
+                                                    <th>@Localizer.GetString("Branch")</th>
+                                                    <th>@Localizer.GetString("Severity")</th>
 
-                                                    <th>Created On</th>
-                                                    <th>Created By</th>
-                                                  @*  <th>Last Activity</th>*@
-                                                    <th>Assigned</th>
-                                                    <th>Service</th>
-                                                    <th>Status</th>
+                                                    <th>@Localizer.GetString("Created_On")</th>
+                                                    <th>@Localizer.GetString("Created_By")</th>
+                                                 
+                                                    <th>@Localizer.GetString("Assigned")</th>
+                                                    <th>@Localizer.GetString("Service")</th>
+                                                    <th>@Localizer.GetString("Status")</th>
                                                      @if (Model.CompanyId == "2")
                                                         {
-                                                    <th>Action</th>
+                                                    <th>@Localizer.GetString("Action")</th>
                                                         }
 
                                                 </tr>
@@ -194,7 +196,7 @@
                                                                          @if(   !String.IsNullOrEmpty(@item.AssignedUser.Trim())){
                                                                               <td> @item.AssignedUser </td>
                                                                          }else{
-                                                                              <td>Not Assigned </td>
+                                                                              <td>@Localizer.GetString("Not_Assigned")</td>
                                                                          }
 
                                                                     }
@@ -202,10 +204,10 @@
 
                                                                    @if(item.serviceId!=0){
                                                                   <td>@item.serviceId
-                                                                    Visit Planned On:@item.VisitPlanedTime
+                                                                    @Localizer.GetString("Visit_Planned_On"):@item.VisitPlanedTime
                                                                   </td>
                                                                    }else{
-                                                                  <td>No Service</td>
+                                                                  <td>@Localizer.GetString("No_Service")</td>
 
                                                                    }
                                                                
@@ -237,21 +239,21 @@
                                                                         <div class="dropdown">
                                                                             <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown"
                                                                                 aria-haspopup="true" aria-expanded="false">
-                                                                               Action
+                                                                               @Localizer.GetString("Action")
                                                                             </button>
                                                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
 
 
                                                                        
-                                                                            <a ticketid="@item.ticketId" class="dropdown-item assginUser" href="#" data-toggle="modal" data-target="#modal-assign">Assgin to</a>
+                                                                            <a ticketid="@item.ticketId" class="dropdown-item assginUser" href="#" data-toggle="modal" data-target="#modal-assign">@Localizer.GetString("Assgin_to")</a>
 
-                                                                            <a ticketid="@item.ticketId" class="dropdown-item changeStatus" href="#" data-toggle="modal" data-target="#modal-status">Change Status</a>
+                                                                            <a ticketid="@item.ticketId" class="dropdown-item changeStatus" href="#" data-toggle="modal" data-target="#modal-status">@Localizer.GetString("Change_Status")</a>
                                                                             @if (item.serviceId == 0)
                                                                             {
-                                                                                <a ticketid="@item.ticketId" companyId="@item.CompanyId" class="dropdown-item createService" href="#" data-toggle="modal" data-target="#modal-creatService">Create A Service</a>
+                                                                                <a ticketid="@item.ticketId" companyId="@item.CompanyId" class="dropdown-item createService" href="#" data-toggle="modal" data-target="#modal-creatService">@Localizer.GetString("Create_A_Service")</a>
 
                                                                             }
-                                                                            <a ticketid="@item.ticketId" class="dropdown-item closeTicket" href="#">Close</a>
+                                                                            <a ticketid="@item.ticketId" class="dropdown-item closeTicket" href="#">@Localizer.GetString("Close")</a>
 
                                                                        
 
@@ -325,19 +327,19 @@
                     <div class="col-md-12">
                         <div class="form-group">
                             <label for="exampleInputEmail1">
-                                The ticket <span class="statusTicketId"></span> status will be Changed to the selected
+                                @Localizer.GetString("The_ticket") <span class="statusTicketId"></span> @Localizer.GetString("status_will_be_Changed_to_the_selected")
                                 status
                             </label>
                             <form name="changeStatus" id="changeStatus" enctype="multipart/form-data">
                                 <select name="ddStatus" id="ddStatus" class="form-control select2 " style="width: 100%;">
-                                <option value="">Please Select Status</option>
-                                <option value="1">New</option>
-                                <option value="2">Inprocess</option>
-                                <option value="3">Tch. Waiting</option>
-                                <option value="4">Waiting for Client Res.</option>
-                                <option value="8">Waiting For Offer.</option>
-                                <option value="5">Breach </option>
-                                <option value="6">Onhold</option>
+                                <option value="">@Localizer.GetString("Please_Select_Status")</option>
+                                <option value="1">@Localizer.GetString("New")</option>
+                                <option value="2">@Localizer.GetString("Inprocess")</option>
+                                <option value="3">@Localizer.GetString("Tch_Waiting")</option>
+                                <option value="4">@Localizer.GetString("Waiting_for_Client_Res")</option>
+                                <option value="8">@Localizer.GetString("Waiting_For_Offer")</option>
+                                <option value="5">@Localizer.GetString("Breach") </option>
+                                <option value="6">@Localizer.GetString("Onhold")</option>
                           
 
 
@@ -350,8 +352,8 @@
             </div>
          
                 <div class="modal-footer justify-content-between">
-                    <button type="button" class="btn btn-default" id="changestatusclose" data-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-info" id="doChangeStatus" name="doChangeStatus">Change Status</button>
+                    <button type="button" class="btn btn-default" id="changestatusclose" data-dismiss="modal">@Localizer.GetString("Close")</button>
+                    <button type="button" class="btn btn-info" id="doChangeStatus" name="doChangeStatus">@Localizer.GetString("Change_Status")</button>
                     <input type="hidden" name="changeStatusServiceId" id="changeStatusServiceId" />
                 </div>
             
@@ -369,7 +371,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">Assgin to ticket <span id="assginTicketId"></span>  to user </h4>
+                <h4 class="modal-title">@Localizer.GetString("Assgin_to _ticket")<span id="assginTicketId"></span>  @Localizer.GetString("to_user") </h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -379,9 +381,9 @@
                     <div class="col-md-12">
                         <div class="form-group">
                             <form method="post" id="assignForm" enctype="multipart/form-data">
-                            <label for="exampleInputEmail1">The ticket will be assgin to the selected user</label>
+                            <label for="exampleInputEmail1">@Localizer.GetString("The_ticket_will_be_assgin_to")</label>
                             <select name="ddAssgin" id="ddAssgin" class="form-control select2" style="width: 100%;">
-                                <option value="">Please Select User</option>
+                                <option value="">@Localizer.GetString("Please Select User")</option>
                                     @if (Model.ViewUser!=null){
                                         @foreach (var user in @Model.ViewUser)
                                         {
@@ -401,8 +403,8 @@
             </div>
             
                 <div class="modal-footer justify-content-between">
-                    <button type="button" class="btn btn-default" data-dismiss="modal" id="assignClose">Close</button>
-                    <button type="button" class="btn btn-info" id="doAssignUser">Assgin</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" id="assignClose">@Localizer.GetString("Close")</button>
+                    <button type="button" class="btn btn-info" id="doAssignUser">@Localizer.GetString("Assgin")</button>
                     <input type="hidden" id="assginServiceId" name="assginServiceId" />
                 </div>
             
@@ -418,7 +420,7 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Create a Service for Ticket #<span id="assginTicketId"></span> </h4>
+                    <h4 class="modal-title">@Localizer.GetString("Create_a_Service_for_Ticket")#<span id="assginTicketId"></span> </h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -429,7 +431,7 @@
                             <div class="form-group">
                                 <form method="post" id="creatServiceForm" enctype="multipart/form-data">
                                 <div class="form-group">
-                                    <label for="exampleInputEmail1">Create  service for ticket <span id="createaserviceTicket"></span></label>
+                                    <label for="exampleInputEmail1">@Localizer.GetString("Create_service_for_ticket") <span id="createaserviceTicket"></span></label>
                                     <select name="ddBranch" id="ddBranch" class="form-control select2" style="width: 100%;">
                                       
                                       
@@ -443,23 +445,23 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                <label>Site Vist Type</label>
+                                <label>@Localizer.GetString("Site_Vist_Type")</label>
                                 <select name="ddVistType" id="ddVistType" class="form-control select2" style="width: 100%;">
-                                    <option value="">Select the vist type</option>
-                                    <option value="1">Planned</option>
-                                    <option value="2">Warranty</option>
-                                    <option value="3">Repairing</option>
-                                    <option value="4">Commissioning and Startup</option>
-                                    <option value="5">Installation</option>
-                                    <option value="6">Site Inspection</option>
-                                    <option value="7">Emergency</option>
-                                    <option value="7">Breakdown Emergency</option>
+                                    <option value="">@Localizer.GetString("Select_the_vist_type")</option>
+                                    <option value="1">@Localizer.GetString("Planned")</option>
+                                    <option value="2">@Localizer.GetString("Warranty")</option>
+                                    <option value="3">@Localizer.GetString("Repairing")</option>
+                                    <option value="4">@Localizer.GetString("Commissioning_and_Startup")</option>
+                                    <option value="5">@Localizer.GetString("Installation")</option>
+                                    <option value="6">@Localizer.GetString("Site_Inspection")</option>
+                                    <option value="7">@Localizer.GetString("Emergency")</option>
+                                    <option value="7">@Localizer.GetString("Breakdown_Emergency")</option>
 
 
                                 </select>
                             </div>
                                 <div class="form-group">
-                                    <label>Select Visit Time </label>
+                                    <label>@Localizer.GetString("Select_Visit_Time") </label>
                                     <div class="input-group date" id="startDateHolder" data-target-input="nearest">
                                         <input type="text" class="form-control datetimepicker-input"
                                                data-target="#VisitDate" id="VisitDate" name="VisitDate" placeholder="Select Visit Time" />
@@ -477,8 +479,8 @@
                 </div>
 
                 <div class="modal-footer justify-content-between">
-                    <button type="button" class="btn btn-default" data-dismiss="modal" id="createserviceClose">Close</button>
-                    <button type="button" class="btn btn-info" id="docreateaservice">create a service</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" id="createserviceClose">@Localizer.GetString("Close")</button>
+                    <button type="button" class="btn btn-info" id="docreateaservice">@Localizer.GetString("create_a_service")</button>
                     <input type="hidden" id="createServiceId" name="createServiceId" />
                 </div>
 

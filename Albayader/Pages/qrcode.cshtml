@@ -1,7 +1,9 @@
 ﻿@page
 @model AlbayaderWeb.Pages.qrcodeModel
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
-    ViewData["Title"] = "Qrcode";
+    ViewData["Title"] = @Localizer.GetString("Qrcode");
 
 }
 
@@ -47,8 +49,8 @@
         <div class="row mb-2">
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-left">
-                    <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                    <li class="breadcrumb-item active">qrcode </li>
+                    <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
+                    <li class="breadcrumb-item active">@Localizer.GetString("qrcode") </li>
                 </ol>
             </div>
             <div class="col-sm-6">
@@ -91,11 +93,11 @@
                                                 <thead>
                                                     <tr>
 
-                                                        <th> Equipment</th>
-                                                        <th> SerialNo</th>
-                                                        <th> Model</th>
+                                                        <th>@Localizer.GetString("Equipment")</th>
+                                                        <th> @Localizer.GetString("SerialNo")</th>
+                                                        <th> @Localizer.GetString("Model")</th>
                                                        
-                                                        <th>Action</th>
+                                                        <th>@Localizer.GetString("Action")</th>
 
                                                     </tr>
                                                 </thead>
@@ -122,27 +124,27 @@
 
                                                                     <div class="dropdown">
                                                                         <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                                                                            Action
+                                                                            @Localizer.GetString("Action")
                                                                         </button>
                                                                         <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
 
 
-                                                                            <li class="Viewqrcode" EquipmentqrcodeId="@item.EquipmentqrcodeId" data-toggle="modal" data-target="#modal-view"><a class="dropdown-item " href="#">View qrcode</a></li>
+                                                                            <li class="Viewqrcode" EquipmentqrcodeId="@item.EquipmentqrcodeId" data-toggle="modal" data-target="#modal-view"><a class="dropdown-item " href="#">@Localizer.GetString("View")</a></li>
                                                                             <li class="Editqrcode" EquipmentqrcodeId="@item.EquipmentqrcodeId">
                                                                                 @* <a  class="dropdown-item " href="Manageqrcode?Smode=edit&id=@item.EquipmentqrcodeId"  >Edit qrcode</a></li>*@
 
                                                                                 <button type="submit" class="dropdown-item" asp-page-handler="Editqrcode"
                                                                                         asp-route-companyid="@item.EquipmentqrcodeId"
                                                                                         asp-route-id="@item.EquipmentqrcodeId">
-                                                                                    Edit
+                                                                                    @Localizer.GetString("Edit")
                                                                                 </button>
 
 
                                                                             <li class="deleteqrcode" qrcodeName="@item.Equipmentname" EquipmentqrcodeId="@item.EquipmentqrcodeId" data-toggle="modal" data-target="#modal-delete"><a class="dropdown-item " href="#">Delete qrcode</a></li>
                                                                             <li class="printqrcode" imgurl="@Model.uploadurl@item.fileName" qrcodeName="@item.Equipmentname" EquipmentqrcodeId="@item.EquipmentqrcodeId">
-                                                                                <a class="dropdown-item " href="#">print QR code</a>
+                                                                                <a class="dropdown-item " href="#">@Localizer.GetString("print_QR_code")</a>
                                                                             </li>
-                                                                            <li class="Downloadqrcode" serialNumber="@item.EquipmentId@item.SerialNo"><a class="dropdown-item " href="#">Download QR code</a></li>
+                                                                            <li class="Downloadqrcode" serialNumber="@item.EquipmentId@item.SerialNo"><a class="dropdown-item " href="#">@Localizer.GetString("Download_QR_code")</a></li>
 
 
                                                                         </ul>
@@ -185,24 +187,24 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">Delete Confirmation</h4>
+                        <h4 class="modal-title">@Localizer.GetString("Delete_Confirmation")</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
                     <div class="modal-body">
                         <div id="Deletetext">
-                            Are you sure you want to delete the qrcode
+                              @Localizer.GetString("Delete_Confirmation_MSG")
                             <span style="font-weight:bold;" id="qrcodeToDeleteName">
 
                             </span>
-                            <div class="deleteWarning"> Please note that this action can't be rolled back and the deleted data can't be retrived</div>
+                             <div class="deleteWarning" > @Localizer.GetString("Delete_Confirmation_RollBack")</div>
                         </div>
                     </div>
                     <form method="post" id="deleteForm" enctype="multipart/form-data">
                         <div class="modal-footer justify-content-between">
-                            <button type="button" id="delClose" class="btn btn-default" data-dismiss="modal">Close</button>
-                            <button type="button" class="btn btn-danger" asp-page-handler="Deleteqrcode" asp-route-id="" id="Deleteqrcode">Delete</button>
+                            <button type="button" id="delClose" class="btn btn-default" data-dismiss="modal">@Localizer.GetString("Close")</button>
+                            <button type="button" class="btn btn-danger" asp-page-handler="Deleteqrcode" asp-route-id="" id="Deleteqrcode">@Localizer.GetString("Delete")</button>
                             <input type="hidden" id="deletedEquipmentqrcodeId" />
                         </div>
                     </form>
@@ -218,7 +220,7 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">QR Code Details</h4>
+                        <h4 class="modal-title">@Localizer.GetString("QR_Code_Details")</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -232,7 +234,7 @@
                     </div>
 
                     <div class="modal-footer justify-content-between">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal">@Localizer.GetString("Close")</button>
                     </div>
 
 

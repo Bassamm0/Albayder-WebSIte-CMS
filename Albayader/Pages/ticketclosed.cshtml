@@ -1,7 +1,9 @@
 ﻿@page
 @model AlbayaderWeb.Pages.ticketclosedModel
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
-    ViewData["Title"] = "Closed Tickets";
+    ViewData["Title"] = @Localizer.GetString("Closed_Tickets");
 }
 
 
@@ -20,15 +22,15 @@
             <div class="row mb-2">
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-left">
-                        <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                        <li class="breadcrumb-item"><a href="tickets">Tickets</a></li>
-                        <li class="breadcrumb-item active">Closed Tickets</li>
+                        <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
+                        <li class="breadcrumb-item"><a href="tickets">@Localizer.GetString("Tickets")</a></li>
+                        <li class="breadcrumb-item active">@Localizer.GetString("Closed_Tickets")</li>
                     </ol>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <a href="request" class="btn btn-info" style="width:200px;">
-                            <i class="fa fa-headset"></i>    Submit A Ticket
+                            <i class="fa fa-headset"></i>    @Localizer.GetString("Submit_A_Ticket")
                         </a>
                     </ol>
                 </div>
@@ -86,15 +88,15 @@
                                         <table id="DrasftTbl" class="table table-bordered table-striped">
                                             <thead>
                                                 <tr>
-                                                    <th>Ref.</th>
-                                                    <th>Subject</th>
-                                                    <th>Branch</th>
-                                                    <th>Created</th>
-                                                    <th>Last Activity</th>
-                                                    <th>Assigned</th>
-                                                    <th>Service</th>
-                                                    <th>Status</th>
-                                                    <th>Action</th>
+                                                    <th>@Localizer.GetString("Ref")</th>
+                                                    <th>@Localizer.GetString("Subject")</th>
+                                                    <th>@Localizer.GetString("Branch")</th>
+                                                    <th>@Localizer.GetString("Created")</th>
+                                                    <th>@Localizer.GetString("Last_Activity")</th>
+                                                    <th>@Localizer.GetString("Assigned")</th>
+                                                    <th>@Localizer.GetString("Service")</th>
+                                                    <th>@Localizer.GetString("Status")</th>
+                                                    <th>@Localizer.GetString("Action")</th>
 
                                                 </tr>
                                             </thead>
@@ -117,12 +119,12 @@
                                                                  @if(!String.IsNullOrEmpty(@item.AssignedUser.Trim())){
                                                                       <td> @item.AssignedUser </td>
                                                                  }else{
-                                                                      <td>Not Assigned </td>
+                                                                      <td>@Localizer.GetString("Not_Assigned")</td>
                                                                  }
                                                                    @if(item.serviceId!=0){
                                                                   <td>@item.serviceId</td>
                                                                    }else{
-                                                                  <td>No Service</td>
+                                                                  <td>@Localizer.GetString("No_Service")</td>
 
                                                                    }
                                                                
@@ -134,11 +136,11 @@
                                                                         <div class="dropdown">
                                                                             <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown"
                                                                                 aria-haspopup="true" aria-expanded="false">
-                                                                               Action
+                                                                               @Localizer.GetString("Action")
                                                                             </button>
                                                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
 
-                                                                        <a ticketid="@item.ticketId" class="dropdown-item openTicket" href="#">Open</a>
+                                                                        <a ticketid="@item.ticketId" class="dropdown-item openTicket" href="#">@Localizer.GetString("Open")</a>
                                                                             </div>
                                                                         </div>
                                                                     </td>   

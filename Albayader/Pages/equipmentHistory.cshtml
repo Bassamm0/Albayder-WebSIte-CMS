@@ -1,6 +1,9 @@
 ﻿@page
 @model AlbayaderWeb.Pages.equipmentHistoryModel
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
+     ViewData["Title"] = @Localizer.GetString("Get_Equipment_History");
 }
 
 <!-- daterange picker -->
@@ -18,8 +21,8 @@
             <div class="row mb-2">
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-left">
-                        <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                        <li class="breadcrumb-item active">Get Equipment History</li>
+                        <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard<")/a></li>
+                        <li class="breadcrumb-item active">@Localizer.GetString("Get Equipment History")</li>
                     </ol>
                 </div>
 
@@ -56,7 +59,7 @@
 
 
                                         <button style="width:100%" type="button" class="btn btn-primary startscan" data-toggle="modal" data-target="#scanModal" name="scanbtn1" id="scanbtn">
-                                            Scan The QR Code <i class="fa-solid fa-qrcode"></i>
+                                            @Localizer.GetString("Scan_The_QR_Code") <i class="fa-solid fa-qrcode"></i>
                                         </button>
 
 
@@ -65,10 +68,10 @@
                                 <div class="col">
                                     <div class="form-group">
                                         <select class="form-control select2" style="width: 100%;" id="ddServiceType">
-                                            <option selected="selected" value="">All Type</option>
-                                            <option value="1">Preventive</option>
-                                            <option value="2">Corrective</option>
-                                            <option value="3">Other</option>
+                                            <option selected="selected" value="">@Localizer.GetString("All_Type")</option>
+                                            <option value="1">@Localizer.GetString("Preventive")</option>
+                                            <option value="2">@Localizer.GetString("Corrective")</option>
+                                            <option value="3">@Localizer.GetString("Other")</option>
 
                                         </select>
                                     </div>
@@ -77,7 +80,7 @@
                                 <div class="col">
                                     <div class="form-group">
                                         <select class="form-control select2" style="width: 100%;" id="ddBranch">
-                                            <option selected="selected">All Branches</option>
+                                            <option selected="selected">@Localizer.GetString("All_Branches")</option>
 
 
                                         </select>
@@ -99,13 +102,13 @@
                                         <table id="DrasftTbl" class="table table-bordered table-striped">
                                             <thead>
                                                 <tr>
-                                                    <th>Ref.</th>
-                                                    <th>Branch</th>
-                                                    <th>Type</th>
-                                                    <th>Creation Date</th>
-                                                    <th>Technicain</th>
+                                                   <th>@Localizer.GetString("Ref")</th>
+                                                    <th>@Localizer.GetString("Branch")</th>
+                                                    <th>@Localizer.GetString("Type")</th>
+                                                    <th>@Localizer.GetString("Creation_Date")</th>
+                                                    <th>@Localizer.GetString("Technicain")</th>
 
-                                                    <th>Action</th>
+                                                    <th>@Localizer.GetString("Action")</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -128,12 +131,12 @@
                                                                 @if (@item.ServiceTypeId == 1)
                                                                 {
 
-                                                                    <td><a target="_blank" href="PreventiveViewaws?ServiceId=@item.ServiceId">View</a></td>
+                                                                    <td><a target="_blank" href="PreventiveViewaws?ServiceId=@item.ServiceId">@Localizer.GetString("View")</a></td>
 
                                                                 }
                                                                 else
                                                                 {
-                                                                    <td><a target="_blank" href="correctiveViewawsnew?ServiceId=@item.ServiceId">View</a></td>
+                                                                    <td><a target="_blank" href="correctiveViewawsnew?ServiceId=@item.ServiceId">@Localizer.GetString("View")</a></td>
 
                                                                 }
                                                             }
@@ -142,12 +145,12 @@
                                                                 @if (@item.ServiceTypeId == 1)
                                                                 {
 
-                                                                    <td><a target="_blank" href="PreventiveView?ServiceId=@item.ServiceId">View</a></td>
+                                                                    <td><a target="_blank" href="PreventiveView?ServiceId=@item.ServiceId">@Localizer.GetString("View")</a></td>
 
                                                                 }
                                                                 else
                                                                 {
-                                                                    <td><a target="_blank" href="correctiveViewnew?ServiceId=@item.ServiceId">View</a></td>
+                                                                    <td><a target="_blank" href="correctiveViewnew?ServiceId=@item.ServiceId">@Localizer.GetString("View")</a></td>
 
                                                                 }
                                                             }
@@ -205,7 +208,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="scanModalLabel">QR Code Scanner</h5>
+                <h5 class="modal-title" id="scanModalLabel">@Localizer.GetString("QR_Code_Scanner")</h5>
                 <button type="button" id="modelclose" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -213,14 +216,14 @@
             <div class="modal-body">
 
 
-                <div id="loadingMessage">🎥 Unable to access video stream (please make sure you have a webcam enabled)</div>
+                <div id="loadingMessage">🎥 @Localizer.GetString("QR_Access_MSG")</div>
                 <canvas id="canvas" hidden></canvas>
 
 
 
             </div>
             <div class="modal-footer">
-                <button type="button" id="closebtn" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="closebtn" class="btn btn-secondary" data-dismiss="modal">@Localizer.GetString("Close")</button>
             </div>
         </div>
     </div>

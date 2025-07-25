@@ -1,9 +1,11 @@
 ﻿@page
-
+@using AlbayaderWeb.Resources
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 
 @model AlbayaderWeb.Pages.DashboardModel
 @{
-    ViewData["Title"] = "Dashboard";
+    ViewData["Title"] = @Localizer.GetString("Dashboard");
 }
 
 
@@ -20,7 +22,7 @@
             <div class="row mb-2">
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-left">
-                        <li class="breadcrumb-item active">Dashboard</li>
+                        <li class="breadcrumb-item active">@Localizer.GetString("Dashboard")</li>
                     </ol>
                 </div>
             </div>
@@ -46,7 +48,7 @@
                         <div class="inner" id="preventiveCount">
                              <h3></h3>
 
-                            <p>Preventive Service</p>
+                            <p>@Localizer.GetString("Preventive Service")</p>
                         </div>
 
                         <div class="icon">
@@ -54,7 +56,7 @@
                         </div>
                          @if (@Model.role.ToLower() == "administrator" || @Model.role.ToLower() == "manager" || @Model.role.ToLower() == "technicion")
                             {
-                            <a href="preventiveStart?serviceType=preventive&companyId=0" class="small-box-footer">Start New <i class="fas fa-arrow-circle-right"></i></a>
+                            <a href="preventiveStart?serviceType=preventive&companyId=0" class="small-box-footer">@Localizer.GetString("Start New") <i class="fas fa-arrow-circle-right"></i></a>
                             
                             }
 
@@ -67,14 +69,14 @@
                         <div class="inner" id="correctiveCount">
                             <h3></h3>
 
-                            <p>Corrective Service</p>
+                            <p>@Localizer.GetString("Corrective Service")</p>
                         </div>
                         <div class="icon">
                             <i class="ion ion-stats-bars"></i>
                         </div>
                          @if (@Model.role.ToLower() == "administrator" || @Model.role.ToLower() == "manager" || @Model.role.ToLower() == "technicion")
                             {
-                            <a href="preventiveStart?serviceType=corrective&companyId=0" class="small-box-footer">Start New  <i class="fas fa-arrow-circle-right"></i></a>
+                            <a href="preventiveStart?serviceType=corrective&companyId=0" class="small-box-footer">@Localizer.GetString("Start New")  <i class="fas fa-arrow-circle-right"></i></a>
                             }
                     </div>
                 </div>
@@ -93,7 +95,7 @@
                         </div>
                          @if (@Model.role.ToLower() == "administrator" || @Model.role.ToLower() == "manager" || @Model.role.ToLower() == "technicion")
                             {
-                             <a href="preventiveStart?serviceType=other&companyId=0" class="small-box-footer">Start New  <i class="fas fa-arrow-circle-right"></i></a>
+                             <a href="preventiveStart?serviceType=other&companyId=0" class="small-box-footer">@Localizer.GetString("Start New")  <i class="fas fa-arrow-circle-right"></i></a>
                             }
                     </div>
                 </div>
@@ -142,7 +144,7 @@
                           <div class="col-md-6 col-lg-6 col-sm">
                          <div class="card card">
                             <div class="card-header">
-                                <h3 class="card-title">Service by Month </h3>
+                                <h3 class="card-title">@Localizer.GetString("Service_by_Month") </h3>
 
                                 <div class="card-tools">
                                     <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -161,7 +163,7 @@
                      <div class="col-md-6 col-lg-6 col-sm">
                      <div class="card">
                             <div class="card-header">
-                                <h3 class="card-title">Service Per Month By Type</h3>
+                                <h3 class="card-title">@Localizer.GetString("Service_Per_Month_By_Type")</h3>
 
                                 <div class="card-tools">
                                     <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -189,7 +191,7 @@
                     <div class="col-md-12">
                         <div class="card">
                             <div class="card-header">
-                                <h3 class="card-title">Preventive  vs Corrective</h3>
+                                <h3 class="card-title">@Localizer.GetString("Preventive _vs_Corrective")</h3>
 
                                 <div class="card-tools">
                                     <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -213,7 +215,7 @@
                         <div class="col-md-12">
                             <div class="card ">
                                 <div class="card-header">
-                                    <h3 class="card-title">Service Per Branch</h3>
+                                    <h3 class="card-title">@Localizer.GetString("Service_Per_Branch")</h3>
 
                                     <div class="card-tools">
                                         <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -241,7 +243,7 @@
                         <div class="col-md-12">
                             <div class="card ">
                                 <div class="card-header">
-                                    <h3 class="card-title">Corrective Type Per Month </h3>
+                                    <h3 class="card-title">@Localizer.GetString("Corrective_Type_Per_Month") </h3>
 
                                     <div class="card-tools">
                                         <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -262,7 +264,7 @@
                         <div class="col-md-12">
                             <div class="card card ">
                                 <div class="card-header">
-                                    <h3 class="card-title">Corrective Type Per Branch </h3>
+                                    <h3 class="card-title">@Localizer.GetString("Corrective_Type_Per_Branch") </h3>
 
                                     <div class="card-tools">
                                         <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -301,7 +303,7 @@
     @*<input type="hidden" id="utoken" name="utoken" value="@Model.token" />*@
 
 </div>
-<div id="dashboardLoading" style="display:none;">Loading...</div>
+<div id="dashboardLoading" style="display:none;">@Localizer.GetString("Loading...")</div>
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
 <!-- Bootstrap 4 -->

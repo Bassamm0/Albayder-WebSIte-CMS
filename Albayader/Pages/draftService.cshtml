@@ -1,7 +1,9 @@
 ﻿@page
 @model AlbayaderWeb.Pages.draftServiceModel
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
-    ViewData["Title"] = "Drafted Services";
+    ViewData["Title"] = @Localizer.GetString("Drafted_Services");
 }
 
 <!-- daterange picker -->
@@ -19,8 +21,8 @@
             <div class="row mb-2">
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-left">
-                        <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                        <li class="breadcrumb-item active">Draft Services</li>
+                        <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
+                        <li class="breadcrumb-item active">@Localizer.GetString("Draft_Services")</li>
                     </ol>
                 </div>
 
@@ -56,10 +58,10 @@
                             <div class="col">
                                 <div class="form-group">
                                     <select class="form-control select2" style="width: 100%;" id="ddServiceType">
-                                         <option selected="selected" value="">All Type</option>
-                                        <option value="1">Preventive</option>
-                                        <option value="2">Corrective</option>
-                                        <option value="3">Other</option>
+                                         <option selected="selected" value="">@Localizer.GetString("All_Type")</option>
+                                        <option value="1">@Localizer.GetString("Preventive")</option>
+                                        <option value="2">@Localizer.GetString("Corrective")</option>
+                                        <option value="3">@Localizer.GetString("Other")</option>
 
                                     </select>
                                 </div>
@@ -68,7 +70,7 @@
                               <div class="col">
                                 <div class="form-group">
                                     <select class="form-control select2" style="width: 100%;" id="ddBranch">
-                                        <option selected="selected">All Branches</option>
+                                        <option selected="selected">@Localizer.GetString("All_Branches")</option>
                                         
 
                                     </select>
@@ -89,13 +91,13 @@
                                         <table id="DrasftTbl" class="table table-bordered table-striped">
                                             <thead>
                                                 <tr>
-                                                    <th>Ref.</th>
-                                                    <th>Branch</th>
-                                                    <th>Type</th>
-                                                    <th>Creation Date</th>
-                                                    <th>Technicain</th>
+                                                    <th>@Localizer.GetString("Ref")</th>
+                                                    <th>@Localizer.GetString("Branch")</th>
+                                                    <th>@Localizer.GetString("Type")</th>
+                                                    <th>@Localizer.GetString("Creation_Date")</th>
+                                                    <th>@Localizer.GetString("Technicain")</th>
 
-                                                    <th>Action</th>
+                                                    <th>@Localizer.GetString("Action")</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -117,12 +119,12 @@
                                                                 @if (@item.ServiceTypeId == 1)
                                                                 {
 
-                                                                    <td><a href="@Model.preventiveawsURL?ServiceId=@item.ServiceId">View</a></td>
+                                                                    <td><a href="@Model.preventiveawsURL?ServiceId=@item.ServiceId">@Localizer.GetString("View")</a></td>
 
                                                                 }
                                                                 else
                                                                 {
-                                                                    <td><a href="@Model.correctiveawsURL?ServiceId=@item.ServiceId">View</a></td>
+                                                                    <td><a href="@Model.correctiveawsURL?ServiceId=@item.ServiceId">@Localizer.GetString("View")</a></td>
 
                                                                 }
                                                             }
@@ -131,12 +133,12 @@
                                                                 @if (@item.ServiceTypeId == 1)
                                                                 {
 
-                                                                    <td><a href="@Model.preventiveURL?ServiceId=@item.ServiceId">View</a></td>
+                                                                    <td><a href="@Model.preventiveURL?ServiceId=@item.ServiceId">@Localizer.GetString("View")</a></td>
 
                                                                 }
                                                                 else
                                                                 {
-                                                                    <td><a href="@Model.correctiveURL?ServiceId=@item.ServiceId">View</a></td>
+                                                                    <td><a href="@Model.correctiveURL?ServiceId=@item.ServiceId">@Localizer.GetString("View")</a></td>
 
                                                                 }
                                                             }

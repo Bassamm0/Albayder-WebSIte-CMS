@@ -1,7 +1,9 @@
 ﻿@page
 @model AlbayaderWeb.Pages.materialsModel
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
-    ViewData["Title"] = "Materials";
+    ViewData["Title"] =  @Localizer.GetString("Materials");
 }
 
 
@@ -19,8 +21,8 @@
             <div class="row mb-2">
               <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-left">
-                  <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                  <li class="breadcrumb-item active">Materials </li>
+                  <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
+                  <li class="breadcrumb-item active">@Localizer.GetString("Materials") </li>
                 </ol>
               </div>
                <div class="col-sm-6">
@@ -63,10 +65,10 @@
                                             <thead>
                                                 <tr>
                                                     
-                                                    <th>Material Name</th>
-                                                     <th>Description</th>
-                                                    <th>Price</th>
-                                                    <th>Action</th>
+                                                    <th>@Localizer.GetString("Material_Name")</th>
+                                                     <th>@Localizer.GetString("Description")</th>
+                                                    <th>@Localizer.GetString("Price")</th>
+                                                    <th>@Localizer.GetString("Action")</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -97,17 +99,17 @@
                                                                       <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
                                   
 
-                                                                           <li class="ViewMaterial" materialId="@item.MaterialId"  data-toggle="modal" data-target="#modal-view"><a  class="dropdown-item " href="#"  >View Material</a></li>
+                                                                           <li class="ViewMaterial" materialId="@item.MaterialId"  data-toggle="modal" data-target="#modal-view"><a  class="dropdown-item " href="#"  >@Localizer.GetString("View_Material")</a></li>
                                                                           <li class="EditMaterial" materialId="@item.MaterialId">
                                                                              @* <a  class="dropdown-item " href="ManageMaterial?Smode=edit&id=@item.MaterialId"  >Edit Material</a></li>*@
                                                                           
                                                                           <button type="submit" class="dropdown-item" asp-page-handler="EditMaterial"
                                                                               asp-route-companyid="@item.MaterialId"
                                                                              asp-route-id="@item.MaterialId" >
-                                                                                 Edit Material</button>
+                                                                                 @Localizer.GetString("Edit_Material")</button>
                                              
                                                                           
-                                                                          <li class="deleteMaterial" materialName="@item.MaterialName" materialId="@item.MaterialId" data-toggle="modal" data-target="#modal-delete"><a  class="dropdown-item " href="#"  >Delete Material</a></li>
+                                                                          <li class="deleteMaterial" materialName="@item.MaterialName" materialId="@item.MaterialId" data-toggle="modal" data-target="#modal-delete"><a  class="dropdown-item " href="#"  >@Localizer.GetString("Delete_Material")</a></li>
                                                
 
                                                                       </ul>
@@ -156,24 +158,24 @@
         <div class="modal-dialog">
           <div class="modal-content">
             <div class="modal-header">
-              <h4 class="modal-title">Delete Confirmation</h4>
+               <h4 class="modal-title">@Localizer.GetString("Delete_Confirmation")</h4>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
             <div class="modal-body">
               <div id="Deletetext">
-                  Are you sure you want to delete the Material
+                 @Localizer.GetString("Delete_Confirmation_MSG")
                   <span style="font-weight:bold;" id="MaterialToDeleteName">
 
                   </span>
-                  <div class="deleteWarning" > Please note that this action can't be rolled back and the deleted data can't be retrived</div>
+                  <div class="deleteWarning" > @Localizer.GetString("Delete_Confirmation_RollBack")</div>
               </div>
             </div>
             <form method="post" id="deleteForm" enctype="multipart/form-data">
               <div class="modal-footer justify-content-between">
-              <button type="button" id="delClose" class="btn btn-default" data-dismiss="modal">Close</button>
-              <button type="button" class="btn btn-danger" asp-page-handler="DeleteMaterial" asp-route-id="" id="DeleteMaterial">Delete</button>
+              <button type="button" id="delClose" class="btn btn-default" data-dismiss="modal">@Localizer.GetString("Close")</button>
+              <button type="button" class="btn btn-danger" asp-page-handler="DeleteMaterial" asp-route-id="" id="DeleteMaterial">@Localizer.GetString("Delete")</button>
               <input type="hidden" id="deletedMaterialId" />
             </div>
             </form>
@@ -189,7 +191,7 @@
         <div class="modal-dialog">
           <div class="modal-content">
             <div class="modal-header">
-              <h4 class="modal-title">Material Detials</h4>
+              <h4 class="modal-title">@Localizer.GetString("Material_Detials")</h4>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
               </button>
@@ -205,7 +207,7 @@
             </div>
            
               <div class="modal-footer justify-content-between">
-              <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-default" data-dismiss="modal">@Localizer.GetString("Close")</button>
             </div>
       
            

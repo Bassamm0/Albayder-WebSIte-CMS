@@ -1,7 +1,9 @@
 ﻿@page
 @model AlbayaderWeb.Pages.ticketdetailsModel
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
-    ViewData["Title"] = "Ticket Details";
+    ViewData["Title"] =  @Localizer.GetString("Ticket_Details");
 }
 
   <!-- summernote -->
@@ -14,9 +16,9 @@
             <div class="row mb-2">
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-left">
-                        <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                        <li class="breadcrumb-item"><a href="tickets">tickets</a></li>
-                        <li class="breadcrumb-item actifve">Ticket details #@Model.ticketViewsDetails.ticketId </li>
+                        <li class="breadcrumb-item"><a href="Dashboard"> @Localizer.GetString("Dashboard")</a></li>
+                        <li class="breadcrumb-item"><a href="tickets"> @Localizer.GetString("tickets")</a></li>
+                        <li class="breadcrumb-item actifve"> @Localizer.GetString("Ticket_details")#@Model.ticketViewsDetails.ticketId </li>
                     </ol>
                 </div>
 
@@ -46,8 +48,8 @@
 
                                         <div class="info-box-content">
 
-                                            <div class="info-box-text text-left text-muted">Ref:#@Model.ticketViewsDetails.ticketId</div>
-                                            <div class="info-box-number text-left text-muted">Created On:@Model.ticketViewsDetails.creationDate </div>
+                                            <div class="info-box-text text-left text-muted"> @Localizer.GetString("Ref"):#@Model.ticketViewsDetails.ticketId</div>
+                                            <div class="info-box-number text-left text-muted"> @Localizer.GetString("Created_On"):@Model.ticketViewsDetails.creationDate </div>
 
                                         </div>
                                     </div>
@@ -63,7 +65,7 @@
 
                                         <div class="info-box-content" style="float: right;text-align: left;">
                                             <div class="info-box-text text-center text-muted">
-                                                Last Activity:@Model.ticketViewsDetails.StatusDate
+                                                 @Localizer.GetString("Last_Activity"):@Model.ticketViewsDetails.StatusDate
                                                
                                             </div>
 
@@ -128,7 +130,7 @@
 
                             <div class="card-header">
                                 <h3 class="card-title">
-                                    Ref:#@Model.ticketViewsDetails.ticketId 
+                                     @Localizer.GetString("Ref"):#@Model.ticketViewsDetails.ticketId 
                                 </h3>
 
                                 <div class="card-tools">
@@ -171,7 +173,7 @@
                                      @if (Model.ticketViewsDetails.lticketfile.Count>0){
                                            
                                         <div class="col-md-12">
-                                            <label>Attach</label>
+                                            <label> @Localizer.GetString("Attach")</label>
                                             <ul class="attachList">
                                                 @foreach (var file in Model.ticketViewsDetails.lticketfile)
                                             {
@@ -224,7 +226,7 @@
                                             @if (log.lticketLogFiles.Count>0 )
                                             {
                                                 <div class="col-md-12">
-                                                    <label>Attach</label>
+                                                    <label> @Localizer.GetString("Attach")</label>
                                                     <ul class="attachList">
                                                         @foreach (var logfile in log.lticketLogFiles)
                                                         {
@@ -244,9 +246,9 @@
 
                                                     <div class="info-box-content">
 
-                                                        <div class="info-box-text text-left text-muted">Regards,</div>
-                                                        <div class="info-box-text text-left text-muted">Al Bayader Team</div>
-                                                        <div class="info-box-number text-left text-muted mb-0">OUR CLIENT IS OUR PARTNER</div>
+                                                        <div class="info-box-text text-left text-muted"> @Localizer.GetString("Regards"),</div>
+                                                        <div class="info-box-text text-left text-muted"> @Localizer.GetString("Al Bayader Team")</div>
+                                                        <div class="info-box-number text-left text-muted mb-0"> @Localizer.GetString("OUR CLIENT IS OUR PARTNER")</div>
 
                                                     </div>
                                                 </div>
@@ -279,7 +281,7 @@
                                         <div class="col-md-12" style="padding-top:50px ;"></div>
                                         <div class="col-md-12">
                                             <div class="form-group">
-                                                <label for="exampleInputEmail1">Reply</label>
+                                                <label for="exampleInputEmail1"> @Localizer.GetString("Reply")</label>
                                                     <textarea class="form-control" id="replyTxt" name="replyTxt" rows="10"></textarea>
                                                     <span id="replyTxt-error" class="error invalid-feedback"></span>
                                             </div>
@@ -287,17 +289,19 @@
                                       @if(Model.CompanyId == "2"){
                                                 <div class="col-md-12">
                                                     <div class="form-group">
-                                                        <label for="exampleInputEmail1">Reply</label>
+                                                        <label for="exampleInputEmail1"> @Localizer.GetString("Reply")</label>
                                                         <select name="ddStatus" id="ddStatus" class="form-control select2 " style="width: 100%;">
-                                                            <option value="">Don't Change the ticket  Status </option>
+                                                            <option value=""> @Localizer.GetString("Do_not_change_the_ticket_Status") </option>
                                                             
-                                                            <option value="2">Inprocess</option>
-                                                            <option value="3">Tch. Waiting</option>
-                                                            <option value="4">Waiting for Client Res.</option>
-                                                            <option value="8">Waiting For Offer.</option>
-                                                            <option value="5">Breach </option>
-                                                            <option value="6">Onhold</option>
-                                                            <option value="7">Closed</option>
+                                                             <option value="2">@Localizer.GetString("Inprocess")</option>
+                                                            <option value="3">@Localizer.GetString("Tch_Waiting")</option>
+                                                            <option value="4">@Localizer.GetString("Waiting_for_Client_Res")</option>
+                                                            <option value="8">@Localizer.GetString("Waiting_For_Offer")</option>
+                                                            <option value="5">@Localizer.GetString("Breach") </option>
+                                                            <option value="6">@Localizer.GetString("Onhold")</option>
+                                                            <option value="7">@Localizer.GetString("Closed")</option>
+
+                                                     
                                                         </select>
                                                     </div>
                                                 </div>
@@ -306,7 +310,7 @@
                                         </form>
                                         <div class="col-md-12">
                                             <div class="form-group col-md-12">
-                                                <label for="exampleInputFile">Attach </label>
+                                                <label for="exampleInputFile">@Localizer.GetString("Attach") </label>
                                                 <div class="input-group " id="uploadBeforeHolder">
 
                                                     <input id="Pictures" name="Pictures" class="file fa-2x fileImage " type="file" multiple="true" style="height:50px;" EquId="1" pictureType="1">
@@ -333,12 +337,12 @@
 
                                         <div class="col-md-6">
                                             <button type="button" id="cancel" class="btn btn-block btn-default btn-lg">
-                                                Cancel
+                                                @Localizer.GetString("Cancel")
                                             </button>
                                         </div>
                                         <div class="col-md-6">
                                             <button type="button" id="submitreply" name="submitreply" class="btn btn-block btn-info btn-lg">
-                                                Reply
+                                               @Localizer.GetString("Reply")
                                             </button>
                                         </div>
 

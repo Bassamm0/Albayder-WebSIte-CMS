@@ -1,7 +1,9 @@
 ﻿@page
 @model AlbayaderWeb.Pages.ReportsModel
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
-    ViewData["Title"] = "Reports";
+    ViewData["Title"] = @Localizer.GetString("Reports");
 }
 
 <!-- daterange picker -->
@@ -19,8 +21,8 @@
             <div class="row mb-2">
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-left">
-                        <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                        <li class="breadcrumb-item active">Report</li>
+                        <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
+                        <li class="breadcrumb-item active">@Localizer.GetString("Report")</li>
                     </ol>
                 </div>
 
@@ -85,12 +87,12 @@
                                 </div>
                                 <div class="" style="width:165px;">
                                     <div style="float:left;padding-right:10px;">
-                                        <button type="button" class="btn btn-block btn-info" id="DateSearch">Apply</button>
+                                        <button type="button" class="btn btn-block btn-info" id="DateSearch">@Localizer.GetString("Apply")</button>
 
                                     </div>
 
                                     <div style="float:left;">
-                                        <button type="button" class="btn btn-block btn-default" id="DateReset">Reset</button>
+                                        <button type="button" class="btn btn-block btn-default" id="DateReset">@Localizer.GetString("Reset")</button>
 
                                     </div>
                                 </div>
@@ -98,10 +100,10 @@
                                 <div class="col">
                                     <div class="form-group">
                                         <select class="form-control select2" style="width: 100%;" id="ddServiceType">
-                                            <option selected="selected" value="">All Type</option>
-                                            <option value="1">Preventive</option>
-                                            <option value="2">Corrective</option>
-                                            <option value="3">Other</option>
+                                           <option selected="selected" value="">@Localizer.GetString("All_Type")</option>
+                                            <option value="1">@Localizer.GetString("Preventive")</option>
+                                            <option value="2">@Localizer.GetString("Corrective")</option>
+                                            <option value="3">@Localizer.GetString("Other")</option>
 
                                         </select>
                                     </div>
@@ -110,15 +112,15 @@
                                 <div class="col">
                                     <div class="form-group">
                                         <select name="ddVistType" id="ddVistType" class="form-control select2" style="width: 100%;">
-                                            <option value="">All Site Vist</option>
-                                            <option value="1">Planned</option>
-                                            <option value="2">Warranty</option>
-                                            <option value="3">Repairing</option>
-                                            <option value="4">Commissioning and Startup</option>
-                                            <option value="5">Installation</option>
-                                            <option value="6">Site Inspection</option>
-                                            <option value="7">Emergency</option>
-                                            <option value="7">Breakdown Emergency</option>
+                                            <option value="">@Localizer.GetString("All_Site_Vist")</option>
+                                            <option value="1">@Localizer.GetString("Planned")</option>
+                                            <option value="2">@Localizer.GetString("Warranty")</option>
+                                            <option value="3">@Localizer.GetString("Repairing")</option>
+                                            <option value="4">@Localizer.GetString("Commissioning_and_Startup")</option>
+                                            <option value="5">@Localizer.GetString("Installation")</option>
+                                            <option value="6">@Localizer.GetString("Site_Inspection")</option>
+                                            <option value="7">@Localizer.GetString("Emergency")</option>
+                                            <option value="7">@Localizer.GetString("Breakdown_Emergency")</option>
 
 
                                         </select>
@@ -128,7 +130,7 @@
                                 <div class="col">
                                     <div class="form-group">
                                         <select class="form-control select2" style="width: 100%;" id="ddBranch">
-                                            <option selected="selected">All Branch</option>
+                                            <option selected="selected">@Localizer.GetString("All_Branch")</option>
 
 
                                         </select>
@@ -138,7 +140,7 @@
                                    <div class="col">
                                     <div class="form-group">
                                    
-                                        <button id="export" class="btn btn-block btn-default" type="button">Download</button>
+                                        <button id="export" class="btn btn-block btn-default" type="button">@Localizer.GetString("Download")</button>
                                      
                                     </div>
 
@@ -157,17 +159,16 @@
                                         <table id="DrasftTbl" class="table table-bordered table-striped">
                                             <thead>
                                                 <tr>
-                                                    <th>Ref.</th>
-                                                    <th>Creator</th>
-                                                    <th>Branch</th>
-                                                    <th>Type</th>
+                                                     <th>@Localizer.GetString("Ref")</th>
+                                                    <th>@Localizer.GetString("Creator")</th>
+                                                    <th>@Localizer.GetString("Branch")</th>
+                                                    <th>@Localizer.GetString("Type")</th>
 
-                                                    <th>Service Type</th>
-                                                    <th>Date </th>
-                                                    <th>Remarks *  </th>
+                                                    <th>@Localizer.GetString("Service_Type")</th>
+                                                    <th>@Localizer.GetString("Date") </th>
+                                                    <th>@Localizer.GetString("Remarks")</th>
 
-                                                    <th>Action</th>
-
+                                                    <th>@Localizer.GetString("Action")</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="TabelData">
@@ -207,7 +208,7 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">Add Comment</h4>
+                        <h4 class="modal-title">@Localizer.GetString("Add_Comment")</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -217,7 +218,7 @@
 
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="exampleInputEmail1">Comment on # <span id="servicetextId"></span></label>
+                                    <label for="exampleInputEmail1">@Localizer.GetString("Comment_on") #<span id="servicetextId"></span></label>
                                     <textarea class="form-control" id="serviceComment" name="serviceComment" rows="3" maxlength="250" required></textarea>
                                 </div>
                             </div>
@@ -227,8 +228,8 @@
                     </div>
 
                     <div class="modal-footer justify-content-between">
-                        <button Commentserviceid="" id="addComment" type="button" class="btn btn-info">add</button>
-                        <button type="button" class="btn btn-default" data-dismiss="modal" id="closeaddCom">Close</button>
+                        <button Commentserviceid="" id="addComment" type="button" class="btn btn-info">@Localizer.GetString("add")</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal" id="closeaddCom">@Localizer.GetString("Close")</button>
 
                     </div>
 
@@ -243,7 +244,7 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">View Comment</h4>
+                        <h4 class="modal-title">@Localizer.GetString("View_Comment")</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -264,7 +265,7 @@
 
                     <div class="modal-footer justify-content-between">
 
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal">@Localizer.GetString("Close")</button>
 
                     </div>
 
@@ -280,7 +281,7 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">Change Date</h4>
+                        <h4 class="modal-title">@Localizer.GetString("Change_Date")</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -288,7 +289,7 @@
                     <div class="modal-body">
                         <div class="col">
                             <div class="form-group">
-                                <label for="companyname">New Date</label>
+                                <label for="companyname">@Localizer.GetString("New_Date")</label>
                                 <div class="input-group date" id="fnewDateChange" data-target-input="nearest">
                                     <input type="text" class="form-control datetimepicker-input" data-target="#newDateChange" id="newDateChange" name="startDate" placeholder="Select New Date" />
                                     <div class="input-group-append" data-target="#newDateChange" data-toggle="datetimepicker">
@@ -304,8 +305,8 @@
                     </div>
                     <form method="post" id="deleteForm" enctype="multipart/form-data">
                         <div class="modal-footer justify-content-between">
-                            <button type="button" class="btn btn-default" data-dismiss="modal" id="closedate">Close</button>
-                            <button type="button" class="btn btn-info" id="chnageDate" name="chnageDate">change Date</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" id="closedate">@Localizer.GetString("Close")</button>
+                            <button type="button" class="btn btn-info" id="chnageDate" name="chnageDate">@Localizer.GetString("change_Date")</button>
                             <input type="hidden" id="serviceDateId" name="serviceDateId" />
                         </div>
                     </form>
@@ -321,7 +322,7 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">Change Branch</h4>
+                        <h4 class="modal-title">@Localizer.GetString("Change_Branch")</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -333,7 +334,7 @@
                                 <div class="col">
                                     <div class="form-group">
                                         <select class="form-control select2" style="width: 100%;" id="ddchangeBranch" required>
-                                            <option selected="selected" >All Branch</option>
+                                            <option selected="selected" >@Localizer.GetString("All Branch")</option>
 
 
                                         </select>
@@ -349,8 +350,8 @@
                     </div>
                     <form method="post" id="branchForm" enctype="multipart/form-data">
                         <div class="modal-footer justify-content-between">
-                            <button type="button" class="btn btn-default" data-dismiss="modal" id="closeBranch">Close</button>
-                            <button type="button" class="btn btn-info" id="chnageBranch" name="chnageBranch">change Branch</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" id="closeBranch">@Localizer.GetString("Close")</button>
+                            <button type="button" class="btn btn-info" id="chnageBranch" name="chnageBranch">@Localizer.GetString("change_Branch")</button>
                             <input type="hidden" id="servicebranchId" name="servicebranchId" />
                         </div>
                     </form>
@@ -365,24 +366,24 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">Delete Service</h4>
+                        <h4 class="modal-title">@Localizer.GetString("Delete_Confirmation")</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
                     <div class="modal-body">
                         <div id="Deletetext">
-                            Are you sure you want to delete the service
+                             @Localizer.GetString("Delete_Confirmation_MSG")
                             <span style="font-weight:bold;" id="ServiceToDeleteName">
 
                             </span>
-                            <div class="deleteWarning"> Please note that this action can't be rolled back and the deleted data can't be retrived</div>
+                            <div class="deleteWarning" > @Localizer.GetString("Delete_Confirmation_RollBack")</div>
                         </div>
                     </div>
                     <form method="post" id="deleteForm" enctype="multipart/form-data">
                         <div class="modal-footer justify-content-between">
-                            <button type="button" class="btn btn-default" data-dismiss="modal" id="closeDelete">Close</button>
-                            <button type="button" class="btn btn-danger" id="DeleteService" name="DeleteService">Delete</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" id="closeDelete">@Localizer.GetString("Close")</button>
+                            <button type="button" class="btn btn-danger" id="DeleteService" name="DeleteService">@Localizer.GetString("Delete")</button>
                             <input type="hidden" id="deletedServiceId" name="deletedServiceId" />
                         </div>
                     </form>
