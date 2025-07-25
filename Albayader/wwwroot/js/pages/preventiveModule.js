@@ -866,7 +866,7 @@ $(document).ready(() => {
         } else if (_sMode === "Update" && retreiveStatusId === "7") {
           window.location.href = "publish";
         } else if (statusId === 4) {
-          window.location.href = `CorrectiveSignatureawsNew?ServiceId=${_ServiceId}`;
+          window.location.href = `PreventiveSignatureaws?ServiceId=${_ServiceId}`;
         }
       },
       error: (jqXhr) => {

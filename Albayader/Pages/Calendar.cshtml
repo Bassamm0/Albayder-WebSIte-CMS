@@ -1,7 +1,12 @@
 ﻿@page
 @model AlbayaderWeb.Pages.Shared.CalenderModel
+@using System.Resources
+@using System.Reflection
+@using AlbayaderWeb.Resources
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
-    ViewData["Title"] = "Calendar";
+    ViewData["Title"] =  @Localizer.GetString("Calendar");
 }
 
 
@@ -13,8 +18,8 @@
                     <div class="row mb-2">
                         <div class="col-sm-6">
                             <ol class="breadcrumb float-sm-left">
-                                <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                                <li class="breadcrumb-item active">Calendar</li>
+                                <li class="breadcrumb-item"><a href="Dashboard"> @Localizer.GetString("Dashboard")</a></li>
+                                <li class="breadcrumb-item active"> @Localizer.GetString("Calendar")</li>
                             </ol>
                         </div>
 
@@ -60,7 +65,7 @@
         <div class="modal-dialog">
           <div class="modal-content">
             <div class="modal-header">
-              <h4 class="modal-title">Event Detials</h4>
+              <h4 class="modal-title"> @Localizer.GetString("Event_Detials")</h4>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
               </button>

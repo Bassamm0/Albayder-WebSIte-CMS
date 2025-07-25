@@ -17,8 +17,8 @@
             <div class="row mb-2">
               <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-left">
-                  <li class="breadcrumb-item"><a href="Dashboard">Dashbaord</a></li>
-                  <li class="breadcrumb-item active">Companies </li>
+                  <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashbaord")</a></li>
+                  <li class="breadcrumb-item active">@Localizer.GetString("Companies") </li>
                 </ol>
               </div>
                <div class="col-sm-6">
@@ -100,24 +100,24 @@
                                                  <a class="dropdown-item bg-info" href="preventiveStart?serviceType=preventive&companyId=@item.CompanyID" > 
                                                      <i class="fa-solid fa-hands-holding-circle"></i> Start Preventive</a>
                                                <div class="dropdown-divider" style="padding: 0;margin: 0;"></div>
-                                                 <a class="dropdown-item  bg-info" href="preventiveStart?serviceType=preventive&companyId=@item.CompanyID" ><i class="fas fa-wrench"></i> Start Corrective</a>
+                                                 <a class="dropdown-item  bg-info" href="preventiveStart?serviceType=preventive&companyId=@item.CompanyID" ><i class="fas fa-wrench"></i> @Localizer.GetString("Start_Corrective")</a>
                                                <div class="dropdown-divider" style="padding: 0;margin: 0;"></div>
-                                                 <a class="dropdown-item bg-info"  href="preventiveStart?serviceType=other&companyId=@item.CompanyID"   ><i class="fas fa-screwdriver-wrench"></i> Start Other</a>
+                                                 <a class="dropdown-item bg-info"  href="preventiveStart?serviceType=other&companyId=@item.CompanyID"   ><i class="fas fa-screwdriver-wrench"></i> @Localizer.GetString("Start_Other")</a>
                                                
                                               <div class="dropdown-divider" style="padding: 0;margin: 0;"></div>
                                                  <button type="submit" class="dropdown-item" asp-page-handler="EditCompany" asp-route-id="@item.CompanyID" style="color: rgb(124, 123, 123);">
-                                                     <i class="fas fa-pen"></i> Edit</button>
+                                                     <i class="fas fa-pen"></i> @Localizer.GetString("Edit")</button>
                                                      <div class="dropdown-divider" style="padding: 0;margin: 0;"></div>
                                                  <button type="button" class="dropdown-item"  id="ViewCompany" name="ViewCompany"  
                                                  companyId='@item.CompanyID' style="color: rgb(124, 123, 123);"  data-toggle="modal" data-target="#modal-view">
-                                                    <i class="fa-solid fa-eye"></i> View</button>
+                                                    <i class="fa-solid fa-eye"></i> @Localizer.GetString("View")</button>
                                               <div class="dropdown-divider" style="padding: 0;margin: 0;"></div>
-                                                 <a class="dropdown-item"  style="color: rgb(124, 123, 123);" href="branchs?companyid=@item.CompanyID&companyName=@item.Name"><i class="fa-solid fa-landmark"></i> Branches</a>
+                                                 <a class="dropdown-item"  style="color: rgb(124, 123, 123);" href="branchs?companyid=@item.CompanyID&companyName=@item.Name"><i class="fa-solid fa-landmark"></i>@Localizer.GetString("Branches")</a>
                                               <div class="dropdown-divider" style="padding: 0;margin: 0;"></div>
-                                                 <a class="dropdown-item"  style="color: rgb(124, 123, 123);" href="users?companyid=@item.CompanyID&companyName=@item.Name"><i class="fas fa-user"></i> Users</a>
+                                                 <a class="dropdown-item"  style="color: rgb(124, 123, 123);" href="users?companyid=@item.CompanyID&companyName=@item.Name"><i class="fas fa-user"></i> @Localizer.GetString("Users")</a>
                                             <div class="dropdown-divider"></div>
                                             <button class="dropdown-item text-danger deleteBtn" type="button" id="deleteBtn" name="deletBtn" companyid="@item.CompanyID" CompanyName="@item.Name" data-toggle="modal" data-target="#modal-delete">
-                                                <i class="fas fa-trash"></i> Delete</button>
+                                                <i class="fas fa-trash"></i> @Localizer.GetString("Delete")</button>
                                         </div>
                                       </div>
                                     </div>  
@@ -146,24 +146,24 @@
         <div class="modal-dialog">
           <div class="modal-content">
             <div class="modal-header">
-              <h4 class="modal-title">Delete Confirmation</h4>
+              <h4 class="modal-title">@Localizer.GetString("Delete_Confirmation")</h4>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
             <div class="modal-body">
               <div id="Deletetext">
-                  Are you sure you want to delete the company
+                 @Localizer.GetString("Delete_Confirmation_MSG")
                   <span style="font-weight:bold;" id="companyToDeleteName">
 
                   </span>
-                  <div class="deleteWarning" > Please note that this action can't be rolled back and the deleted data can't be retrived</div>
+                  <div class="deleteWarning" > @Localizer.GetString("Delete_Confirmation_RollBack")</div>
               </div>
             </div>
             <form method="post" id="deleteForm" enctype="multipart/form-data">
               <div class="modal-footer justify-content-between">
-              <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <button type="button" class="btn btn-danger" asp-page-handler="DeleteCompany" asp-route-id="" id="DeleteCompany">Delete</button>
+              <button type="button" class="btn btn-default" data-dismiss="modal">@Localizer.GetString("Close")</button>
+              <button type="button" class="btn btn-danger" asp-page-handler="DeleteCompany" asp-route-id="" id="DeleteCompany">@Localizer.GetString("Delete")</button>
               <input type="hidden" id="deletedCompanyId" />
             </div>
             </form>
@@ -179,7 +179,7 @@
         <div class="modal-dialog">
           <div class="modal-content">
             <div class="modal-header">
-              <h4 class="modal-title">Company Detials</h4>
+              <h4 class="modal-title">@Localizer.GetString("Company_Detials")</h4>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
               </button>
@@ -195,7 +195,7 @@
             </div>
            
               <div class="modal-footer justify-content-between">
-              <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-default" data-dismiss="modal">@Localizer.GetString("Close")</button>
             </div>
             
 

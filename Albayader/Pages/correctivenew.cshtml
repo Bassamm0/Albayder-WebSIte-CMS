@@ -1,7 +1,11 @@
 ﻿@page
+@using AlbayaderWeb.Services
 @model AlbayaderWeb.Pages.correctivenewModel
+@inject SharedResourceService Localizer
 @{
+     ViewData["Title"] = @Localizer.GetString("Corrective_Service");
 }
+
 
 <!-- daterange picker -->
 <link rel="stylesheet" href="plugins/daterangepicker/daterangepicker.css">
@@ -16,8 +20,8 @@
             <div class="row mb-2">
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-left">
-                        <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                        <li class="breadcrumb-item active">Corrective Service</li>
+                        <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
+                        <li class="breadcrumb-item active">@Localizer.GetString("Corrective Service")</li>
                     </ol>
                 </div>
 
@@ -47,7 +51,7 @@
                                     <span class="username">
                                         <a href="#">@Model._service.TechnicianName</a>
                                     </span>
-                                    <span class="description">Technician</span>
+                                    <span class="description">@Localizer.GetString("Technician")</span>
                                 </div>
 
                             </div>
@@ -56,7 +60,7 @@
 
                             <div class="info-box-content">
                                 <div class="info-box-text text-center text-muted"><b>@Model._service.CompanyName - @Model._service.BranchName</b></div>
-                                <div class="info-box-number text-center text-muted mb-0"> <span class="RefNum"> Ref:#@Model._service.ServiceId</span></div>
+                                <div class="info-box-number text-center text-muted mb-0"> <span class="RefNum">@Localizer.GetString("Ref"):#@Model._service.ServiceId</span></div>
                             </div>
 
                         </div>
@@ -87,17 +91,17 @@
 
                     <div class="row">
                         <div class="form-group">
-                            <label>Site Visit Type</label>
+                            <label>@Localizer.GetString("Site_Visit_Type")</label>
                             <select name="ddVistType" id="ddVistType" class="form-control select2" style="width: 100%;">
-                                <option value="">Select the visit type</option>
-                                <option value="1">Planned</option>
-                                <option value="2">Warranty</option>
-                                <option value="3">Repairing</option>
-                                <option value="4">Commissioning and Startup</option>
-                                <option value="5">Installation</option>
-                                <option value="6">Site Inspection</option>
-                                <option value="7">Emergency</option>
-                                <option value="7"> Breakdown Emergency</option>
+                                <option value="">@Localizer.GetString("Select_the_visit_type")</option>
+                                <option value="1">@Localizer.GetString("Planned")</option>
+                                <option value="2">@Localizer.GetString("Warranty")</option>
+                                <option value="3">@Localizer.GetString("Repairing")</option>
+                                <option value="4">@Localizer.GetString("Commissioning_and_Startup")</option>
+                                <option value="5">@Localizer.GetString("Installation")</option>
+                                <option value="6">@Localizer.GetString("Site_Inspection")</option>
+                                <option value="7">@Localizer.GetString("Emergency")</option>
+                                <option value="7">@Localizer.GetString("Breakdown_Emergency")</option>
                             </select>
                         </div>
 
@@ -106,7 +110,7 @@
                         <div class="col-md-6">
 
                             <div class="form-group">
-                                <label for="exampleInputEmail1">Call Reported By</label>
+                                <label for="exampleInputEmail1">@Localizer.GetString("Call_Reported_By")</label>
                                 <input type="text" class="form-control" id="reportedBy1" name="reportedBy1"
                                        placeholder="Enter Call Reported By" value="">
                             </div>
@@ -115,7 +119,7 @@
 
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="mon=bile">Reported Date</label>
+                                <label for="mon=bile">@Localizer.GetString("Reported_Date")</label>
                                 <div class="input-group date" id="reportedDate" data-target-input="nearest">
                                     <input type="text" class="form-control datetimepicker-input" data-target="#reportedDate1"
                                            id="reportedDate1" name="reportedDate1" value="" />
@@ -131,7 +135,7 @@
 
                          <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="exampleInputEmail1">Problem Reported</label>
+                                    <label for="exampleInputEmail1">@Localizer.GetString("Problem_Reported")</label>
                                 <textarea class="form-control" name="problemReported1" id="problemReported1" rows="3"></textarea>
                                 </div>
                          </div>
@@ -149,7 +153,7 @@
             <div id="mainEquHolder">
             <div class="card card-default" id="Equipment1" EquId="1">
                 <div class="card-header">
-                    <h3 class="card-title">Equipment Details </h3>
+                    <h3 class="card-title">@Localizer.GetString("Equipment_Details")</h3>
 
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -166,7 +170,7 @@
                          <div class="row">
                             <div class="row">
                                 <fieldset class="form-group border p-3">
-                                    <legend class="w-auto px-2">System Details</legend>
+                                    <legend class="w-auto px-2">@Localizer.GetString("System_Details")</legend>
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="form-group">
@@ -184,10 +188,10 @@
                                                 <div class="form-group">
                                                     <label>Condition</label>
                                                     <select name="ddCondition1" id="ddCondition1" class="form-control select2" style="width: 100%;" required>
-                                                        <option value="">Select the Condition</option>
-                                                        <option value="1">Running</option>
-                                                        <option value="2">Shutdown</option>
-                                                        <option value="3">Under Construction</option>
+                                                        <option value="">@Localizer.GetString("Select_the_Condition")</option>
+                                                        <option value="1">@Localizer.GetString("Running")</option>
+                                                        <option value="2">@Localizer.GetString("Shutdown")</option>
+                                                        <option value="3">@Localizer.GetString("Under_Construction")</option>
 
 
 
@@ -196,12 +200,12 @@
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    <label>Type</label>
+                                                    <label>@Localizer.GetString("Type")</label>
                                                     <select name="ddType1" id="ddType1" class="form-control select2" style="width: 100%;" required>
-                                                        <option value="">Select the Equipment Type</option>
-                                                        <option value="1">Kitchen and Bakery Section</option>
-                                                        <option value="2">Boiler</option>
-                                                        <option value="3">Other</option>
+                                                        <option value="">@Localizer.GetString("Select_the_Equipment_Type")</option>
+                                                        <option value="1">@Localizer.GetString("Kitchen_and_Bakery_Section")</option>
+                                                        <option value="2">@Localizer.GetString("Boiler")</option>
+                                                        <option value="3">@Localizer.GetString("Other")</option>
 
 
 
@@ -213,23 +217,23 @@
                                             <div class="form-group">
                                                 <label>AMC Type</label>
                                                     <select name="ddAMCType1" id="ddAMCType1" class="form-control select2" style="width: 100%;" required>
-                                                    <option value="">Select the AMC Type</option>
-                                                    <option value="1">AMC</option>
-                                                    <option value="2">Non-AMC</option>
+                                                    <option value="">@Localizer.GetString("Select the AMC Type")</option>
+                                                    <option value="1">@Localizer.GetString("AMC")</option>
+                                                    <option value="2">@Localizer.GetString("Non-AMC")</option>
                                                 </select>
                                             </div>
                                         </div>
                                         
                                         <div class="col">
                                             <div class="form-group">
-                                                <label for="exampleInputEmail1">Serial No.</label>
+                                                <label for="exampleInputEmail1">@Localizer.GetString("Serial No")</label>
                                                 <input type="text" class="form-control" id="Serial1" name="Serial1" placeholder="Enter Serial No." value="">
                                             </div>
 
                                         </div>
                                             <div class="col">
                                                 <div class="form-group">
-                                                    <label for="exampleInputEmail1">Model</label>
+                                                    <label for="exampleInputEmail1">@Localizer.GetString("Model")</label>
                                                     <input type="text" class="form-control" id="Model1" name="Model1" placeholder="Enter Model" value="">
                                                 </div>
 
@@ -253,7 +257,7 @@
 
                             <div class="col-md-12">
                                 <div class="form-group col-md-12">
-                                    <label for="exampleInputFile">Before </label>
+                                    <label for="exampleInputFile">@Localizer.GetString("Before") </label>
                                     <div class="input-group " id="uploadBeforeHolder">
 
                                         <input id="PicturesBeforeFix1" name="PicturesBeforeFix1" class="file fa-2x fileImage " type="file" multiple="true" style="height:50px;" EquId="1" pictureType="1">
@@ -285,7 +289,7 @@
 
                                     <div class="col-md-12">
                                         <div class="form-group">
-                                            <label>Materials Used</label>
+                                            <label>@Localizer.GetString("Materials_Used")</label>
                                             <select name="MaterialUsed1" id="MaterialUsed1" class="form-control select2" style="width: 100%;" multiple>
                                             </select>
                                         </div>
@@ -293,7 +297,7 @@
 
                                     <div class="col-md-12">
                                         <div class="form-group col-md-12">
-                                            <label for="exampleInputFile">After </label>
+                                            <label for="exampleInputFile">@Localizer.GetString("After") </label>
                                             <div class="input-group " id="uploadAftereHolder">
 
                                                 <input id="PicturesAfterFix1" name="PicturesAfterFix1" class="file fa-2x fileImage " type="file" multiple="true" style="height:50px;" EquId="1" pictureType="2">
@@ -344,12 +348,12 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label>Status After Service</label>
+                                <label>@Localizer.GetString("Status_After_Service")</label>
                                 <select name="ddStatusAfter" id="ddStatusAfter" class="form-control select2 ddEquipment" style="width: 100%;" required>
-                                    <option value="">Please Select Status</option>
-                                    <option value="1">Complete</option>
-                                    <option value="3">Pending for Approval</option>
-                                    <option value="4">Under Observation</option>
+                                    <option value="">@Localizer.GetString("Please Select Status")</option>
+                                    <option value="1">@Localizer.GetString("Complete")</option>
+                                    <option value="3">@Localizer.GetString("Pending_for_Approval")</option>
+                                    <option value="4">@Localizer.GetString("Under_Observation")</option>
 
                                 </select>
                                 <span id="stsAfter" class="errorMessage" style="text-align:left;"></span>
@@ -361,14 +365,14 @@
 
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="exampleInputEmail1">Remarks</label>
+                                <label for="exampleInputEmail1">@Localizer.GetString("Remarks")</label>
                                 <textarea class="form-control" id="serviceRemark" name="serviceRemark" rows="3" maxlength="5000"></textarea>
                             </div>
                         </div>
 
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="exampleInputEmail1">Service Rendered</label>
+                                <label for="exampleInputEmail1">@Localizer.GetString("Service_Rendered")</label>
                                 <textarea class="form-control" id="servicerender" name="servicerender" rows="3"></textarea>
                             </div>
                         </div>
@@ -376,14 +380,14 @@
 
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="exampleInputEmail1">Recommendation</label>
+                                <label for="exampleInputEmail1">@Localizer.GetString("Recommendation")</label>
                                 <textarea class="form-control" id="serviceRecommendation" name="serviceRecommendation" rows="3" maxlength="5000"></textarea>
                             </div>
                         </div>
 
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="exampleInputEmail1">Root Of Cause </label>
+                                <label for="exampleInputEmail1">@Localizer.GetString("Root_Of_Cause") </label>
                                 <textarea class="form-control" id="rootofcuase" name="rootofcuase" rows="3" maxlength="5000"></textarea>
                             </div>
                         </div>
@@ -402,7 +406,7 @@
                         <div class="col">
                             <button type="button" class="btn btn-block btn-addEquipment btn-lg" id="AddAnotherForm">
 
-                                <i class="fas fa-plus"></i> Add Another Equipment
+                                <i class="fas fa-plus"></i> @Localizer.GetString("Add_Another_Equipment")
                             </button>
 
                         </div>
@@ -418,7 +422,7 @@
 
                             <button type="button" class="btn btn-block btn-default btn-lg" id="cancelbtn" >
                                 <i class="fa-solid fa-arrow-right"></i>
-                                Cancel
+                                @Localizer.GetString("Cancel")
                             </button>
 
                         </div>
@@ -432,8 +436,8 @@
                         <div class="col">
                             <button type="button" class="btn btn-block btn-info btn-lg" id="SaveAndContinue">
                                 <i class="fa-solid fa-arrow-right"></i>
-                                Save &
-                                Continue
+                                @Localizer.GetString("Save_Continue")
+                                
                             </button>
                         </div>
                         }
@@ -477,21 +481,21 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">Delete Confirmation</h4>
+                <h4 class="modal-title">@Localizer.GetString("Delete_Confirmation")</h4>
                 <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close" id="Closedelete"></button>
 
             </div>
             <div class="modal-body">
                 <div id="Deletetext">
-                    Are you sure you want to delete this picture
+                    @Localizer.GetString("Delete_Confirmation_MSG")
 
-                    <div class="deleteWarning"> Please note that this action can't be rolled back and the deleted data can't be retrived</div>
+                    <div class="deleteWarning">  @Localizer.GetString("Delete_Confirmation_RollBack")</div>
                 </div>
             </div>
 
             <div class="modal-footer justify-content-between">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-danger" fileName="" id="DeleteImageBtn">Delete</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">@Localizer.GetString("Close")</button>
+                <button type="button" class="btn btn-danger" fileName="" id="DeleteImageBtn">@Localizer.GetString("Delete")</button>
 
             </div>
 
@@ -509,24 +513,24 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">Delete Confirmation</h4>
+                <h4 class="modal-title">@Localizer.GetString("Delete_Confirmation")</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 
             </div>
             <div class="modal-body">
                 <div id="Deletetext">
-                    Are you sure you want to delete this
+                    @Localizer.GetString("Delete_Confirmation_MSG")
                     <span id="deletedItemName">
 
                     </span>
 
-                    <div class="deleteWarning"> Please note that this action can't be rolled back and the deleted data can't be retrived</div>
+                    <div class="deleteWarning">  @Localizer.GetString("Delete_Confirmation_RollBack")</div>
                 </div>
             </div>
 
             <div class="modal-footer justify-content-between">
-                <button type="button" class="btn btn-default" data-bs-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-danger" fileName="" id="deleteServiceDetailsbtn">Delete</button>
+                <button type="button" class="btn btn-default" data-bs-dismiss="modal">@Localizer.GetString("Close")</button>
+                <button type="button" class="btn btn-danger" fileName="" id="deleteServiceDetailsbtn">@Localizer.GetString("Delete")</button>
                 <input type="hidden" id="deletedServiceDetailsId" name="deletedServiceDetailsId" />
             </div>
 
@@ -543,7 +547,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="scanModalLabel">QR Code Scanner</h5>
+                <h5 class="modal-title" id="scanModalLabel"> @Localizer.GetString("QR_Code_Scanner")</h5>
                 <button type="button" id="modelclose" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -551,14 +555,14 @@
             <div class="modal-body">
 
 
-                <div id="loadingMessage">🎥 Unable to access video stream (please make sure you have a webcam enabled)</div>
+                <div id="loadingMessage">🎥 @Localizer.GetString("QR_Access_MSG")</div>
                 <canvas id="canvas" hidden></canvas>
 
 
 
             </div>
             <div class="modal-footer">
-                <button type="button" id="closebtn" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="closebtn" class="btn btn-secondary" data-dismiss="modal"> @Localizer.GetString("Close")</button>
             </div>
         </div>
     </div>
@@ -575,15 +579,8 @@
 <!-- InputMask -->
 
 
-@* @if (Model.Cloudstore)
-{ *@
-@* <script src="~/js/Corrective/correctivenewaws.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script> *@
 <script type="module" src="~/js/pages/correctiveModule.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
 
-@* }else{
-<script src="~/js/Corrective/correctivenew.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>
-
-} *@
 
 
 

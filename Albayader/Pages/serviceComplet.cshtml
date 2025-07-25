@@ -1,8 +1,10 @@
 ﻿@page
 @model AlbayaderWeb.Pages.serviceCompletModel
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
 
-    ViewData["Title"] = "Servcie Completed";
+    ViewData["Title"] =  @Localizer.GetString("Servcie_Completed");
 }
 
 
@@ -14,8 +16,8 @@
             <div class="row mb-2">
               <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-left">
-                  <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                  <li class="breadcrumb-item active">Service Completed </li>
+                  <li class="breadcrumb-item"><a href="Dashboard"> @Localizer.GetString("Dashboard")</a></li>
+                  <li class="breadcrumb-item active"> @Localizer.GetString("Service_Completed")</li>
                 </ol>
               </div>
                <div class="col-sm-6">
@@ -37,16 +39,16 @@
             <div class="thankyouMain">
                          <div class="thankyou">
               
-                          <h2 class="headline text-info">Thank you</h2>
+                          <h2 class="headline text-info"> @Localizer.GetString("Thank_you")</h2>
                       </div>
         
 
                 <div class="thankyoucontent">
-                  <h3> <i class="fa-solid fa-circle-check" style="color:green"></i>Service completed</h3>
+                  <h3> <i class="fa-solid fa-circle-check" style="color:green"></i> @Localizer.GetString("Service completed")</h3>
 
                   <p>
-                    Service details sent by email.
-                   <a href="Dashboard">return to dashboard</a> 
+                     @Localizer.GetString("Service_details_sent_by_email")
+                   <a href="Dashboard"> @Localizer.GetString("return_to_dashboard")</a> 
                   </p>
 
         

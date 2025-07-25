@@ -1,7 +1,9 @@
 ﻿@page
 @model AlbayaderWeb.Pages.PreventiveSignatureawsModel
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
-    ViewData["Title"] = "Client Review";
+    ViewData["Title"] = @Localizer.GetString("Client_Review");
 }
  
 
@@ -13,8 +15,8 @@
             <div class="row mb-2">
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-left">
-                        <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                        <li class="breadcrumb-item actifve">Peventive Service Supervisor Review</li>
+                        <li class="breadcrumb-item"><a href="Dashboard"> @Localizer.GetString("Dashboard")</a></li>
+                        <li class="breadcrumb-item actifve"> @Localizer.GetString("Peventive_Service_Supervisor_Review")</li>
                     </ol>
                 </div>
 
@@ -38,7 +40,7 @@
                                 <span class="username">
                                     <a href="#">@Model._service.TechnicianName</a>
                                 </span>
-                                <span class="description">Technician</span>
+                                <span class="description"> @Localizer.GetString("Technician")</span>
                             </div>
 
                         </div>
@@ -47,7 +49,7 @@
 
                         <div class="info-box-content">
                             <div class="info-box-text text-center text-muted"><b>@Model._service.CompanyName - @Model._service.BranchName</b></div>
-                            <div class="info-box-number text-center text-muted mb-0"> <span class="RefNum"> Ref:#@Model._service.ServiceId</span></div>
+                            <div class="info-box-number text-center text-muted mb-0"> <span class="RefNum">  @Localizer.GetString("Ref"):#@Model._service.ServiceId</span></div>
                         </div>
 
                     </div>
@@ -78,7 +80,7 @@
 
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">Service Details </h3>
+                        <h3 class="card-title"> @Localizer.GetString("Service_Details") </h3>
 
                         <div class="card-tools">
                             <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -112,15 +114,15 @@
                                     </div>
                                     <div class="dropdown-divider"></div>
                                     <div class="col-md-12">
-                                        <span class="labelsView">Serial No: </span>@item.SerialNo
+                                        <span class="labelsView"> @Localizer.GetString("Serial_No"): </span>@item.SerialNo
                                     </div>
                                     <div class="col-md-12">
-                                        <span class="labelsView">Model: </span>@item.model
+                                        <span class="labelsView"> @Localizer.GetString("Model"): </span>@item.model
                                     </div>
                                     <div class="dropdown-divider"></div>
                                     <div class="col-md-12">
                                         <div class="form-group">
-                                            <i class="fa-solid fa-camera"></i> <label class="ServiceViewHeaders">Picture Before</label>
+                                            <i class="fa-solid fa-camera"></i> <label class="ServiceViewHeaders"> @Localizer.GetString("Picture_Before")</label>
                                             <div>
 
                                                 @if (item.servicePictures != null)
@@ -155,12 +157,12 @@
                                     <div class="dropdown-divider"></div>
                                     <div class="col-md-12">
                                         <div class="form-group">
-                                            <i class="fa-solid fa-gears"></i><label class="ServiceViewHeaders">Parts Checked</label>
+                                            <i class="fa-solid fa-gears"></i><label class="ServiceViewHeaders"> @Localizer.GetString("Parts_Checked")</label>
                                             <div class="row" style="padding-left:20px;">
                                                 @if (item.Moving)
                                                 {
                                                     <div class="col">
-                                                        <i class="fa-solid fa-circle-check" style="color:green"></i> Moving Parts
+                                                        <i class="fa-solid fa-circle-check" style="color:green"></i>  @Localizer.GetString("Moving_Parts")
                                                     </div>
                                                 }
 
@@ -168,49 +170,49 @@
                                                 @if (item.Bearings)
                                                 {
                                                     <div class="col">
-                                                        <i class="fa-solid fa-circle-check" style="color:green"></i> Bearings
+                                                        <i class="fa-solid fa-circle-check" style="color:green"></i>  @Localizer.GetString("Bearings")
                                                     </div>
                                                 }
                                                 @if (item.Bells)
                                                 {
                                                     <div class="col">
-                                                        <i class="fa-solid fa-circle-check" style="color:green"></i> Bells
+                                                        <i class="fa-solid fa-circle-check" style="color:green"></i>  @Localizer.GetString("Bells")
                                                     </div>
                                                 }
                                                 @if (item.Motor)
                                                 {
                                                     <div class="col">
-                                                        <i class="fa-solid fa-circle-check" style="color:green"></i> Motor
+                                                        <i class="fa-solid fa-circle-check" style="color:green"></i>  @Localizer.GetString("Motor")
                                                     </div>
                                                 }
                                                 @if (item.Heater)
                                                 {
                                                     <div class="col">
-                                                        <i class="fa-solid fa-circle-check" style="color:green"></i> Heater
+                                                        <i class="fa-solid fa-circle-check" style="color:green"></i>  @Localizer.GetString("Heater")
                                                     </div>
                                                 }
                                                 @if (item.SafetySwitch)
                                                 {
                                                     <div class="col">
-                                                        <i class="fa-solid fa-circle-check" style="color:green"></i> Safety Switch
+                                                        <i class="fa-solid fa-circle-check" style="color:green"></i>  @Localizer.GetString("Safety_Switch")
                                                     </div>
                                                 }
                                                 @if (item.ControlBoard)
                                                 {
                                                     <div class="col">
-                                                        <i class="fa-solid fa-circle-check" style="color:green"></i> Control Board
+                                                        <i class="fa-solid fa-circle-check" style="color:green"></i> @Localizer.GetString("Control_Board")
                                                     </div>
                                                 }
                                                 @if (item.Compressor)
                                                 {
                                                     <div class="col">
-                                                        <i class="fa-solid fa-circle-check" style="color:green"></i> Compressor
+                                                        <i class="fa-solid fa-circle-check" style="color:green"></i>  @Localizer.GetString("Compressor")
                                                     </div>
                                                 }
                                                 @if (item.TmpControl)
                                                 {
                                                     <div class="col">
-                                                        <i class="fa-solid fa-circle-check" style="color:green"></i> Tmp. Contro
+                                                        <i class="fa-solid fa-circle-check" style="color:green"></i>  @Localizer.GetString("Tmp_Control")
                                                     </div>
                                                 }
                                             </div>
@@ -221,7 +223,7 @@
                                     <div class="dropdown-divider"></div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <i class="fa-solid fa-boxes-stacked"></i> <label class="ServiceViewHeaders">Materials Used</label>
+                                            <i class="fa-solid fa-boxes-stacked"></i> <label class="ServiceViewHeaders">@Localizer.GetString("Materials_Used")</label>
 
                                             <ul>
 
@@ -242,7 +244,7 @@
 
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <i class="fa-solid fa-boxes-stacked"></i> <label class="ServiceViewHeaders">Required Materials</label>
+                                            <i class="fa-solid fa-boxes-stacked"></i> <label class="ServiceViewHeaders">@Localizer.GetString("Required_Materials")</label>
 
                                             <ul>
 
@@ -262,7 +264,7 @@
                                     <div class="dropdown-divider"></div>
                                     <div class="col-md-12">
                                         <div class="form-group">
-                                            <i class="fa-solid fa-camera"></i> <label class="ServiceViewHeaders">Picture After</label>
+                                            <i class="fa-solid fa-camera"></i> <label class="ServiceViewHeaders">@Localizer.GetString("Picture_After")</label>
                                             <div class="">
 
                                                 @if (item.servicePictures != null)
@@ -311,7 +313,7 @@
 
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">Service FeedBack </h3>
+                        <h3 class="card-title">@Localizer.GetString("Service_FeedBack") </h3>
 
                         <div class="card-tools">
                             <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -325,7 +327,7 @@
                    
                     <div class="col-md-12">
                         <div class="form-group">
-                            <i class="fa-solid fa-battery-full"></i> <label class="ServiceViewHeaders">Status After Service:</label>
+                            <i class="fa-solid fa-battery-full"></i> <label class="ServiceViewHeaders">@Localizer.GetString("Status_After_Service"):</label>
 
                             <label >@Model._service.StatusAfterName</label>
 
@@ -335,7 +337,7 @@
                     <div class="dropdown-divider"></div>
                     <div class="col-md-12">
                         <div class="form-group">
-                            <i class="fa-solid fa-comment-dots"></i> <label class="ServiceViewHeaders">Remarks</label>
+                            <i class="fa-solid fa-comment-dots"></i> <label class="ServiceViewHeaders">@Localizer.GetString("Remarks")</label>
                             <div style="padding-left:20px">
                                 <p>
                                     @Html.Raw(@Model._service.Remark.Replace("\n", "<br>"))
@@ -349,7 +351,7 @@
                     <div class="dropdown-divider"></div>
                     <div class="col-md-12">
                         <div class="form-group">
-                            <i class="fa-solid fa-comment-medical"></i> <label class="ServiceViewHeaders">Recommendation</label>
+                            <i class="fa-solid fa-comment-medical"></i> <label class="ServiceViewHeaders">@Localizer.GetString("Recommendation")</label>
                             <div style="padding-left:20px">
                                 <p>
                                     @Html.Raw(@Model._service.recomendation.Replace("\n", "<br>"))
@@ -364,7 +366,7 @@
                     <div class="dropdown-divider"></div>
                     <div class="col-md-12">
                         <div class="form-group">
-                            <i class="fa-solid fa-screwdriver"></i> <label class="ServiceViewHeaders">Service Rendered</label>
+                            <i class="fa-solid fa-screwdriver"></i> <label class="ServiceViewHeaders">@Localizer.GetString("Service_Rendered")</label>
                             <div style="padding-left:20px">
                                 <p>
                                     @Html.Raw(@Model._service.serviceRender.Replace("\n", "<br>"))
@@ -383,7 +385,7 @@
                 <div id="SignatureMainHodler">
                     <div class="card card-default">
                         <div class="card-header">
-                            <h3 class="card-title">Client Review </h3>
+                            <h3 class="card-title">@Localizer.GetString("Client_Review ")</h3>
 
                             <div class="card-tools">
                                 <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -400,7 +402,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="form-group">
-                                        <label for="exampleInputEmail">Name</label>
+                                        <label for="exampleInputEmail">@Localizer.GetString("Name")</label>
                                         <input type="text" class="form-control " id="ClientName" name="ClientName" maxlength="50"
                                                placeholder="Enter your name.">
                                     </div>
@@ -408,7 +410,7 @@
                                 </div>
                                 <div class="col-md-12">
                                     <div class="form-group">
-                                        <label for="exampleInputEmail">Mobile</label>
+                                        <label for="exampleInputEmail">@Localizer.GetString("Mobile")</label>
                                         <input type="text" class="form-control " id="ClientMobile" name="ClientMobile" maxlength="15"
                                                placeholder="Enter your name.">
                                     </div>
@@ -416,7 +418,7 @@
                                 </div>
                                 <div class="col-md-12">
                                     <div class="form-group">
-                                        <label for="exampleInputEmail">Designation</label>
+                                        <label for="exampleInputEmail">@Localizer.GetString("Designation")</label>
                                         <input type="text" class="form-control " id="ClientDesignation" name="ClientDesignation" maxlength="100"
                                                placeholder="Enter your name.">
                                     </div>
@@ -424,7 +426,7 @@
                                 </div>
                                 <div class="col-md-12">
                                     <div class="form-group">
-                                        <label for="exampleInputEmail">Feedback.</label>
+                                        <label for="exampleInputEmail">@Localizer.GetString("Feedback")</label>
                                         <textarea class="form-control" id="clientFeedback" name="clientFeedback" rows="3"></textarea>
                                     </div>
 
@@ -432,7 +434,7 @@
 
                                 <div class="col-md-12">
                                     <div class="form-group col-md-12">
-                                        <label for="exampleInputFile">Id copy </label>
+                                        <label for="exampleInputFile">@Localizer.GetString("Id_copy") </label>
                                         <div class="input-group " id="uploadBeforeHolder">
 
                                             <input id="Pictures" name="Pictures" class="file fa-2x fileImage " type="file" multiple="true" style="height:50px;" EquId="1" pictureType="1">
@@ -454,7 +456,7 @@
 
                                 <div class="col-md-12">
                                     <div class="form-group">
-                                        <label for="exampleInputEmail">Signature </label>
+                                        <label for="exampleInputEmail"@Localizer.GetString("Signature") </label>
 
                                         <div style="width:80%" class='js-signature'></div>
 
@@ -462,7 +464,7 @@
                                     <div class="form-group">
                                         <button style="width:250px;" type="button" class="btn btn-block btn-default btn-lg" id="CleanSignature" name="CleanSignature" maxlength="250">
 
-                                            Clear
+                                            @Localizer.GetString("Clear")
                                         </button>
                                     </div>
 
@@ -472,7 +474,7 @@
                                     <div class="form-group">
                                         <button type="button" class="btn btn-block btn-info btn-lg" id="SaveAndComplete" name="SaveAndComplete">
                                             <i class="fa-solid fa-arrow-right"></i>
-                                            Submit
+                                            @Localizer.GetString("Submit")
                                         </button>
                                     </div>
                                 </div>
