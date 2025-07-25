@@ -48,7 +48,7 @@
                         <div class="inner" id="preventiveCount">
                              <h3></h3>
 
-                            <p>@Localizer.GetString("Preventive Service")</p>
+                            <p>@Localizer.GetString("Preventive_Service")</p>
                         </div>
 
                         <div class="icon">
@@ -56,7 +56,7 @@
                         </div>
                          @if (@Model.role.ToLower() == "administrator" || @Model.role.ToLower() == "manager" || @Model.role.ToLower() == "technicion")
                             {
-                            <a href="preventiveStart?serviceType=preventive&companyId=0" class="small-box-footer">@Localizer.GetString("Start New") <i class="fas fa-arrow-circle-right"></i></a>
+                            <a href="preventiveStart?serviceType=preventive&companyId=0" class="small-box-footer">@Localizer.GetString("Start_New") <i class="fas fa-arrow-circle-right"></i></a>
                             
                             }
 
@@ -69,14 +69,14 @@
                         <div class="inner" id="correctiveCount">
                             <h3></h3>
 
-                            <p>@Localizer.GetString("Corrective Service")</p>
+                            <p>@Localizer.GetString("Corrective_Service")</p>
                         </div>
                         <div class="icon">
                             <i class="ion ion-stats-bars"></i>
                         </div>
                          @if (@Model.role.ToLower() == "administrator" || @Model.role.ToLower() == "manager" || @Model.role.ToLower() == "technicion")
                             {
-                            <a href="preventiveStart?serviceType=corrective&companyId=0" class="small-box-footer">@Localizer.GetString("Start New")  <i class="fas fa-arrow-circle-right"></i></a>
+                            <a href="preventiveStart?serviceType=corrective&companyId=0" class="small-box-footer">@Localizer.GetString("Start_New")<i class="fas fa-arrow-circle-right"></i></a>
                             }
                     </div>
                 </div>
@@ -88,14 +88,14 @@
 
                             <h3></h3>
 
-                            <p>Others</p>
+                            <p>@Localizer.GetString("Others")</p>
                         </div>
                         <div class="icon">
                             <i class="ion ion-person-add"></i>
                         </div>
                          @if (@Model.role.ToLower() == "administrator" || @Model.role.ToLower() == "manager" || @Model.role.ToLower() == "technicion")
                             {
-                             <a href="preventiveStart?serviceType=other&companyId=0" class="small-box-footer">@Localizer.GetString("Start New")  <i class="fas fa-arrow-circle-right"></i></a>
+                             <a href="preventiveStart?serviceType=other&companyId=0" class="small-box-footer">@Localizer.GetString("Start_New")  <i class="fas fa-arrow-circle-right"></i></a>
                             }
                     </div>
                 </div>
@@ -106,7 +106,7 @@
                         <div class="inner" id="branchCount">
                             <h3></h3>
 
-                            <p>Branches</p>
+                            <p>@Localizer.GetString("Branches")</p>
                         </div>
                         <div class="icon">
                             <i class="ion ion-pie-graph"></i>

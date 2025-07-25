@@ -1,4 +1,8 @@
 ﻿@using Microsoft.AspNetCore.Http
+@using AlbayaderWeb.Resources
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -6,7 +10,7 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - AL Bayader Service</title>
+    <title>@ViewData["Title"] - @Localizer.GetString("AL_Bayader_Service")</title>
 
 
 
@@ -89,13 +93,13 @@
                                         <div style="padding:10px;">Hi @Context.Session.GetString("FullName")</div>
                                         <div class="dropdown-divider" style="padding: 0;margin: 0;"></div>
                                         <a class="dropdown-item" href="ChangePassword">
-                                            <i class="fa-solid fa-key"></i>  Change Password
+                                            <i class="fa-solid fa-key"></i>  @Localizer.GetString("Change_Password")
                                         </a>
                                         <a class="dropdown-item" href="profile">
-                                            <i class="fas fa-user"></i>  Profile
+                                            <i class="fas fa-user"></i>  @Localizer.GetString("Profile")
                                         </a>
                                         <a class="dropdown-item" href="logout">
-                                            <i class="fa-solid fa-right-from-bracket"></i>  logOut
+                                            <i class="fa-solid fa-right-from-bracket"></i>  @Localizer.GetString("logOut")
                                         </a>
                                     </div>
                                 </div>
@@ -114,7 +118,7 @@
                 <!-- Brand Logo -->
                 <a href="Dashboard" class="brand-link">
                     <img src="images/b.png" alt="Al Bayader" class="brand-image img-circle elevation-3" style="opacity: .8">
-                    <span class="brand-text font-weight-light">Service System</span>
+                    <span class="brand-text font-weight-light">@Localizer.GetString("Service_System")</span>
                 </a>
                 <!-- Sidebar -->
                 <div class="sidebar">
@@ -131,7 +135,7 @@
                                 <a href="Dashboard" class="nav-link" id="dashboardMenu">
                                     <i class="nav-icon fas fa-tachometer-alt"></i>
                                     <p style="padding-left: 7px;">
-                                        Dashboard
+                                        @Localizer.GetString("Dashboard")
 
                                     </p>
                                 </a>
@@ -141,7 +145,7 @@
                                 <a href="Calendar" class="nav-link" id="calenderMenu"">
                                     <i class="nav-icon far fa-calendar-alt"></i>
                                     <p style="padding-left: 7px;">
-                                        Calender
+                                        @Localizer.GetString("Calender")
 
                                     </p>
                                 </a>
@@ -164,13 +168,13 @@
                                         <li class="nav-item">
                                             <a href="preventiveStart?serviceType=preventive&companyId=0" class="nav-link" id="startPreveMenu">
                                                 <i class="fa-solid fa-hands-holding-circle"></i>
-                                                <p>Start Preventive </p>
+                                                <p>@Localizer.GetString("Start_Preventive") </p>
                                             </a>
                                         </li>
                                         <li class="nav-item">
                                             <a href="preventiveStart?serviceType=corrective&companyId=0" class="nav-link" id="startcorrectMenu">
                                                 <i class="fas fa-wrench"></i>
-                                                <p>Start Corrective</p>
+                                                <p>@Localizer.GetString("Start_Corrective")</p>
                                             </a>
                                         </li>
 
@@ -181,7 +185,7 @@
                                     <a href="#" class="nav-link" id="servcieMenu">
                                         <i class="fa-solid fa-hands-holding"></i>
                                         <p style="padding-left: 15px;">
-                                            Services
+                                            @Localizer.GetString("Services")
                                             <i class="fas fa-angle-left right"></i>
 
                                         </p>
@@ -193,26 +197,26 @@
                                         <li class="nav-item" id="newMenu">
                                             <a href="draftService?st=1" class="nav-link">
                                                 <i class="fa-solid fa-pen-to-square"></i>
-                                                <p>new  </p>
+                                                <p>@Localizer.GetString("new")  </p>
                                             </a>
                                         </li>
 
                                         <li class="nav-item" id=draftMenu>
                                             <a href="draftService?st=3" class="nav-link">
                                                 <i class="fa-solid fa-pen-nib"></i>
-                                                <p>Draft  </p>
+                                                <p>@Localizer.GetString("Draft")  </p>
                                             </a>
                                         </li>
                                         <li class="nav-item" id="waitMenu">
                                             <a href="draftService?st=4" class="nav-link">
                                                 <i class="fa-solid fa-signature"></i>
-                                                <p>Waiting for Signature  </p>
+                                                <p>@Localizer.GetString("Waiting_for_Signature")  </p>
                                             </a>
                                         </li>
                                         <li class="nav-item" id="waitMenu">
                                             <a href="publish" class="nav-link">
                                                 <i class="fa-regular fa-paper-plane"></i>
-                                                <p>Unpublished  </p>
+                                                <p>@Localizer.GetString("Unpublished")  </p>
                                             </a>
                                         </li>
 
@@ -227,7 +231,7 @@
                                     <a href="quote" class="nav-link" id=QuoteMenu>
                                         <i class="fa-solid fa-file-lines"></i>
                                         <p style="padding-left: 10px;">
-                                            Quotations
+                                            @Localizer.GetString("Quotations")
                                         </p>
                                     </a>
 
@@ -241,7 +245,7 @@
                                     <a href="Reports" class="nav-link" id="reportMenu">
                                         <i class="fa-solid fa-chart-pie"></i>
                                         <p style="padding-left: 10px;">
-                                            Reports
+                                           @Localizer.GetString("Reports")
                                         </p>
                                     </a>
 
@@ -255,7 +259,7 @@
                                     <a href="equipmentHistory" class="nav-link" id="HistroyMenu">
                                         <i class="fa-solid fa-qrcode"></i>
                                         <p style="padding-left: 10px;">
-                                            Get Equipment History
+                                           @Localizer.GetString("Get_Equipment_History")
                                         </p>
                                     </a>
 
@@ -268,7 +272,7 @@
                                     <a href="Company" class="nav-link" id="clientMenu">
                                         <i class="nav-icon fa-solid fa-handshake"></i>
                                         <p style="padding-left: 10px;">
-                                            Clients
+                                            @Localizer.GetString("Clients")
                                         </p>
                                     </a>
 
@@ -281,7 +285,7 @@
                                 <a href="tickets" class="nav-link" id="TicketsMenu">
                                     <i class="fa-sharp fa-solid fa-comment"></i>
                                     <p style="padding-left: 10px;">
-                                        Tickets
+                                        @Localizer.GetString("Tickets")
                                     </p>
                                 </a>
 
@@ -306,25 +310,25 @@
                                         <li class="nav-item">
                                             <a href="materials" class="nav-link" id="materialMenu">
                                                 <i class="fa-solid fa-boxes-stacked"></i>
-                                                <p>Material </p>
+                                                <p>@Localizer.GetString("Material") </p>
                                             </a>
                                         </li>
                                          <li class="nav-item">
                                             <a href="Equipments" class="nav-link" id="EquipmentMenu">
                                                <i class="fa-solid fa-radiation"></i>
-                                                <p>Equipment </p>
+                                                <p>@Localizer.GetString("Equipment") </p>
                                             </a>
                                         </li>
                                         <li class="nav-item">
                                             <a href="qrcode" class="nav-link" id="EquipmentqrcodeMenu">
                                                 <i class="fa-solid fa-qrcode"></i>
-                                                <p>Equipment QR code</p>
+                                                <p>@Localizer.GetString("Equipment_QR_code")</p>
                                             </a>
                                         </li>
                                          <li class="nav-item">
                                             <a href="event" class="nav-link" id="materialMenu">
                                                <i class="fa-solid fa-calendar-check"></i>
-                                                <p>Events </p>
+                                                <p>@Localizer.GetString("Events") </p>
                                             </a>
                                         </li>
                                         </ul>
@@ -340,7 +344,7 @@
                                 <a href="#" class="nav-link" id="CMS">
                                         <i class="fa-solid fa-file-lines"></i>
                                     <p style="padding-left: 15px;">
-                                       Web CMS
+                                       @Localizer.GetString("Web_CMS")
                                         <i class="fas fa-angle-left right"></i>
 
                                     </p>
@@ -350,64 +354,64 @@
                                     <li class="nav-item">
                                         <a href="category" class="nav-link" id="productcategory">
                                                 <i class="fa-solid fa-layer-group"></i>
-                                            <p>Product Categories </p>
+                                            <p>@Localizer.GetString("Product_Categories") </p>
                                         </a>
                                     </li>
                                     <li class="nav-item">
                                         <a href="products" class="nav-link" id="products">
                                                 <i class="fa-brands fa-product-hunt"></i>
-                                            <p>Products</p>
+                                            <p>@Localizer.GetString("Products")</p>
                                         </a>
                                     </li>
                                         <li class="nav-item">
                                             <a href="SparePartCategory" class="nav-link" id="SparePartCategory">
                                                 <i class="fa-solid fa-layer-group"></i>
-                                                <p>Sparepart Category</p>
+                                                <p>@Localizer.GetString("Sparepart_Category")</p>
                                             </a>
                                         </li>
                                         <li class="nav-item">
                                             <a href="SpareParts" class="nav-link" id="spareparts">
                                                 <i class="fa-solid fa-plug-circle-bolt"></i>
-                                                <p>Spareparts</p>
+                                                <p>@Localizer.GetString("Spareparts")</p>
                                             </a>
                                         </li>
                                         <li class="nav-item">
                                             <a href="serviceCategory" class="nav-link" id="serviceCategory">
                                                 <i class="fa-solid fa-layer-group"></i>
-                                                <p>Service Category</p>
+                                                <p>@Localizer.GetString("Service_Category")</p>
                                             </a>
                                         </li>
                                         <li class="nav-item" >
                                             <a href="offerService" class="nav-link" id="offerService">
                                                 <i class="fa-solid fa-screwdriver-wrench"></i>
-                                            <p>Services  </p>
+                                            <p>@Localizer.GetString("Services")  </p>
                                         </a>
                                     </li>
 
                                     <li class="nav-item" >
                                             <a href="supplier" class="nav-link" id="supplier">
                                                 <i class="fa-solid fa-truck-field"></i>
-                                            <p>Suppliers  </p>
+                                            <p>@Localizer.GetString("Suppliers") </p>
                                         </a>
                                     </li>
 
                                         <li class="nav-item">
                                             <a href="Partner" class="nav-link" id="supplier">
                                                 <i class="fa-solid fa-handshake"></i>
-                                                <p>Partner  </p>
+                                                <p>@Localizer.GetString("Partner") </p>
                                             </a>
                                         </li>
 
                                         <li class="nav-item" >
                                             <a href="mainScroll" class="nav-link" id="mainScroll">
                                                 <i class="fa-solid fa-images"></i>
-                                            <p>main Page Scroll  </p>
+                                            <p>@Localizer.GetString("main_Page_Scroll")  </p>
                                         </a>
                                     </li>
                                         <li class="nav-item">
                                             <a href="news" class="nav-link" id="news">
                                                 <i class="fa-regular fa-newspaper"></i>
-                                                <p>News  </p>
+                                                <p>@Localizer.GetString("News")  </p>
                                             </a>
                                         </li>
                                 </ul>
@@ -446,10 +450,10 @@
 
             <div class="float-right d-none d-sm-block"><b>Version</b> 1.1.0</div>
             <strong>
-                Copyright &copy; 2024
-                <a href="#">Al Bayader</a>.
+                @Localizer.GetString("Copyright") &copy; 2024
+                <a href="#">@Localizer.GetString("Al Bayader")</a>.
             </strong>
-            All rights reserved.
+            @Localizer.GetString("All rights reserved.")
         </footer>
 
     </div>
