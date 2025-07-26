@@ -27,7 +27,6 @@ namespace AlbayaderWeb.Pages
 
         private readonly SharedResourceService _localizer;
 
-
         public ManageCompany(SharedResourceService localizer)
         {
             _localizer = localizer;

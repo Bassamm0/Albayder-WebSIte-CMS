@@ -4,6 +4,7 @@ using Entity;
 using System.Net.Http.Headers;
 using Newtonsoft.Json;
 using System.Text;
+using AlbayaderWeb.Services;
 
 namespace AlbayaderWeb.Pages
 {
@@ -25,7 +26,12 @@ namespace AlbayaderWeb.Pages
         public int CompanyId { get; set; }
         public bool editMode { get; set; } = false;
         public string role { get; set; }
+ private readonly SharedResourceService _localizer;
 
+        public ManageQuoteModel(SharedResourceService localizer)
+        {
+            _localizer = localizer;
+        }
         public async Task<IActionResult> OnGet(string Smode, int qid)
         {
             if (HttpContext.Session.GetString("token") == null || HttpContext.Session.GetString("token") == "")
@@ -48,12 +54,12 @@ namespace AlbayaderWeb.Pages
             PageActionMode = Smode;
             if (PageActionMode == "Add")
             {
-                pageTitle = "Add Quote";
+                pageTitle = _localizer.GetString("Add_Quotation");
                 editMode = false;
             }
             else if (PageActionMode == "Edit")
             {
-                pageTitle = "Edit Quote";
+                pageTitle =  _localizer.GetString("Edit_Quotation");
                 _Quote = await getSingleQuote(qid);
                 editMode = true;
 

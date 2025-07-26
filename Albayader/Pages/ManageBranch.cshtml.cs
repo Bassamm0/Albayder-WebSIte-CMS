@@ -4,6 +4,7 @@ using Newtonsoft.Json;
 using System.Text;
 using Entity;
 using System.Net.Http.Headers;
+using AlbayaderWeb.Services;
 
 namespace AlbayaderWeb.Pages
 {
@@ -26,6 +27,12 @@ namespace AlbayaderWeb.Pages
         public bool editMode { get; set; } = false;
         public string role { get; set; }
         
+        private readonly SharedResourceService _localizer;
+
+        public ManageBranchModel(SharedResourceService localizer)
+        {
+            _localizer = localizer;
+        }
 
 
         public async Task<IActionResult> OnGetSmode(string Smode, int id,string companyname,int companyid)
@@ -54,12 +61,12 @@ namespace AlbayaderWeb.Pages
 
             if (PageActionMode == "Add")
             {
-                pageTitle = "Add Branch";
+                pageTitle = _localizer.GetString("Add_Branch");
                 editMode = false;
             }
             else if (PageActionMode == "Edit")
             {
-                pageTitle = "Edit Branch";
+                pageTitle = _localizer.GetString("Edit_Branch");
                 _branch = await getBranchById(id);
                 editMode = true;
 

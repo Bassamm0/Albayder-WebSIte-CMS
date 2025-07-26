@@ -5,6 +5,7 @@ using System.Text;
 using Entity;
 using System.Net.Http.Headers;
 using AlbayaderWeb;
+using AlbayaderWeb.Services;
 
 namespace Core_3Tire.Pages
 {
@@ -29,6 +30,12 @@ namespace Core_3Tire.Pages
         public string errorMessage { get; set; }
 
         static HttpClient client = new HttpClient();
+        private readonly SharedResourceService _localizer;
+
+        public IndexModel(SharedResourceService localizer)
+        {
+            _localizer = localizer;
+        }
 
         public IndexModel(ILogger<IndexModel> logger)
         {
@@ -102,7 +109,7 @@ namespace Core_3Tire.Pages
             }
             else
             {
-                Message = "Email and Password are required, please provide both field";
+                Message = _localizer.GetString("Email_and_Password_are_required");
             }
           
 

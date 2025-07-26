@@ -4,7 +4,7 @@ using Newtonsoft.Json;
 using System.Net.Http.Headers;
 using System.Text;
 using Entity;
-
+using AlbayaderWeb.Services;
 
 namespace AlbayaderWeb.Pages
 {
@@ -19,6 +19,12 @@ namespace AlbayaderWeb.Pages
         public string token { get; set; }
 
         public string role { get; set; }
+          private readonly SharedResourceService _localizer;
+
+        public eventModel(SharedResourceService localizer)
+        {
+            _localizer = localizer;
+        }
         public async Task<IActionResult> OnGet()
         {
             if (HttpContext.Session.GetString("token") == null || HttpContext.Session.GetString("token") == "")

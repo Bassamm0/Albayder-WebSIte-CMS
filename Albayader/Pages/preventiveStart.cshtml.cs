@@ -4,6 +4,7 @@ using Newtonsoft.Json;
 using System.Text;
 using Entity;
 using System.Net.Http.Headers;
+using AlbayaderWeb.Services;
 
 namespace AlbayaderWeb.Pages
 {
@@ -27,7 +28,13 @@ namespace AlbayaderWeb.Pages
         public int userid { get; set; }
         public string role { get; set; }
         public string pageTitle { get; set; }
-        public async Task<IActionResult> OnGet(string serviceType,int companyId)
+        private readonly SharedResourceService _localizer;
+
+        public preventiveStartModel(SharedResourceService localizer)
+        {
+            _localizer = localizer;
+        }
+        public async Task<IActionResult> OnGet(string serviceType, int companyId)
         {
 
 
@@ -48,23 +55,23 @@ namespace AlbayaderWeb.Pages
 
             if (serviceType == "preventive")
             {
-              
-                pageTitle = "Preventive Service Initiation";
+
+                pageTitle = _localizer.GetString("Preventive_Service_Initiation");
             }
             else if (serviceType == "corrective")
             {
-               
-                pageTitle = "Corrective Service Initiation";
+
+                pageTitle = _localizer.GetString("Corrective_Service_Initiation");
             }
             else
             {
-                pageTitle = "Other Service Initiation";
-               
+                pageTitle = _localizer.GetString("Other_Service_Initiation");
+
             }
 
             userid = Convert.ToInt16(HttpContext.Session.GetString("userid"));
 
-          
+
             apiurl = AppConfig.APIUrl;
             uploadurl = AppConfig.UploadURL;
             Cloudstore = Convert.ToBoolean(AppConfig.Cloudstore);
@@ -84,16 +91,16 @@ namespace AlbayaderWeb.Pages
             if (type == "preventive")
             {
                 serviceTypeId = 1;
-                pageTitle = "Preventive Service Initiation";
+                pageTitle = _localizer.GetString("Preventive_Service_Initiation");
             }
             else if (type == "corrective")
             {
                 serviceTypeId = 2;
-                pageTitle = "Corrective Service Initiation";
+                pageTitle = _localizer.GetString("Corrective_Service_Initiation");
             }
             else
             {
-                pageTitle = "Other Service Initiation";
+                pageTitle = _localizer.GetString("Other_Service_Initiation");
                 serviceTypeId = 3;
             }
             postedService.TechnicianId = Convert.ToInt16(HttpContext.Session.GetString("userid"));

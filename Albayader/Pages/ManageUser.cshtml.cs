@@ -5,7 +5,8 @@ using System.Text;
 using Entity;
 using System.Net.Http.Headers;
 using DAL.Functions;
-
+using System.Net.Http;
+using AlbayaderWeb.Services;
 namespace AlbayaderWeb.Pages
 {
     public class ManageUserModel : PageModel
@@ -27,7 +28,12 @@ namespace AlbayaderWeb.Pages
         public bool editMode { get; set; } = false;
         public string role { get; set; }
 
-        public void OnGet()
+ private readonly SharedResourceService _localizer;
+
+        public ManageUserModel(SharedResourceService localizer)
+        {
+            _localizer = localizer;
+        }        public void OnGet()
         {
             apiurl = AppConfig.APIUrl;
             uploadurl = AppConfig.UploadURL;
@@ -60,12 +66,12 @@ namespace AlbayaderWeb.Pages
 
             if (PageActionMode == "Add")
             {
-                pageTitle = "Add User";
+                pageTitle = _localizer.GetString("Add_User");
                 editMode = false;
             }
             else if (PageActionMode == "Edit")
             {
-                pageTitle = "Edit User";
+                pageTitle = _localizer.GetString("Edit_User");
                 _User = await getuserById(id);
                 editMode = true;
 

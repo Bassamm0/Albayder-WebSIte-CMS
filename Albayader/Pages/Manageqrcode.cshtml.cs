@@ -5,6 +5,7 @@ using System.Text;
 using Entity;
 using System.Net.Http.Headers;
 using System.Net.Http;
+using AlbayaderWeb.Services;
 
 
 namespace AlbayaderWeb.Pages
@@ -40,6 +41,12 @@ namespace AlbayaderWeb.Pages
 
 
 
+        private readonly SharedResourceService _localizer;
+
+        public ManageqrcodeModel(SharedResourceService localizer)
+        {
+            _localizer = localizer;
+        }
         public async Task<IActionResult> OnGetSmode(string Smode, int id)
         {
 
@@ -67,12 +74,12 @@ namespace AlbayaderWeb.Pages
 
             if (PageActionMode == "Add")
             {
-                pageTitle = "Add QR Code";
+                pageTitle = _localizer.GetString("Add_QR_Code");
                 editMode = false;
             }
             else if (PageActionMode == "Edit")
             {
-                pageTitle = "Edit QR Code";
+                pageTitle = _localizer.GetString("Edit_QR_Code");
                 _qrcode = await getqrcode(id);
                 editMode = true;
 

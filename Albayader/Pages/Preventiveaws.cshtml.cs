@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Newtonsoft.Json;
 using System.Net.Http.Headers;
 using System.Text;
+using AlbayaderWeb.Services;
 
 namespace AlbayaderWeb.Pages
 {
@@ -23,7 +24,12 @@ namespace AlbayaderWeb.Pages
         public string _sMode { get; set; } = "Save Draft";
 
         public EServiceModel _service = new EServiceModel();
+ private readonly SharedResourceService _localizer;
 
+        public PreventiveawsModel(SharedResourceService localizer)
+        {
+            _localizer = localizer;
+        }
 
         public async Task<IActionResult> OnGet(int ServiceId,string sMode)
         {

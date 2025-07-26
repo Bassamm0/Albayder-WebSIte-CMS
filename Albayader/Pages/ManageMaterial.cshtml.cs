@@ -4,6 +4,7 @@ using Newtonsoft.Json;
 using System.Text;
 using Entity;
 using System.Net.Http.Headers;
+using AlbayaderWeb.Services;
 
 namespace AlbayaderWeb.Pages
 {
@@ -27,7 +28,12 @@ namespace AlbayaderWeb.Pages
         public string role { get; set; }
 
 
+        private readonly SharedResourceService _localizer;
 
+        public ManageMaterialModel(SharedResourceService localizer)
+        {
+            _localizer = localizer;
+        }
         public async Task<IActionResult> OnGetSmode(string Smode, int id)
         {
 
@@ -55,12 +61,12 @@ namespace AlbayaderWeb.Pages
 
             if (PageActionMode == "Add")
             {
-                pageTitle = "Add Material";
+                pageTitle = _localizer.GetString("Add_Material");
                 editMode = false;
             }
             else if (PageActionMode == "Edit")
             {
-                pageTitle = "Edit Material";
+                pageTitle = _localizer.GetString("Edit_Material");
                 _material = await getmaterial(id);
                 editMode = true;
 

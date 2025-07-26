@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Newtonsoft.Json;
 using System.Net.Http.Headers;
 using System.Text;
+using AlbayaderWeb.Services;
 
 namespace AlbayaderWeb.Pages
 {
@@ -15,8 +16,11 @@ namespace AlbayaderWeb.Pages
 
         public string errorMessage { get; set; }
         public string successMessage { get; set; }
-        public void OnGet()
+        private readonly SharedResourceService _localizer;
+
+        public forgetpasswordModel(SharedResourceService localizer)
         {
+            _localizer = localizer;
         }
 
 
@@ -33,7 +37,7 @@ namespace AlbayaderWeb.Pages
                 if (result)
                 {
                     errorMessage = "";
-                    successMessage = "Please follow the instruction sent to  " + email;
+                    successMessage = _localizer.GetString("Please_follow_the_instruction_sent_to" )+  email;
                 }
                 else
                 {
