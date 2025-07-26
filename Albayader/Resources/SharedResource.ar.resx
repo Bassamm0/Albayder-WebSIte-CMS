@@ -364,9 +364,6 @@
   <data name="Site_Visit_Type" xml:space="preserve">
     <value>نوع زيارة الموقع</value>
   </data>
-  <data name="Start _New" xml:space="preserve">
-    <value>بدء جديد</value>
-  </data>
   <data name="Start_Corrective" xml:space="preserve">
     <value>بدء تصحيحي</value>
   </data>

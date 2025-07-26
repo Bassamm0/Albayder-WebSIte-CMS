@@ -364,9 +364,6 @@
   <data name="Site_Visit_Type" xml:space="preserve">
     <value>Site Visit Type</value>
   </data>
-  <data name="Start _New" xml:space="preserve">
-    <value>Start New</value>
-  </data>
   <data name="Start_Corrective" xml:space="preserve">
     <value>Start Corrective</value>
   </data>
