@@ -1,5 +1,5 @@
 using AlbayaderWeb.Pages;
-using AlbayaderWeb.Resources.Pages;
+using AlbayaderWeb.Resources;
 using AlbayaderWeb.Services;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Razor;
