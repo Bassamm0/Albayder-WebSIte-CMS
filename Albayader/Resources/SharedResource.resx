@@ -1147,4 +1147,19 @@
   <data name="Do_not_change_the_ticket_Status" xml:space="preserve">
     <value>Do not change the ticket Status</value>
   </data>
+  <data name="Start_Services" xml:space="preserve">
+    <value>Start Services</value>
+  </data>
+  <data name="AL_Bayader_Service" xml:space="preserve">
+    <value>AL Bayader Services</value>
+  </data>
+  <data name="Service_System" xml:space="preserve">
+    <value>Services System</value>
+  </data>
+  <data name="Waiting_for_Signature" xml:space="preserve">
+    <value>Waiting for Signature</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Created</value>
+  </data>
 </root>

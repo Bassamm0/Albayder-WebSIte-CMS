@@ -848,7 +848,7 @@
     <value>تطبيق</value>
   </data>
   <data name="Reset" xml:space="preserve">
-    <value>إعادة تعيين</value>
+    <value>إعادة </value>
   </data>
   <data name="You_are_only_one" xml:space="preserve">
     <value>أنت على بعد خطوة واحدة فقط من كلمة المرور الجديدة الخاصة بك، استرجع كلمة المرور الخاصة بك الآن</value>
@@ -1146,5 +1146,20 @@
   </data>
   <data name="Do_not_change_the_ticket_Status" xml:space="preserve">
     <value>لا تغير حالة التذكرة</value>
+  </data>
+  <data name="Start_Services" xml:space="preserve">
+    <value>بدء الخدمات</value>
+  </data>
+  <data name="AL_Bayader_Service" xml:space="preserve">
+    <value>خدمات البيادر</value>
+  </data>
+  <data name="Service_System" xml:space="preserve">
+    <value>نظام الخدمات</value>
+  </data>
+  <data name="Waiting_for_Signature" xml:space="preserve">
+    <value>في انتظار التوقيع</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>تم إنشاؤه</value>
   </data>
 </root>
