@@ -265,8 +265,8 @@
   <data name="Pending_for_Approval" xml:space="preserve">
     <value>Pending for Approval</value>
   </data>
-  <data name="preventive_Service_Supervisor_Review" xml:space="preserve">
-    <value>preventiveService Supervisor Review</value>
+  <data name="Peventive_Service_Supervisor_Review" xml:space="preserve">
+    <value>Preventive Service Supervisor Review</value>
   </data>
   <data name="Picture_After" xml:space="preserve">
     <value>Picture After</value>
@@ -643,8 +643,8 @@
   <data name="Equipment_form" xml:space="preserve">
     <value>Equipment form</value>
   </data>
-  <data name="events" xml:space="preserve">
-    <value>events</value>
+  <data name="Events" xml:space="preserve">
+    <value>Events</value>
   </data>
   <data name="Event_form" xml:space="preserve">
     <value>Event form</value>
@@ -1035,5 +1035,116 @@
   </data>
   <data name="Start_New" xml:space="preserve">
     <value>Start New</value>
+  </data>
+  <data name="Service_Initaition" xml:space="preserve">
+    <value>Service Initaition</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Thank_you" xml:space="preserve">
+    <value>Thank You</value>
+  </data>
+  <data name="Service_Completed" xml:space="preserve">
+    <value>Service_Completed</value>
+  </data>
+  <data name="return_to_dashboard" xml:space="preserve">
+    <value>return to dashboard</value>
+  </data>
+  <data name="We_will_send_service_details_by_email" xml:space="preserve">
+    <value>We will send service details by email</value>
+  </data>
+  <data name="Corrective_Service_Supervisor_Review" xml:space="preserve">
+    <value>Corrective Service Supervisor Review</value>
+  </data>
+  <data name="Site_Vist_Type" xml:space="preserve">
+    <value>Site Visit Type</value>
+  </data>
+  <data name="Probelm_Reported" xml:space="preserve">
+    <value>Problem Reported</value>
+  </data>
+  <data name="Technicain" xml:space="preserve">
+    <value>Technician</value>
+  </data>
+  <data name="Service_Type" xml:space="preserve">
+    <value>Service Type</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>Company</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Equipment_QR_code" xml:space="preserve">
+    <value>Equipment QR Code</value>
+  </data>
+  <data name="Web_CMS" xml:space="preserve">
+    <value>Web CMS</value>
+  </data>
+  <data name="Product CatProduct_Categoriesegories" xml:space="preserve">
+    <value>Product Categories</value>
+  </data>
+  <data name="Products" xml:space="preserve">
+    <value>Products</value>
+  </data>
+  <data name="Sparepart_Category" xml:space="preserve">
+    <value>Sparepart Category</value>
+  </data>
+  <data name="Spareparts" xml:space="preserve">
+    <value>Spareparts</value>
+  </data>
+  <data name="Service_Category" xml:space="preserve">
+    <value>Service Category</value>
+  </data>
+  <data name="Suppliers" xml:space="preserve">
+    <value>Suppliers</value>
+  </data>
+  <data name="Partner" xml:space="preserve">
+    <value>Partner</value>
+  </data>
+  <data name="main_Page_Scroll" xml:space="preserve">
+    <value>main Page Scroll</value>
+  </data>
+  <data name="News" xml:space="preserve">
+    <value>News</value>
+  </data>
+  <data name="Scan_The_QR_Code" xml:space="preserve">
+    <value>Scan The QR Code</value>
+  </data>
+  <data name="Dashbaord" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Dashbaord1" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Manage_Company" xml:space="preserve">
+    <value>Manage Company</value>
+  </data>
+  <data name="Change_status" xml:space="preserve">
+    <value>Change Status</value>
+  </data>
+  <data name="Assgin_to _ticket" xml:space="preserve">
+    <value>Assigin to  ticket</value>
+  </data>
+  <data name="Create_service_for_ticket" xml:space="preserve">
+    <value>Create service for ticket</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Tch_Waiting" xml:space="preserve">
+    <value>Tch Waiting</value>
+  </data>
+  <data name="Waiting_for_Client_Res" xml:space="preserve">
+    <value>Waiting for Client Res</value>
+  </data>
+  <data name="Waiting_For_Offer" xml:space="preserve">
+    <value>Waiting For Offer</value>
+  </data>
+  <data name="Do_not_change_the_ticket_Status" xml:space="preserve">
+    <value>Do not change the ticket Status</value>
   </data>
 </root>

@@ -265,7 +265,7 @@
   <data name="Pending_for_Approval" xml:space="preserve">
     <value>في انتظار الموافقة</value>
   </data>
-  <data name="preventive_Service_Supervisor_Review" xml:space="preserve">
+  <data name="Peventive_Service_Supervisor_Review" xml:space="preserve">
     <value>مراجعة مشرف الخدمة الوقائية</value>
   </data>
   <data name="Picture_After" xml:space="preserve">
@@ -643,7 +643,7 @@
   <data name="Equipment_form" xml:space="preserve">
     <value>نموذج المعدات</value>
   </data>
-  <data name="events" xml:space="preserve">
+  <data name="Events" xml:space="preserve">
     <value>أحداث</value>
   </data>
   <data name="Event_form" xml:space="preserve">
@@ -1035,5 +1035,116 @@
   </data>
   <data name="Start_New" xml:space="preserve">
     <value>ابدأ  جديد</value>
+  </data>
+  <data name="Service_Initaition" xml:space="preserve">
+    <value>بدء الخدمة</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>ابدأ</value>
+  </data>
+  <data name="Thank_you" xml:space="preserve">
+    <value>شكرًا لك</value>
+  </data>
+  <data name="Service_Completed" xml:space="preserve">
+    <value>تم إكمال الخدمة</value>
+  </data>
+  <data name="return_to_dashboard" xml:space="preserve">
+    <value>العودة إلى لوحة التحكم</value>
+  </data>
+  <data name="We_will_send_service_details_by_email" xml:space="preserve">
+    <value>سوف نرسل تفاصيل الخدمة عبر البريد الإلكتروني</value>
+  </data>
+  <data name="Corrective_Service_Supervisor_Review" xml:space="preserve">
+    <value>مراجعة مشرف الخدمة التصحيحية</value>
+  </data>
+  <data name="Site_Vist_Type" xml:space="preserve">
+    <value>نوع زيارة الموقع</value>
+  </data>
+  <data name="Probelm_Reported" xml:space="preserve">
+    <value> المشكلة المبلغ عنها</value>
+  </data>
+  <data name="Technicain" xml:space="preserve">
+    <value>فني</value>
+  </data>
+  <data name="Service_Type" xml:space="preserve">
+    <value>نوع الخدمة</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>شركة</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>التقارير</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="Equipment_QR_code" xml:space="preserve">
+    <value>رمز الاستجابة السريعة للمعدات</value>
+  </data>
+  <data name="Web_CMS" xml:space="preserve">
+    <value>نظام إدارة محتوى الويب</value>
+  </data>
+  <data name="Product CatProduct_Categoriesegories" xml:space="preserve">
+    <value>فئات المنتجات</value>
+  </data>
+  <data name="Products" xml:space="preserve">
+    <value>المنتجات</value>
+  </data>
+  <data name="Sparepart_Category" xml:space="preserve">
+    <value>فئة قطع الغيار</value>
+  </data>
+  <data name="Spareparts" xml:space="preserve">
+    <value>قطع الغيار</value>
+  </data>
+  <data name="Service_Category" xml:space="preserve">
+    <value>فئة الخدمة</value>
+  </data>
+  <data name="Suppliers" xml:space="preserve">
+    <value>الموردين</value>
+  </data>
+  <data name="Partner" xml:space="preserve">
+    <value>&#x8;</value>
+  </data>
+  <data name="main_Page_Scroll" xml:space="preserve">
+    <value>التمرير في الصفحة الرئيسية</value>
+  </data>
+  <data name="News" xml:space="preserve">
+    <value>الأخبار</value>
+  </data>
+  <data name="Scan_The_QR_Code" xml:space="preserve">
+    <value>امسح رمز الاستجابة السريعة</value>
+  </data>
+  <data name="Dashbaord" xml:space="preserve">
+    <value>لوحة القيادة</value>
+  </data>
+  <data name="Dashbaord1" xml:space="preserve">
+    <value>لوحة القيادة</value>
+  </data>
+  <data name="Manage_Company" xml:space="preserve">
+    <value>إدارة الشركة</value>
+  </data>
+  <data name="Change_status" xml:space="preserve">
+    <value>تغيير الحالة</value>
+  </data>
+  <data name="Assgin_to _ticket" xml:space="preserve">
+    <value>التنازل عن التذكرة</value>
+  </data>
+  <data name="Create_service_for_ticket" xml:space="preserve">
+    <value>إنشاء خدمة للتذكرة</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>متوسط</value>
+  </data>
+  <data name="Tch_Waiting" xml:space="preserve">
+    <value>في انتظار الفني</value>
+  </data>
+  <data name="Waiting_for_Client_Res" xml:space="preserve">
+    <value>في انتظار رد العميل</value>
+  </data>
+  <data name="Waiting_For_Offer" xml:space="preserve">
+    <value>في انتظار العرض</value>
+  </data>
+  <data name="Do_not_change_the_ticket_Status" xml:space="preserve">
+    <value>لا تغير حالة التذكرة</value>
   </data>
 </root>
