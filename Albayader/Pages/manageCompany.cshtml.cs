@@ -4,6 +4,7 @@ using Newtonsoft.Json;
 using System.Text;
 using Entity;
 using System.Net.Http.Headers;
+using AlbayaderWeb.Services;
 
 namespace AlbayaderWeb.Pages
 {
@@ -24,7 +25,13 @@ namespace AlbayaderWeb.Pages
         public bool editMode { get; set; } = false;
         public string role { get; set; }
 
+        private readonly SharedResourceService _localizer;
 
+
+        public ManageCompany(SharedResourceService localizer)
+        {
+            _localizer = localizer;
+        }
         public void OnGet()
         {
             token = HttpContext.Session.GetString("token");
@@ -56,12 +63,12 @@ namespace AlbayaderWeb.Pages
             PageActionMode = Smode;
             if (PageActionMode == "Add")
             {
-                pageTitle = "Add Company";
+                pageTitle = _localizer.GetString("Add_Company");
                 editMode = false;
             }
             else if (PageActionMode == "Edit")
             {
-                pageTitle = "Edit Company";
+                pageTitle =_localizer.GetString("Edit_Company");;
                 _companay = await getCompanyById(id);
                 editMode = true;
 

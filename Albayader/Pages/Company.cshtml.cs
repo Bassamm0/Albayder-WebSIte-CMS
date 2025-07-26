@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Newtonsoft.Json;
 using System.Net.Http.Headers;
 using System.Text;
-
+using AlbayaderWeb.Services;
 
 namespace AlbayaderWeb.Pages
 {
@@ -20,7 +20,13 @@ namespace AlbayaderWeb.Pages
         public string token { get; set; }
 
         public string role { get; set; }
+        private readonly SharedResourceService _localizer;
 
+
+        public CompanyModel(SharedResourceService localizer)
+        {
+            _localizer = localizer;
+        }
         public async Task<IActionResult> OnGet()
         {
             if (HttpContext.Session.GetString("token") == null || HttpContext.Session.GetString("token") == "")
@@ -45,18 +51,18 @@ namespace AlbayaderWeb.Pages
 
         public IActionResult OnPostAddCompany()
         {
-         
-            return RedirectToPage("ManageCompany","Smode", new { Smode = "Add",id=0 });
-         
+
+            return RedirectToPage("ManageCompany", "Smode", new { Smode = "Add", id = 0 });
+
         }
         public IActionResult OnPostEditCompany(string id)
         {
 
-            return RedirectToPage("ManageCompany", "Smode", new { Smode = "Edit",id=id });
+            return RedirectToPage("ManageCompany", "Smode", new { Smode = "Edit", id = id });
 
         }
-        
-            public async Task<List<ECompanies>> getAllCompanies()
+
+        public async Task<List<ECompanies>> getAllCompanies()
         {
 
             // if user admin
@@ -68,14 +74,14 @@ namespace AlbayaderWeb.Pages
             {
                 httpClient.DefaultRequestHeaders.Authorization =
              new AuthenticationHeaderValue("Bearer", token);
-              
-                using (var response = await httpClient.GetAsync(apiurl+"company/all"))
+
+                using (var response = await httpClient.GetAsync(apiurl + "company/all"))
                 {
                     // string apiResponse = await response.Content.ReadAsStringAsync();
                     if (response.StatusCode.ToString() == "OK")
                     {
                         string responseJson = response.Content.ReadAsStringAsync().Result;
-                        
+
                         companayList = JsonConvert.DeserializeObject<List<ECompanies>>(responseJson);
                         //return response.StatusCode.ToString();
                     }
@@ -83,7 +89,7 @@ namespace AlbayaderWeb.Pages
                     {
 
                         errorMessage = response.Content.ReadAsStringAsync().Result;
-                      //  return response.StatusCode.ToString();
+                        //  return response.StatusCode.ToString();
                     }
 
 
@@ -96,16 +102,16 @@ namespace AlbayaderWeb.Pages
         }
 
 
-        public async  Task<IActionResult> OnPost()
+        public async Task<IActionResult> OnPost()
         {
             //delete 
             int id = Convert.ToInt16(Request.Form["deletedCompanyId"]);
 
-            if(id == 0)
+            if (id == 0)
             {
                 return Page();
             }
-            string statusCode =await deletCompany(id);
+            string statusCode = await deletCompany(id);
 
 
 
@@ -122,7 +128,7 @@ namespace AlbayaderWeb.Pages
             {
                 return Page();
             }
-           string statusCode = await deletCompany(id);
+            string statusCode = await deletCompany(id);
 
             return null;
 
@@ -146,7 +152,7 @@ namespace AlbayaderWeb.Pages
 
                 httpClient.DefaultRequestHeaders.Authorization =
              new AuthenticationHeaderValue("Bearer", token);
-                using (var response = await httpClient.PostAsync(apiurl+"company/remove", data))
+                using (var response = await httpClient.PostAsync(apiurl + "company/remove", data))
                 {
                     // string apiResponse = await response.Content.ReadAsStringAsync();
                     if (response.StatusCode.ToString() == "OK")
