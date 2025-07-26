@@ -1168,4 +1168,61 @@
   <data name="Edit_Company" xml:space="preserve">
     <value>Edit Company</value>
   </data>
+  <data name="Please_follow_the_instruction_sent_to" xml:space="preserve">
+    <value>Please follow the instruction sent to </value>
+  </data>
+  <data name="Email_and_Password_are_required" xml:space="preserve">
+    <value>Email and Password are required, please provide both field</value>
+  </data>
+  <data name="Add_Branch" xml:space="preserve">
+    <value>Add Branch</value>
+  </data>
+  <data name="Edit_Branch" xml:space="preserve">
+    <value>Edit Branch</value>
+  </data>
+  <data name="Add_Equipment" xml:space="preserve">
+    <value>Add Equipment</value>
+  </data>
+  <data name="Edit_Equipment" xml:space="preserve">
+    <value>Edit Equipment</value>
+  </data>
+  <data name="Add_Event" xml:space="preserve">
+    <value>Add Event</value>
+  </data>
+  <data name="Edit_Event" xml:space="preserve">
+    <value>Edit Event</value>
+  </data>
+  <data name="Add_Material" xml:space="preserve">
+    <value>Add Material</value>
+  </data>
+  <data name="Edit_Material" xml:space="preserve">
+    <value>Edit Material</value>
+  </data>
+  <data name="Add_QR_Code" xml:space="preserve">
+    <value>Add QR Code</value>
+  </data>
+  <data name="Edit_QR_Code" xml:space="preserve">
+    <value>Edit QR Code</value>
+  </data>
+  <data name="Add_Quotation" xml:space="preserve">
+    <value>Add Quotation</value>
+  </data>
+  <data name="Edit_Quotation" xml:space="preserve">
+    <value>Edit Quotation</value>
+  </data>
+  <data name="Add_User" xml:space="preserve">
+    <value>Add User</value>
+  </data>
+  <data name="Edit_User" xml:space="preserve">
+    <value>Edit User</value>
+  </data>
+  <data name="Preventive_Service_Initiation" xml:space="preserve">
+    <value>Preventive Service Initiation</value>
+  </data>
+  <data name="Corrective_Service_Initiation" xml:space="preserve">
+    <value>Corrective Service Initiation</value>
+  </data>
+  <data name="Other_Service_Initiation" xml:space="preserve">
+    <value>Other Service Initiation</value>
+  </data>
 </root>
