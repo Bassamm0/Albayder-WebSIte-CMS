@@ -57,14 +57,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const fullUrl = `${APIURL}service/unpublished`;
 
         const table = $("#DrasftTbl").DataTable({
+          
             ajax: {
                 url: fullUrl,
                 type: "POST",
                 data: (d) => ({
                     ...d,
-                    sType: $('#ddServiceType').find("option:selected").text(),
-                    visitType: $('#ddVistType').find("option:selected").text(),
-                    branch: $('#ddBranch').find("option:selected").text(),
+                    sType: $('#ddServiceType').find("option:selected").val(),
+                    visitType: $('#ddVistType').find("option:selected").val(),
+                    branch: $('#ddBranch').find("option:selected").val(),
                     startDate: _startDate,
                     endDate: _endDate
                 }),
@@ -168,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
             branchSelect.append('<option value="">All Branch</option>');
             
             branches.forEach(branch => {
-                populate(branch.branchName, branch.branchId, '#ddBranch');
+                populate(branch.branchName, branch.branchName, '#ddBranch');
             });
         } catch (error) {
             branchSelect.append('<option value="">Data Not Loaded...</option>');
