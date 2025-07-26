@@ -1162,4 +1162,10 @@
   <data name="Created" xml:space="preserve">
     <value>Created</value>
   </data>
+  <data name="Add_Company" xml:space="preserve">
+    <value>Add Company</value>
+  </data>
+  <data name="Edit_Company" xml:space="preserve">
+    <value>Edit Company</value>
+  </data>
 </root>

@@ -1162,4 +1162,10 @@
   <data name="Created" xml:space="preserve">
     <value>تم إنشاؤه</value>
   </data>
+  <data name="Add_Company" xml:space="preserve">
+    <value>إضافة شركة</value>
+  </data>
+  <data name="Edit_Company" xml:space="preserve">
+    <value>تعديل الشركة</value>
+  </data>
 </root>
