@@ -1033,4 +1033,7 @@
   <data name="User_Details" xml:space="preserve">
     <value>User Details</value>
   </data>
+  <data name="Start_New" xml:space="preserve">
+    <value>Start New</value>
+  </data>
 </root>

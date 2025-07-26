@@ -117,7 +117,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-<data name="Add_Another_Equipment" xml:space="preserve">
+  <data name="Add_Another_Equipment" xml:space="preserve">
     <value>إضافة معدات أخرى</value>
   </data>
   <data name="After" xml:space="preserve">
@@ -1032,5 +1032,8 @@
   </data>
   <data name="User_Details" xml:space="preserve">
     <value>تفاصيل المستخدم</value>
+  </data>
+  <data name="Start_New" xml:space="preserve">
+    <value>ابدأ  جديد</value>
   </data>
 </root>
