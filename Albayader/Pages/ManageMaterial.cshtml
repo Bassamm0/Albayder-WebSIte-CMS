@@ -1,8 +1,10 @@
 ﻿@page
 @model AlbayaderWeb.Pages.ManageMaterialModel
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
 
-    ViewData["Title"] = "Manage Material";
+    ViewData["Title"] = @Localizer.GetString("Manage_Material");
 }
 
  <link rel="stylesheet" href="plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
@@ -13,8 +15,8 @@
             <div class="row mb-2">
               <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-left">
-                  <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                  <li class="breadcrumb-item "><a href="materials">Material</a></li>
+                  <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
+                  <li class="breadcrumb-item "><a href="materials">@Localizer.GetString("Material")</a></li>
                   <li class="breadcrumb-item active" id="currentLable">@Model.pageTitle </li>
                 </ol>
               </div>
@@ -32,7 +34,7 @@
           <div class="container-fluid">
                <div class="card card-default">
           <div class="card-header">
-            <h3 class="card-title">Material form</h3>
+            <h3 class="card-title">@Localizer.GetString("Material_form")"/h3>
 
             <div class="card-tools">
               <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -50,19 +52,19 @@
                 
                   <div class="col">
                    <div class="form-group">
-                    <label for="companyname">Material Name</label>
+                    <label for="companyname">@Localizer.GetString("Material_Name")</label>
                     <input type="text" class="form-control" name="MaterialName" id="MaterialName" placeholder="Enter Material Name" value="@Model._material.MaterialName" />
                   </div>
 
                   <div class="form-group">
-                    <label for="long">Price</label>
+                    <label for="long">@Localizer.GetString("Price")</label>
                     <input type="text" class="form-control" name="Price" id="Price" placeholder="Enter Price" value="@Model._material.Price"/>
                   </div>
 
                   
                   <div class="col-md-12">
                     <div class="form-group">
-                      <label for="exampleInputEmail1">Description</label>
+                      <label for="exampleInputEmail1">@Localizer.GetString("Description")</label>
                       <textarea class="form-control" id="Description" name="Description" rows="3" maxlength="200">
                           @Model._material.Description
                       </textarea>
@@ -83,7 +85,7 @@
 
                   <div class="col">
                      <div class="form-group">
-                    <label for="companyname">Material Name</label>
+                    <label for="companyname">@Localizer.GetString("Material_Name")</label>
                     <input type="text" class="form-control" name="MaterialName" id="MaterialName" placeholder="Enter Material Name"  />
                   </div>
              
@@ -91,14 +93,14 @@
                   
 
                   <div class="form-group">
-                    <label for="long">Price</label>
+                    <label for="long">@Localizer.GetString("Price")</label>
                     <input type="text" class="form-control" name="Price" id="Price" placeholder="Enter Price" />
                   </div>
 
                   
                   <div class="col-md-12">
                     <div class="form-group">
-                      <label for="exampleInputEmail1">Description</label>
+                      <label for="exampleInputEmail1">@Localizer.GetString("Description")</label>
                       <textarea class="form-control" id="Description" name="Description" rows="3" maxlength="200"></textarea>
                     </div>
                 
@@ -128,12 +130,12 @@
             <div class="row" style="float: right;"> 
                   <div class="col">
               <div style="padding: 20px;float:left">
-            <a href='materials' class="btn btn-block btn-default btn-lg" style="width: 200px;">Cancel</a>
+            <a href='materials' class="btn btn-block btn-default btn-lg" style="width: 200px;">@Localizer.GetString("Cancel")</a>
 
              </div>
 
            <div style="padding: 20px;float:left">
-            <button type="button" id="SaveMaterialh" class="btn btn-block btn-info btn-lg" style="width: 200px;">Save</button>
+            <button type="button" id="SaveMaterialh" class="btn btn-block btn-info btn-lg" style="width: 200px;">@Localizer.GetString("Save")</button>
 
              </div>
              </div>

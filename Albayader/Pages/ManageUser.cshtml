@@ -1,7 +1,9 @@
 ﻿@page
 @model AlbayaderWeb.Pages.ManageUserModel
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
-    ViewData["Title"] = "Manage Users";
+    ViewData["Title"] = @Localizer.GetString("Manage_Users");
 }
 <!-- daterange picker -->
   <link rel="stylesheet" href="plugins/daterangepicker/daterangepicker.css">
@@ -15,9 +17,9 @@
             <div class="row mb-2">
               <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-left">
-                  <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                  <li class="breadcrumb-item "><a href="Company">Companies</a></li>
-                  <li class="breadcrumb-item "><a href="Users?companyid=@Model.CompanyId&companyName=@Model.CompanyName">@Model.CompanyName Users</a></li>
+                  <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
+                  <li class="breadcrumb-item "><a href="Company">@Localizer.GetString("Companies")</a></li>
+                  <li class="breadcrumb-item "><a href="Users?companyid=@Model.CompanyId&companyName=@Model.CompanyName">@Model.CompanyName @Localizer.GetString("Users")</a></li>
                   <li class="breadcrumb-item active" id="currentLable">@Model.pageTitle </li>
                 </ol>
               </div>
@@ -35,7 +37,7 @@
           <div class="container-fluid">
                <div class="card card-default">
           <div class="card-header">
-            <h3 class="card-title">User form</h3>
+            <h3 class="card-title">@Localizer.GetString("User_form")</h3>
 
             <div class="card-tools">
               <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -55,7 +57,7 @@
                 
                   <div class="col">
                       <div class="form-group">
-                    <label>Branch</label>
+                    <label>@Localizer.GetString("Branch")</label>
                     <select name="ddBranch" id="ddBranch" class="form-control select2" style="width: 100%;">
                  
     
@@ -63,25 +65,25 @@
                   </div>
 
                     <div class="form-group">
-                    <label>Title</label>
+                    <label>@Localizer.GetString("Title")</label>
                     <select name="ddTitle" id="ddTitle" class="form-control " style="width: 100%;">
-                       <option value="Mr.">Mr.</option>
-                       <option value="Ms.">Ms.</option>
+                       <option value="Mr.">@Localizer.GetString("Mr").</option>
+                       <option value="Ms.">@Localizer.GetString("Ms").</option>
                     
     
                     </select>
                   </div>
                    <div class="form-group">
-                    <label for="firstname">First Name</label>
+                    <label for="firstname">@Localizer.GetString("First_Name")</label>
                     <input type="text" class="form-control" name="firstname" id="firstname" placeholder="Enter First Name" value="@Model._User.FirstName" />
                   </div>
                
                    <div class="form-group">
-                    <label for="lastname">Last Name</label>
+                    <label for="lastname">@Localizer.GetString("Las_ Name")</label>
                     <input type="text" class="form-control" name="lastname" id="lastname" placeholder="Enter Last Name" value="@Model._User.Lastname" />
                   </div>
                   <div class="form-group">
-                                <label for="mon=bile">Birthday</label>
+                                <label for="mon=bile">@Localizer.GetString("Birthday")</label>
                      <div class="input-group date" id="reservationdate" data-target-input="nearest">
                         <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"
                                                id="birthday" name="birthday" value="@Model._User.Birthday.ToString("dd/MM/yyyy")" />
@@ -92,19 +94,19 @@
 
                     </div>
                    <div class="form-group">
-                    <label for="mon=bile">Email</label>
+                    <label for="mon=bile">@Localizer.GetString("Email")</label>
                     <input type="text" class="form-control" name="email" id="email" placeholder="Enter Mobile" value="@Model._User.Email" readonly />
                   </div>
                    <div class="form-group">
-                    <label for="mon=bile">Mobile</label>
+                    <label for="mon=bile">@Localizer.GetString("Mobile<")/label>
                     <input type="text" class="form-control" name="mobile" id="mobile" placeholder="Enter Mobile" value="@Model._User.Mobile" />
                   </div>
                   <div class="form-group">
-                    <label for="tel">Tel</label>
+                    <label for="tel">@Localizer.GetString("Tel")</label>
                     <input type="text" class="form-control" name="tel" id="tel" placeholder="Enter Telphone" value="@Model._User.Telephone" />
                   </div>
                   <div class="form-group">
-                    <label>Nationality</label>
+                    <label>@Localizer.GetString("Nationality")</label>
                     <select name="ddNationality" id="ddNationality" class="form-control select2" style="width: 100%;">
                  
     
@@ -112,19 +114,19 @@
                   </div>
 
                   <div class="form-group">
-                    <label>Country</label>
+                    <label>@Localizer.GetString("Country")</label>
                     <select name="ddCountry" id="ddCountry" class="form-control select2" style="width: 100%;">
     
                     </select>
                   </div>
 
                   <div class="form-group">
-                    <label for="companyname">City</label>
+                    <label for="companyname">@Localizer.GetString("City")</label>
                     <input type="text" class="form-control" name="city" id="city" placeholder="Enter City" value="@Model._User.City" />
                   </div>
                   
                   <div class="form-group">
-                    <label>Postion</label>
+                    <label>@Localizer.GetString("Postion")</label>
                     <select name="ddPosition" id="ddPosition" class="form-control select2" style="width: 100%;">
                  
     
@@ -134,15 +136,15 @@
                  </div>
 
                     <div class="form-group">
-                        <label for="logo">Picture</label>
+                        <label for="logo">@Localizer.GetString("Picture")</label>
                         <div class="input-group">
                           <div class="custom-file">
                             <input type="file" class="custom-file-input" id="logoFile">
-                            <label class="custom-file-label" for="exampleInputFile" id="logoFile">Choose file</label>
+                            <label class="custom-file-label" for="exampleInputFile" id="logoFile">@Localizer.GetString("Choose_file")</label>
                           </div>
                             <div class="input-group-append">
-                            <div class="btn btn-block btn-info remove" id="UploadLogobtn">Upload</div>
-                             <div class="btn btn-warning remove" id="RemoveLogobtn" >Remove</div>
+                            <div class="btn btn-block btn-info remove" id="UploadLogobtn">@Localizer.GetString("Upload")</div>
+                             <div class="btn btn-warning remove" id="RemoveLogobtn" >@Localizer.GetString("Remove")</div>
                           </div>
                         </div>
                     </div>
@@ -156,19 +158,19 @@
                      <input type="hidden" id="uploadedfile" name="uploadedfile" value="@Model._User.PictureFileName"/>
 
                      <select name="ddAuth" id="ddAuth" class="form-control " style="width: 100%;">
-                      <option value="">Select The Role</option>
+                      <option value="">@Localizer.GetString("Select_The_Role")</option>
                                     @if (@Model.CompanyId == 2)
                                     {
-                       <option value="1">Administrator</option>
-                       <option value="2">Techniction </option>
-                       <option value="3">Manager </option>
-                       <option value="6">Support </option>
+                       <option value="1">@Localizer.GetString("Administrator")</option>
+                       <option value="2">@Localizer.GetString("Techniction") </option>
+                       <option value="3">@Localizer.GetString("Manager")</option>
+                       <option value="6">@Localizer.GetString("Support") </option>
 
                                     }else{
-                        <option value="4">Client Manager </option>
-                       <option value="5">Client User </option>
-                       <option value="7">Supervisor </option>
-                      <option value="8">Branch Manager </option>
+                        <option value="4">@Localizer.GetString("Client_Manager") </option>
+                       <option value="5">@Localizer.GetString("Client_User") </option>
+                       <option value="7">@Localizer.GetString("Supervisor") </option>
+                      <option value="8">@Localizer.GetString("Branch_Manager") </option>
                       
                                     }
                                    
@@ -207,32 +209,32 @@
                             
                     <div class="col">
                    <div class="form-group">
-                    <label>Branch</label>
+                    <label>@Localizer.GetString("Branch")</label>
                     <select name="ddBranch" id="ddBranch" class="form-control select2" style="width: 100%;">
                  
     
                     </select>
                   </div>
                     <div class="form-group">
-                    <label>Title</label>
+                    <label>@Localizer.GetString("Title")</label>
                     <select name="ddTitle" id="ddTitle" class="form-control select2" style="width: 100%;">
-                       <option value="Mr.">Mr.</option>
-                       <option value="Ms.">Ms.</option>
+                       <option value="Mr.">@Localizer.GetString("Mr").</option>
+                       <option value="Ms.">@Localizer.GetString("Ms").</option>
                     
     
                     </select>
                   </div>
                    <div class="form-group">
-                    <label for="firstname">First Name</label>
+                    <label for="firstname">@Localizer.GetString("First_Name")</label>
                     <input type="text" class="form-control" name="firstname" id="firstname" placeholder="Enter First Name" value="" />
                   </div>
                
                    <div class="form-group">
-                    <label for="lastname">Last Name</label>
+                    <label for="lastname">@Localizer.GetString("Last_Name")</label>
                     <input type="text" class="form-control" name="lastname" id="lastname" placeholder="Enter Last Name" value="" />
                   </div>
                   <div class="form-group">
-                                <label for="mon=bile">Birthday</label>
+                                <label for="mon=bile">@Localizer.GetString("Birthday")</label>
                                 
                      <div class="input-group date" id="reservationdate" data-target-input="nearest">
                         <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate" id="birthday" name="birthday"/>
@@ -244,20 +246,20 @@
                     </div>
 
                    <div class="form-group">
-                    <label for="mon=bile">Email</label>
+                    <label for="mon=bile">@Localizer.GetString("Email")</label>
                     <input type="text" class="form-control" name="email" id="email" placeholder="Enter Email" value="" />
                     <span id="emailErrorMessage" class="error" ></span>
                   </div>
                    <div class="form-group">
-                    <label for="mon=bile">Mobile</label>
+                    <label for="mon=bile">@Localizer.GetString("Mobile")</label>
                     <input type="text" class="form-control" name="mobile" id="mobile" placeholder="Enter Mobile" value="" />
                   </div>
                   <div class="form-group">
-                    <label for="tel">Tel</label>
+                    <label for="tel">@Localizer.GetString("Tel")</label>
                     <input type="text" class="form-control" name="tel" id="tel" placeholder="Enter Telphone" value="" />
                   </div>
                   <div class="form-group">
-                    <label>Nationality</label>
+                    <label>@Localizer.GetString("Nationality")</label>
                     <select name="ddNationality" id="ddNationality" class="form-control select2" style="width: 100%;">
                  
     
@@ -265,54 +267,54 @@
                   </div>
 
                   <div class="form-group">
-                    <label>Country</label>
+                    <label>@Localizer.GetString("Country")</label>
                     <select name="ddCountry" id="ddCountry" class="form-control select2" style="width: 100%;">
     
                     </select>
                   </div>
 
                   <div class="form-group">
-                    <label for="companyname">City</label>
+                    <label for="companyname">@Localizer.GetString("City")</label>
                     <input type="text" class="form-control" name="city" id="city" placeholder="Enter city" value="" />
                   </div>
                   
                   <div class="form-group">
-                    <label>Postion</label>
+                    <label>@Localizer.GetString("Postion")</label>
                     <select name="ddPosition" id="ddPosition" class="form-control select2" style="width: 100%;">
                  
     
                     </select>
                   </div>
                    <div class="form-group" id="passwordHolder">
-                    <label for="lat">Password</label>
+                    <label for="lat">@Localizer.GetString("Password")</label>
                     <input type="password" class="form-control" name="password" id="password" placeholder="Enter password" value=""/>
                   </div>
                   <div id="pswd_info" class="pswd_infoCss">
-                              <h4>Password requirements:</h4>
-                              <ul>
-                                  <li id="letter" class="invalid">At least <strong>one letter</strong></li>
-                                  <li id="capital" class="invalid">At least <strong>one capital letter</strong></li>
-                                  <li id="number" class="invalid">At least <strong>one number</strong></li>
-                                  <li id="length" class="invalid">Be at least <strong>8 characters</strong></li>
-                                  <li id="Symbol" class="invalid">Be at least one <strong>Symbol (~!#$%^&^&)</strong></li>
-                              </ul>
+                              <h4>@Localizer.GetString("Password_requirements"):</h4>
+                                          <ul>
+                                              <li id="letter" class="invalid">@Localizer.GetString("At_least") <strong>@Localizer.GetString("one_letter")</strong></li>
+                                              <li id="capital" class="invalid">@Localizer.GetString("At_least") <strong>@Localizer.GetString("one_capital_letter")</strong></li>
+                                              <li id="number" class="invalid">@Localizer.GetString("At_least ")<strong>@Localizer.GetString("one_number")</strong></li>
+                                              <li id="length" class="invalid">@Localizer.GetString("Be_at_least") <strong>8 @Localizer.GetString("characters")</strong></li>
+                                              <li id="Symbol" class="invalid">@Localizer.GetString("Be_at_least_one") <strong>@Localizer.GetString("Symbol") (~!#$%^&^&)</strong></li>
+                                          </ul>
                           </div>
                   <div class="form-group">
-                    <label for="long">Confirm Password</label>
+                    <label for="long">@Localizer.GetString("Confirm_Password")</label>
                     <input type="password" class="form-control" name="password1" id="password1" placeholder="Enter confirm password" value=""/>
                   </div>
                  </div>
 
                     <div class="form-group">
-                        <label for="logo">Picture</label>
+                        <label for="logo">@Localizer.GetString("Picture")</label>
                         <div class="input-group">
                           <div class="custom-file">
                             <input type="file" class="custom-file-input" id="logoFile">
-                            <label class="custom-file-label" for="exampleInputFile" id="logoFile">Choose file</label>
+                            <label class="custom-file-label" for="exampleInputFile" id="logoFile">@Localizer.GetString("Choose_file")</label>
                           </div>
                             <div class="input-group-append">
-                            <div class="btn btn-block btn-info remove" id="UploadLogobtn">Upload</div>
-                             <div class="btn btn-warning remove" id="RemoveLogobtn" >Remove</div>
+                            <div class="btn btn-block btn-info remove" id="UploadLogobtn">@Localizer.GetString("Upload")</div>
+                             <div class="btn btn-warning remove" id="RemoveLogobtn" >@Localizer.GetString("Remove")</div>
                           </div>
                         </div>
                     </div>
@@ -326,18 +328,18 @@
                      <input type="hidden" id="uploadedfile" name="uploadedfile" value=""/>
                    
                      <select name="ddAuth" id="ddAuth" class="form-control " style="width: 100%;">
-                       <option value="">Select The Role</option>
+                       <option value="">@Localizer.GetString("Select_The_Role")</option>
                       @if (@Model.CompanyId == 2)
                                     {
-                       <option value="1">Administrator</option>
-                       <option value="2">Techniction </option>
-                       <option value="3">Manager </option>
-                                        <option value="6">Support </option>
+                       <option value="1">@Localizer.GetString("Administrator")</option>
+                       <option value="2">@Localizer.GetString("Techniction")</option>
+                       <option value="3">@Localizer.GetString("Manager") </option>
+                                        <option value="6">@Localizer.GetString("Support") </option>
                                     }else{
-                        <option value="4">Client Manager </option>
-                                        <option value="5">Client User </option>
-                                        <option value="7">Supervisor </option>
-                                        <option value="8">Branch Manager </option>
+                        <option value="4">@Localizer.GetString("Client_Manager") </option>
+                                        <option value="5">@Localizer.GetString("Client_User") </option>
+                                        <option value="7">@Localizer.GetString("Supervisor") </option>
+                                        <option value="8">@Localizer.GetString("Branch_Manager") </option>
                     
                                     }
     

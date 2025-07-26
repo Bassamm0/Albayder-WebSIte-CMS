@@ -1,8 +1,10 @@
 ﻿@page
 @using Microsoft.AspNetCore.Http;
 @model AlbayaderWeb.Pages.ManageEventModel
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
-    ViewData["Title"] = "Manage Calender Events";
+    ViewData["Title"] = @Localizer.GetString("Manage_Calender_Events");
 }
 <link rel="stylesheet" href="plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
 
@@ -22,8 +24,8 @@
             <div class="row mb-2">
               <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-left">
-                  <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                  <li class="breadcrumb-item "><a href="event">events</a></li>
+                  <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
+                  <li class="breadcrumb-item "><a href="event">@Localizer.GetString("events")</a></li>
                   <li class="breadcrumb-item active" id="currentLable">@Model.pageTitle </li>
                 </ol>
               </div>
@@ -41,7 +43,7 @@
           <div class="container-fluid">
                <div class="card card-default">
           <div class="card-header">
-            <h3 class="card-title">Event form</h3>
+            <h3 class="card-title">@Localizer.GetString("Event_form")</h3>
 
             <div class="card-tools">
               <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -62,14 +64,14 @@
 
                   <div class="col">
                       <div class="form-group">
-                                <label>Event Type</label>
+                                <label>@Localizer.GetString("Event_Type")</label>
                                 <select name="ddType" id="ddType" class="form-control select2" style="width: 100%;">
-                                    <option value="">Select Type</option>
-                                    <option value="1">Preventive Visit</option>
-                                    <option value="2">Corrective Visit</option>
-                                     <option value="3">Emergency Visit</option>
-                                    <option value="4">General Event</option>
-                                    <option value="5 ">Internal Event</option>
+                                    <option value="">@Localizer.GetString("Select_Type")</option>
+                                    <option value="1">@Localizer.GetString("Preventive_Visit")</option>
+                                    <option value="2">@Localizer.GetString("Corrective_Visit")</option>
+                                     <option value="3">@Localizer.GetString("Emergency_Visit")</option>
+                                    <option value="4">@Localizer.GetString("General_Event")</option>
+                                    <option value="5 ">@Localizer.GetString("Internal_Event")</option>
                         
 
 
@@ -91,7 +93,7 @@
                             <div class="col-md-12">
                                  <div class="form-group">
                            
-                                <label>Client Branch</label>
+                                <label>@Localizer.GetString("SClient_Branch")</label>
                                 <select name="ddBranch" id="ddBranch" class="form-control select2" style="width: 100%;" >
                  
     
@@ -102,7 +104,7 @@
                               <div class="col-md-12">
                                  <div class="form-group">
                            
-                                <label>Technician Assigned</label>
+                                <label>@Localizer.GetString("Technician_Assigned")</label>
                                 <select name="ddTechnicain" id="ddTechnicain" class="form-control select2" style="width: 100%;" >
                  
     
@@ -115,7 +117,7 @@
                          
                     <div class="col-md-6">
                      <div class="form-group">
-                                 <label>Start Date </label>
+                                 <label>@Localizer.GetString("Start_Date") </label>
                                 <div class="input-group date" id="startDateHolder" data-target-input="nearest">
                                 <input type="text" class="form-control datetimepicker-input" 
                                 data-target="#startDate" id="startDate" name="startDate" placeholder="Select Start Date" value="@Model._event.eventStartDate"/>
@@ -130,7 +132,7 @@
 
                    <div class="col-md-6">
                          <div class="form-group">
-                                   <label>End Date </label>
+                                   <label>@Localizer.GetString("End_Date")</label>
                                      <div class="input-group date" id="EndDateHolder" data-target-input="nearest">
                                         <input type="text" class="form-control datetimepicker-input" data-target="#endDate"
                                         id="endDate" name="endDate" placeholder="Select End Date" value="@Model._event.eventEndDate"/>
@@ -146,21 +148,21 @@
                        </div>
 
                    <div class="form-group">
-                    <label for="companyname">Title</label>
+                    <label for="companyname">@Localizer.GetString("Title")</label>
                     <input type="text" class="form-control" name="title" id="title" placeholder="Enter event title" value="@Model._event.title" />
                   </div>
 
 
 
                   <div class="form-group">
-                    <label for="long">URL</label>
+                    <label for="long">@Localizer.GetString("URL")</label>
                     <input type="text" class="form-control" name="url" id="url" placeholder="Enter URL" value="@Model._event.url"/>
                   </div>
 
                   
                   <div class="col-md-12">
                     <div class="form-group">
-                      <label for="exampleInputEmail1">Description</label>
+                      <label for="exampleInputEmail1">@Localizer.GetString("Description")</label>
                       <textarea class="form-control" id="description" name="description" rows="3" maxlength="200">@Model._event.description </textarea>
                     </div>
                   </div>
@@ -203,14 +205,14 @@
                  
                   <div class="col">
                       <div class="form-group">
-                                <label>Event Type</label>
+                                <label>@Localizer.GetString("Event_Type")</label>
                                 <select name="ddType" id="ddType" class="form-control select2" style="width: 100%;">
-                                     <option value="">Select Type</option>
-                                    <option value="1">Preventive Visit</option>
-                                    <option value="2">Corrective Visit</option>
-                                     <option value="3">Emergency Visit</option>
-                                    <option value="4">Genral Event</option>
-                                    <option value="5 ">Internal Event</option>
+                                     <option value="">@Localizer.GetString("Select_Type")</option>
+                                    <option value="1">@Localizer.GetString("reventive Visit")</option>
+                                    <option value="2">@Localizer.GetString("Corrective_Visit")</option>
+                                     <option value="3">@Localizer.GetString("Emergency_Visit")</option>
+                                    <option value="4">@Localizer.GetString("Genral_Event")</option>
+                                    <option value="5">@Localizer.GetString("Internal_Event")</option>
                         
 
 
@@ -222,7 +224,7 @@
                                 <div class="col-md-12">
                                  <div class="form-group">
                            
-                                <label>Clients</label>
+                                <label>@Localizer.GetString("Clients")</label>
                                 <select name="ddCompanies" id="ddCompanies" class="form-control select2 dropreq" style="width: 100%;" >
                  
     
@@ -232,7 +234,7 @@
                             <div class="col-md-12">
                                  <div class="form-group">
                            
-                                <label>Client Branch</label>
+                                <label>@Localizer.GetString("Client_Branc")"</label>
                                 <select name="ddBranch" id="ddBranch" class="form-control select2 dropreq" style="width: 100%;" >
                  
     
@@ -243,7 +245,7 @@
                               <div class="col-md-12">
                                  <div class="form-group">
                            
-                                <label>Technicain Assigned</label>
+                                <label>@Localizer.GetString("Technicain_Assigned")</label>
                                 <select name="ddTechnicain" id="ddTechnicain" class="form-control select2 " style="width: 100%;" >
                  
     
@@ -271,7 +273,7 @@
 
                    <div class="col-md-6">
                          <div class="form-group">
-                                   <label>End Date </label>
+                                   <label>@Localizer.GetString("End_Date")</label>
                                      <div class="input-group date" id="EndDateHolder" data-target-input="nearest">
                                         <input type="text" class="form-control datetimepicker-input" data-target="#endDate"
                                         id="endDate" name="endDate" placeholder="Select End Date" />
@@ -287,21 +289,21 @@
                        </div>
 
                    <div class="form-group">
-                    <label for="companyname">Title</label>
+                    <label for="companyname">@Localizer.GetString("Title")</label>
                     <input type="text" class="form-control" name="title" id="title" placeholder="Enter event title" value="" />
                   </div>
 
 
 
                   <div class="form-group">
-                    <label for="long">URL</label>
+                    <label for="long">@Localizer.GetString("URL")</label>
                     <input type="text" class="form-control" name="url" id="url" placeholder="Enter URL" value=""/>
                   </div>
 
                   
                   <div class="col-md-12">
                     <div class="form-group">
-                      <label for="exampleInputEmail1">Description</label>
+                      <label for="exampleInputEmail1">@Localizer.GetString("Description")</label>
                       <textarea class="form-control" id="description" name="description" rows="3" maxlength="200"></textarea>
                     </div>
                   </div>
@@ -328,17 +330,17 @@
             <div class="row" > 
                   <div class="col">
             
-            <a href='event' class="btn btn-block btn-default btn-lg">Cancel</a>
+            <a href='event' class="btn btn-block btn-default btn-lg">@Localizer.GetString("Cancel")</a>
 
              </div>
                         <div class="col">
            
-            <button type="button" id="SaveEvent" class="btn btn-block btn-info btn-lg" >Save</button>
+            <button type="button" id="SaveEvent" class="btn btn-block btn-info btn-lg" >@Localizer.GetString("Save")</button>
 
           
              </div>
               <div class="col">
-                            <button type="button" id="SaveEventANdAdd" class="btn btn-block btn-addEquipment btn-lg" >Save and Add Another</button>
+                            <button type="button" id="SaveEventANdAdd" class="btn btn-block btn-addEquipment btn-lg" >@Localizer.GetString("Save_and_Add_Another")</button>
                   </div>
               <!-- /.col -->
             </div>

@@ -1,7 +1,9 @@
 ﻿@page
 @model AlbayaderWeb.Pages.ManageCompany
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
-    ViewData["Title"] = "Manage Company";
+    ViewData["Title"] = @Localizer.GetString("Manage_Company");
 }
 <div class="content-wrapper">
 
@@ -10,8 +12,8 @@
             <div class="row mb-2">
               <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-left">
-                  <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                  <li class="breadcrumb-item "><a href="Company">Companies</a></li>
+                  <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
+                  <li class="breadcrumb-item "><a href="Company">@Localizer.GetString("Companies")</a></li>
                   <li class="breadcrumb-item active" id="currentLable">@Model.pageTitle </li>
                 </ol>
               </div>
@@ -29,7 +31,7 @@
           <div class="container-fluid">
                <div class="card card-default">
           <div class="card-header">
-            <h3 class="card-title">Company form</h3>
+            <h3 class="card-title">@Localizer.GetString("Company_form")</h3>
 
             <div class="card-tools">
               <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -47,54 +49,54 @@
                 
                   <div class="col">
                    <div class="form-group">
-                    <label for="companyname">Company Name</label>
+                    <label for="companyname">@Localizer.GetString("Company_Name")</label>
                     <input type="text" class="form-control" name="CompanyName" id="Company" placeholder="Enter Company Name" value="@Model._companay.Name" />
                   </div>
                    <div class="form-group">
-                    <label>Country</label>
+                    <label>@Localizer.GetString("Country")</label>
                                         <select name="ddCountry" id="ddCountry" class="form-control select2" style="width: 100%;" data-selected="@Model._companay.CountryId">
                  
     
                     </select>
                   </div>
                 <div class="form-group">
-                    <label for="street">City</label>
+                    <label for="street">@Localizer.GetString("City")</label>
                     <input type="text" class="form-control" name="city" id="street" placeholder="Enter Street" value="@Model._companay.City"/>
                   </div>
                  <div class="form-group">
-                    <label for="street">Street</label>
+                    <label for="street">@Localizer.GetString("Street")</label>
                     <input type="text" class="form-control" name="street" id="street" placeholder="Enter Street" value="@Model._companay.Street"/>
                   </div>
                    <div class="form-group">
-                    <label for="streetno">Street No.</label>
+                    <label for="streetno">@Localizer.GetString("Street_No")"</label>
                     <input type="text" class="form-control" name="streetno" id="streetno" placeholder="Enter Street No" value="@Model._companay.StreetNo"/>
                   </div>
                    <div class="form-group">
-                    <label for="tel">Tel</label>
+                    <label for="tel">@Localizer.GetString("Tel")</label>
                     <input type="text" class="form-control" name="tel" id="tel" placeholder="Enter Tell No. 97165618131 " value="@Model._companay.Telephone"/>
                   </div>
                    <div class="form-group">
-                    <label for="fax">Fax</label>
+                    <label for="fax">@Localizer.GetString("Fax")</label>
                     <input type="text" class="form-control" name="fax" id="fax" placeholder="Enter Fax No. 97165618132" value="@Model._companay.Fax"/>
                   </div>
                   <div class="form-group">
-                    <label for="lat">Latitude</label>
+                    <label for="lat">@Localizer.GetString("Latitud")"</label>
                     <input type="text" class="form-control" name="latitude" id="latitude" placeholder="Enter Latitude" value="@Model._companay.Latitude"/>
                   </div>
                   <div class="form-group">
-                    <label for="long">Longitude</label>
+                    <label for="long">@Localizer.GetString("Longitude")</label>
                     <input type="text" class="form-control" name="longitude" id="longitude" placeholder="Enter Longitude" value="@Model._companay.Longitude"/>
                   </div>
                    <div class="form-group">
-                        <label for="logo">Logo</label>
+                        <label for="logo">@Localizer.GetString("Logo")</label>
                         <div class="input-group">
                           <div class="custom-file">
                             <input type="file" class="custom-file-input" id="logoFile">
-                            <label class="custom-file-label" for="exampleInputFile" id="logoFile">Choose file</label>
+                            <label class="custom-file-label" for="exampleInputFile" id="logoFile">@Localizer.GetString("Choose_file")</label>
                           </div>
                             <div class="input-group-append">
-                            <div class="btn btn-block btn-info remove" id="UploadLogobtn">Upload</div>
-                             <div class="btn btn-warning remove" id="RemoveLogobtn" >Remove</div>
+                            <div class="btn btn-block btn-info remove" id="UploadLogobtn">@Localizer.GetString("Upload")</div>
+                             <div class="btn btn-warning remove" id="RemoveLogobtn" >@Localizer.GetString("Remove")</div>
                           </div>
                         </div>
                     </div>
@@ -114,54 +116,54 @@
                             
                     <div class="col">
                    <div class="form-group">
-                    <label for="companyname">Company Name</label>
+                    <label for="companyname">@Localizer.GetString("Company_Name")</label>
                     <input type="text" class="form-control" name="CompanyName" id="Company" placeholder="Enter Company Name" value="" />
                   </div>
                    <div class="form-group">
-                    <label>Country</label>
+                    <label>@Localizer.GetString("Country")</label>
                     <select name="ddCountry" id="ddCountry" class="form-control select2" style="width: 100%;">
                  
     
                     </select>
                   </div>
                 <div class="form-group">
-                    <label for="street">City</label>
+                    <label for="street">@Localizer.GetString("City")</label>
                     <input type="text" class="form-control" name="city" id="street" placeholder="Enter Street" value=""/>
                   </div>
                  <div class="form-group">
-                    <label for="street">Street</label>
+                    <label for="street">@Localizer.GetString("Street")</label>
                     <input type="text" class="form-control" name="street" id="street" placeholder="Enter Street" value=""/>
                   </div>
                    <div class="form-group">
-                    <label for="streetno">Street No.</label>
+                    <label for="streetno">@Localizer.GetString("Street No")</label>
                     <input type="text" class="form-control" name="streetno" id="streetno" placeholder="Enter Street No" value=""/>
                   </div>
                    <div class="form-group">
-                    <label for="tel">Tel</label>
+                    <label for="tel">@Localizer.GetString("Tel")</label>
                     <input type="text" class="form-control" name="tel" id="tel" placeholder="Enter Tell No. 97165618131 " value=""/>
                   </div>
                    <div class="form-group">
-                    <label for="fax">Fax</label>
+                    <label for="fax">@Localizer.GetString("Fax")</label>
                     <input type="text" class="form-control" name="fax" id="fax" placeholder="Enter Fax No. 97165618132" value=""/>
                   </div>
                   <div class="form-group">
-                    <label for="lat">Latitude</label>
+                    <label for="lat">@Localizer.GetString("Latitude")</label>
                     <input type="text" class="form-control" name="latitude" id="latitude" placeholder="Enter Latitude" value=""/>
                   </div>
                   <div class="form-group">
-                    <label for="long">Longitude</label>
+                    <label for="long">@Localizer.GetString("Longitude")</label>
                     <input type="text" class="form-control" name="longitude" id="longitude" placeholder="Enter Longitude" value=""/>
                   </div>
                    <div class="form-group">
-                        <label for="logo">Logo</label>
+                        <label for="logo">@Localizer.GetString("Logo")</label>
                         <div class="input-group">
                           <div class="custom-file">
                             <input type="file" class="custom-file-input" id="logoFile">
-                            <label class="custom-file-label" for="exampleInputFile" id="logoFile">Choose file</label>
+                            <label class="custom-file-label" for="exampleInputFile" id="logoFile">@Localizer.GetString("Choose_file")</label>
                           </div>
                             <div class="input-group-append">
-                            <div class="btn btn-block btn-info remove" id="UploadLogobtn">Upload</div>
-                             <div class="btn btn-warning remove" id="RemoveLogobtn" >Remove</div>
+                            <div class="btn btn-block btn-info remove" id="UploadLogobtn">@Localizer.GetString("Upload")</div>
+                             <div class="btn btn-warning remove" id="RemoveLogobtn" >@Localizer.GetString("Remove")</div>
                           </div>
                         </div>
                     </div>
@@ -204,12 +206,12 @@
             <div class="row" style="float: right;"> 
            <div class="col">
               <div style="padding: 20px;float:left">
-            <a href='company' class="btn btn-block btn-default btn-lg" style="width: 200px;">Cancel</a>
+            <a href='company' class="btn btn-block btn-default btn-lg" style="width: 200px;">@Localizer.GetString("Cancel")</a>
 
              </div>
 
            <div style="padding: 20px;float:left">
-            <button type="button" id="UpdateCompany" class="btn btn-block btn-info btn-lg" style="width: 200px;">Save</button>
+            <button type="button" id="UpdateCompany" class="btn btn-block btn-info btn-lg" style="width: 200px;">@Localizer.GetString("Save")</button>
 
              </div>
              </div>

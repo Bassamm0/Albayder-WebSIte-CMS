@@ -1,7 +1,9 @@
 ﻿@page
 @model AlbayaderWeb.Pages.ManageqrcodeModel
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
-    ViewData["Title"] = "Manage QR Code";
+    ViewData["Title"] = @Localizer.GetString("Manage-QR-Code");
 
 }
 
@@ -13,8 +15,8 @@
             <div class="row mb-2">
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-left">
-                        <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
-                        <li class="breadcrumb-item "><a href="qrcode">qrcode</a></li>
+                        <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
+                        <li class="breadcrumb-item "><a href="qrcode">@Localizer.GetString("qrcode")</a></li>
                         <li class="breadcrumb-item active" id="currentLable">@Model.pageTitle </li>
                     </ol>
                 </div>
@@ -32,7 +34,7 @@
         <div class="container-fluid">
             <div class="card card-default">
                 <div class="card-header">
-                    <h3 class="card-title">qrcode form</h3>
+                    <h3 class="card-title">@Localizer.GetString("qrcode_form")</h3>
 
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -52,23 +54,23 @@
                                     <div class="col-md-12">
                                         <div class="form-group">
 
-                                            <label>Equipment </label>
+                                            <label>@Localizer.GetString("Equipment") </label>
                                             <select name="ddequipment" id="ddequipment" class="form-control select2" style="width: 100%;">
                                             </select>
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label for="companyname">SerialNo</label>
+                                        <label for="companyname">@Localizer.GetString("Serial_No")</label>
                                         <input readonly  type="text" class="form-control" name="searialno" id="searialno" placeholder=" Equipment SerialNo" value="@Model._qrcode.SerialNo" />
                                     </div>
                                     <div class="form-group">
-                                        <label for="long">Model</label>
+                                        <label for="long">@Localizer.GetString("Model")</label>
                                         <input type="text" class="form-control" name="model" id="model" placeholder="Enter model" value="@Model._qrcode.Model" />
                                     </div>
 
                                     <div class="col-md-12">
                                         <div class="form-group col-md-12">
-                                            <label for="exampleInputFile">Picture </label>
+                                            <label for="exampleInputFile">@Localizer.GetString("Picture") </label>
                                             <div class="input-group " id="uploadBeforeHolder">
 
                                                 <input id="Pictures" name="Pictures" class="file fa-2x fileImage " type="file" multiple="true" style="height:50px;" EquId="1" pictureType="1">
@@ -128,21 +130,21 @@
                                         <div class="col-md-12">
                                             <div class="form-group">
 
-                                                <label>Equipment</label>
+                                                <label>@Localizer.GetString("Equipment")</label>
                                                 <select name="ddequipment" id="ddequipment" class="form-control select2" style="width: 100%;">
                                                 </select>
                                             </div>
                                         </div>
                                        
                                         <div class="form-group">
-                                            <label for="long">Model</label>
+                                            <label for="long">@Localizer.GetString("Model")</label>
                                             <input type="text" class="form-control" name="model" id="model" placeholder="Enter model"  />
                                         </div>
 
 
                                     <div class="col-md-12">
                                         <div class="form-group col-md-12">
-                                            <label for="exampleInputFile">Picture </label>
+                                            <label for="exampleInputFile">@Localizer.GetString("Picture")</label>
                                             <div class="input-group " id="uploadBeforeHolder">
 
                                                 <input id="Pictures" name="Pictures" class="file fa-2x fileImage " type="file" multiple="true" style="height:50px;" EquId="1" pictureType="1">

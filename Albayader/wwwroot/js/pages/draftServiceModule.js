@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 url: `${APIURL}branch/all`,
                 contentType: "application/json; charset=utf-8",
                 headers: {
-                    RequestVerificationToken: document.querySelector('input[name="__RequestVerificationToken"]').value,
+                    RequestVerificationToken: $('input:hidden[name="__RequestVerificationToken"]').val(),
                     Authorization: `Bearer ${jtoken}`,
                 }
             });
