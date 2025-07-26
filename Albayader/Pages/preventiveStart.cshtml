@@ -1,7 +1,9 @@
 ﻿@page
 @model AlbayaderWeb.Pages.preventiveStartModel
+@using AlbayaderWeb.Services
+@inject SharedResourceService Localizer
 @{
-  ViewData["Title"] = "Service Initaition";
+  ViewData["Title"] = Localizer.GetString("Service_Initaition");
 }
 <style>
   .dropdown-menu {
@@ -140,7 +142,7 @@
       <div class="row mb-2">
         <div class="col-sm-6">
           <ol class="breadcrumb float-sm-left">
-            <li class="breadcrumb-item"><a href="Dashboard">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
             <li class="breadcrumb-item active">@Model.pageTitle</li>
           </ol>
         </div>
@@ -162,7 +164,7 @@
 
       <div class="card card-default">
         <div class="card-header">
-          <h3 class="card-title">@Model.pageTitle Form</h3>
+          <h3 class="card-title">@Model.pageTitle</h3>
 
           <div class="card-tools">
             <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -178,7 +180,7 @@
               <div class="col-md-12">
                 <div class="form-group">
 
-                  <label>Clients</label>
+                  <label>@Localizer.GetString("Clients")</label>
                   <select name="ddCompanies" id="ddCompanies" class="form-control select2" style="width: 100%;">
 
 
@@ -188,7 +190,7 @@
               <div class="col-md-12">
                 <div class="form-group">
 
-                  <label>Client Branch</label>
+                  <label>@Localizer.GetString("Client_Branch")</label>
                   <select name="ddBranch" id="ddBranch" class="form-control select2" style="width: 100%;">
 
 
@@ -200,7 +202,7 @@
               <div class="col-md-12">
                 <div class="form-group">
 
-                  <label>AL Bayader Users</label>
+                  <label>@Localizer.GetString("AL_Bayader_Users")</label>
                   <select name="ddUsers" id="ddUsers" class="form-control select2" style="width: 100%;">
                   </select>
                 </div>
@@ -210,7 +212,7 @@
 
               <div class="col-md-12">
                 <div class="form-group col-md-12">
-                  <label for="exampleInputFile">Picture </label>
+                  <label for="exampleInputFile">@Localizer.GetString("Picture") </label>
                   <div class="input-group " id="uploadBeforeHolder">
 
                     <input id="Pictures" name="Pictures" class="file fa-2x fileImage " type="file" multiple="true"
@@ -235,13 +237,13 @@
             <div class="row" style="float: right;">
               <div class="col">
                 <div style="padding: 20px;float:left">
-                  <a href="Dashboard" class="btn btn-block btn-default btn-lg" style="width: 200px;">Cancel</a>
+                  <a href="Dashboard" class="btn btn-block btn-default btn-lg" style="width: 200px;">@Localizer.GetString("Cancel")</a>
 
                 </div>
 
                 <div style="padding: 20px;float:left">
                   <button type="button" id="StartPreventiveService" class="btn btn-block btn-info btn-lg"
-                    style="width: 200px;">Start</button>
+                    style="width: 200px;">@Localizer.GetString("Start")</button>
 
                 </div>
               </div>

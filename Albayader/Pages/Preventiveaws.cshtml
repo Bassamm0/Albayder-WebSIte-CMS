@@ -179,7 +179,7 @@
                                 <!-- /.col -->
                                 <div class="col">
                                     <div class="form-group">
-                                        <label for="exampleInputEmail">@Localizer.GetString("Serial No")</label>
+                                        <label for="exampleInputEmail">@Localizer.GetString("Serial_No")</label>
                                         <input type="text" class="form-control serialCss" id="Serial1" name="Serial1" maxlength="30"
                                                placeholder="Enter Serial No.">
                                     </div>
@@ -396,7 +396,7 @@
 
                             <button type="button" class="btn btn-block btn-default btn-lg" id="cancelbtn" >
                                 <i class="fa-solid fa-arrow-right"></i>
-                                Cancel
+                                @Localizer.GetString("Cancel")
                             </button>
 
                         </div>
@@ -410,8 +410,8 @@
                         <div class="col">
                             <button type="button" class="btn btn-block btn-info btn-lg" id="SaveAndContinue">
                                 <i class="fa-solid fa-arrow-right"></i>
-                                Save &
-                                Continue
+                                @Localizer.GetString("Save_Continue")
+                                
                             </button>
                         </div>
                         }
