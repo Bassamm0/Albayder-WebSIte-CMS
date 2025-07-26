@@ -183,9 +183,6 @@
   <data name="Corrective_Service" xml:space="preserve">
     <value>Corrective Service</value>
   </data>
-  <data name="Corrective_Service1" xml:space="preserve">
-    <value>Corrective Service</value>
-  </data>
   <data name="Corrective_Type_Per_Month" xml:space="preserve">
     <value>Corrective Type Per Month</value>
     <comment>&#x8;</comment>
@@ -364,7 +361,7 @@
   <data name="Site_Visit_Type" xml:space="preserve">
     <value>Site Visit Type</value>
   </data>
-  <data name="Start _New" xml:space="preserve">
+  <data name="Start_New" xml:space="preserve">
     <value>Start New</value>
   </data>
   <data name="Start_Corrective" xml:space="preserve">

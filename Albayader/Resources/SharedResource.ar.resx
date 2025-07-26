@@ -183,9 +183,6 @@
   <data name="Corrective_Service" xml:space="preserve">
     <value>خدمة تصحيحية</value>
   </data>
-  <data name="Corrective_Service1" xml:space="preserve">
-    <value>خدمة تصحيحية</value>
-  </data>
   <data name="Corrective_Type_Per_Month" xml:space="preserve">
     <value>النوع التصحيحي شهرياً</value>
     <comment>&#x8;</comment>
@@ -364,7 +361,7 @@
   <data name="Site_Visit_Type" xml:space="preserve">
     <value>نوع زيارة الموقع</value>
   </data>
-  <data name="Start _New" xml:space="preserve">
+  <data name="Start_New" xml:space="preserve">
     <value>بدء جديد</value>
   </data>
   <data name="Start_Corrective" xml:space="preserve">
