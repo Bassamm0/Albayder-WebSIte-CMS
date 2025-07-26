@@ -56,7 +56,7 @@
                         </div>
                          @if (@Model.role.ToLower() == "administrator" || @Model.role.ToLower() == "manager" || @Model.role.ToLower() == "technicion")
                             {
-                            <a href="preventiveStart?serviceType=preventive&companyId=0" class="small-box-footer">@Localizer.GetString("Start_New") <i class="fas fa-arrow-circle-right"></i></a>
+                            <a href="preventiveStart?serviceType=preventive&companyId=0" class="small-box-footer"> @Localizer.GetString("Start_New") <i class="fas fa-arrow-circle-right"></i></a>
                             
                             }
 
@@ -76,7 +76,7 @@
                         </div>
                          @if (@Model.role.ToLower() == "administrator" || @Model.role.ToLower() == "manager" || @Model.role.ToLower() == "technicion")
                             {
-                            <a href="preventiveStart?serviceType=corrective&companyId=0" class="small-box-footer">@Localizer.GetString("Start_New")<i class="fas fa-arrow-circle-right"></i></a>
+                            <a href="preventiveStart?serviceType=corrective&companyId=0" class="small-box-footer"> @Localizer.GetString("Start_New")<i class="fas fa-arrow-circle-right"></i></a>
                             }
                     </div>
                 </div>
@@ -95,7 +95,7 @@
                         </div>
                          @if (@Model.role.ToLower() == "administrator" || @Model.role.ToLower() == "manager" || @Model.role.ToLower() == "technicion")
                             {
-                             <a href="preventiveStart?serviceType=other&companyId=0" class="small-box-footer">@Localizer.GetString("Start_New")  <i class="fas fa-arrow-circle-right"></i></a>
+                             <a href="preventiveStart?serviceType=other&companyId=0" class="small-box-footer"> @Localizer.GetString("Start_New")  <i class="fas fa-arrow-circle-right"></i></a>
                             }
                     </div>
                 </div>
