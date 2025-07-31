@@ -1225,4 +1225,19 @@
   <data name="Other_Service_Initiation" xml:space="preserve">
     <value>Other Service Initiation</value>
   </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Draft</value>
+  </data>
+  <data name="Unpublished" xml:space="preserve">
+    <value>Unpublished</value>
+  </data>
+  <data name="Product_Categories" xml:space="preserve">
+    <value>Product Categories</value>
+  </data>
+  <data name="All_Site_Vist" xml:space="preserve">
+    <value>All Site Vist</value>
+  </data>
+  <data name="All_Branch" xml:space="preserve">
+    <value>All Branch</value>
+  </data>
 </root>

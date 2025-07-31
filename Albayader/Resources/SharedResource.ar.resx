@@ -1225,4 +1225,19 @@
   <data name="Other_Service_Initiation" xml:space="preserve">
     <value>بدء خدمة أخرى</value>
   </data>
+  <data name="Draft" xml:space="preserve">
+    <value>مسودة</value>
+  </data>
+  <data name="Unpublished" xml:space="preserve">
+    <value>غير منشور</value>
+  </data>
+  <data name="Product_Categories" xml:space="preserve">
+    <value>فئات المنتجات</value>
+  </data>
+  <data name="All_Site_Vist" xml:space="preserve">
+    <value>جميع زيارات الموقع</value>
+  </data>
+  <data name="All_Branch" xml:space="preserve">
+    <value>كل الفروع</value>
+  </data>
 </root>
