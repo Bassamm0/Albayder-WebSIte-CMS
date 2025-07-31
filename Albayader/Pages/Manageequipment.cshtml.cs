@@ -9,7 +9,7 @@ using AlbayaderWeb.Services;
 namespace AlbayaderWeb.Pages
 {
 
-    public class ManageequipmentModel : PageModel
+    public class ManageequipmentModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string? apiurl { get; set; }

@@ -8,7 +8,7 @@ using System.Net.Http.Headers;
 
 namespace AlbayaderWeb.Pages
 {
-    public class equipmentHistoryModel : PageModel
+    public class equipmentHistoryModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string? apiurl { get; set; }

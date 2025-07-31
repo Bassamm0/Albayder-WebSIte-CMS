@@ -8,7 +8,7 @@ using AlbayaderWeb.Services;
 
 namespace AlbayaderWeb.Pages
 {
-    public class PreventiveawsModel : PageModel
+    public class PreventiveawsModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string? apiurl { get; set; }

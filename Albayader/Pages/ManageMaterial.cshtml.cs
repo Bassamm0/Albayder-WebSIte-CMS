@@ -8,7 +8,7 @@ using AlbayaderWeb.Services;
 
 namespace AlbayaderWeb.Pages
 {
-    public class ManageMaterialModel : PageModel
+    public class ManageMaterialModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string? apiurl { get; set; }

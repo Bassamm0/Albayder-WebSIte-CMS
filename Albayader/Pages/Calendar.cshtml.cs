@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace AlbayaderWeb.Pages.Shared
 {
-    public class CalenderModel : PageModel
+    public class CalenderModel : BasePageModel
     {
       
         AppConfiguration AppConfig = new AppConfiguration();

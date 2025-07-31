@@ -8,7 +8,7 @@ using System.ComponentModel.Design;
 
 namespace AlbayaderWeb.Pages
 {
-    public class ReportsModel : PageModel
+    public class ReportsModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string? apiurl { get; set; }

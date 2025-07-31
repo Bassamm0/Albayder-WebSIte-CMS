@@ -9,7 +9,7 @@ namespace AlbayaderWeb.Pages
 {
 
     
-    public class quoteModel : PageModel
+    public class quoteModel :  BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string? apiurl { get; set; }

@@ -391,3 +391,14 @@ progress {
         padding-bottom: 10px;
         word-wrap: break-word;
     }
+.language-switcher {
+   
+    z-index: 1000;
+}
+
+.language-switcher select {
+    padding: 5px;
+    border-radius: 4px;
+    background: white;
+    border: 1px solid #ddd;
+}

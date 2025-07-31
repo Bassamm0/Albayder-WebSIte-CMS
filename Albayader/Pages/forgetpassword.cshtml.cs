@@ -7,7 +7,7 @@ using AlbayaderWeb.Services;
 
 namespace AlbayaderWeb.Pages
 {
-    public class forgetpasswordModel : PageModel
+    public class forgetpasswordModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string? apiurl { get; set; }

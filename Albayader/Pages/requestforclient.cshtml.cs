@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace AlbayaderWeb.Pages
 {
-    public class requestforclientModel : PageModel
+    public class requestforclientModel : BasePageModel
     {
 
         AppConfiguration AppConfig = new AppConfiguration();

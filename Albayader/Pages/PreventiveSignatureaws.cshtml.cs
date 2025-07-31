@@ -7,7 +7,7 @@ using System.Text;
 
 namespace AlbayaderWeb.Pages
 {
-    public class PreventiveSignatureawsModel : PageModel
+    public class PreventiveSignatureawsModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string? apiurl { get; set; }

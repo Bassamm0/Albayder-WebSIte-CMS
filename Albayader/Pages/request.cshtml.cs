@@ -4,7 +4,7 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace AlbayaderWeb.Pages
 {
-    public class requestModel : PageModel
+    public class requestModel : BasePageModel
     {
 
         AppConfiguration AppConfig = new AppConfiguration();

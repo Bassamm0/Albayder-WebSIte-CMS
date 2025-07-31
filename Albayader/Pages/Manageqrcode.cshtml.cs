@@ -10,7 +10,7 @@ using AlbayaderWeb.Services;
 
 namespace AlbayaderWeb.Pages
 {
-    public class ManageqrcodeModel : PageModel
+    public class ManageqrcodeModel : BasePageModel
     {
 
         private readonly HttpClient _httpClient;

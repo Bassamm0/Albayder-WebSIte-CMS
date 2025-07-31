@@ -7,7 +7,7 @@ using System.Net.Http.Headers;
 
 namespace AlbayaderWeb.Pages
 {
-    public class draftServiceModel : PageModel
+    public class draftServiceModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string? apiurl { get; set; }

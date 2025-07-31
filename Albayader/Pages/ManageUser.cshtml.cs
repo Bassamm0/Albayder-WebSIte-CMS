@@ -9,7 +9,7 @@ using System.Net.Http;
 using AlbayaderWeb.Services;
 namespace AlbayaderWeb.Pages
 {
-    public class ManageUserModel : PageModel
+    public class ManageUserModel : BasePageModel
     {
 
         AppConfiguration AppConfig = new AppConfiguration();

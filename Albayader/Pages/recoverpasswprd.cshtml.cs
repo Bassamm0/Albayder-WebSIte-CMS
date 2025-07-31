@@ -5,7 +5,7 @@ using System.Text;
 
 namespace AlbayaderWeb.Pages
 {
-    public class recoverpasswprdModel : PageModel
+    public class recoverpasswprdModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string? apiurl { get; set; }

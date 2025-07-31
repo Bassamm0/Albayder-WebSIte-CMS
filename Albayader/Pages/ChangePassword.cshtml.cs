@@ -6,7 +6,7 @@ using System.Text;
 
 namespace AlbayaderWeb.Pages
 {
-    public class ChangePasswordModel : PageModel
+    public class ChangePasswordModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string token { get; set; }

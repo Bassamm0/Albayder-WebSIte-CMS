@@ -9,7 +9,7 @@ using System.Net;
 
 namespace AlbayaderWeb.Pages
 {
-    public class qrcodeModel : PageModel
+    public class qrcodeModel : BasePageModel
     {
         private readonly HttpClient _httpClient;
 

@@ -37,10 +37,7 @@ namespace Core_3Tire.Pages
             _localizer = localizer;
         }
 
-        public IndexModel(ILogger<IndexModel> logger)
-        {
-            _logger = logger;
-        }
+       
 
         public IActionResult OnGet()
         {

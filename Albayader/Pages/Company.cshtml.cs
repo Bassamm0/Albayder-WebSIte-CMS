@@ -8,7 +8,7 @@ using AlbayaderWeb.Services;
 
 namespace AlbayaderWeb.Pages
 {
-    public class CompanyModel : PageModel
+    public class CompanyModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string errorMessage { get; set; }

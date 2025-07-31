@@ -7,7 +7,7 @@ using Entity;
 
 namespace AlbayaderWeb.Pages
 {
-    public class materialsModel : PageModel
+    public class materialsModel : BasePageModel
     {
 
         AppConfiguration AppConfig = new AppConfiguration();

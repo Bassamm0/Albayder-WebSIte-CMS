@@ -8,7 +8,7 @@ using AlbayaderWeb.Services;
 
 namespace AlbayaderWeb.Pages
 {
-    public class ManageQuoteModel : PageModel
+    public class ManageQuoteModel : BasePageModel
     {
 
         AppConfiguration AppConfig = new AppConfiguration();

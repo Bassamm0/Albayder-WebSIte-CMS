@@ -6,7 +6,7 @@ using System.Net.Http.Headers;
 using System.Text;
 namespace AlbayaderWeb.Pages
 {
-    public class branchsModel : PageModel
+    public class branchsModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string errorMessage { get; set; }

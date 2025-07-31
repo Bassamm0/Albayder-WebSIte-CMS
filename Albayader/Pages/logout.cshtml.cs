@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace AlbayaderWeb.Pages
 {
-    public class logoutModel : PageModel
+    public class logoutModel : BasePageModel
     {
         public IActionResult OnGet()
         { 

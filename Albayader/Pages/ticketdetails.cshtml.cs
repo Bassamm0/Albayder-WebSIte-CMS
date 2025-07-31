@@ -9,7 +9,7 @@ using System.Text;
 
 namespace AlbayaderWeb.Pages
 {
-    public class ticketdetailsModel : PageModel
+    public class ticketdetailsModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string? apiurl { get; set; }

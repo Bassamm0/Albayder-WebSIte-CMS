@@ -7,7 +7,7 @@ using System.Net.Http.Headers;
 
 namespace AlbayaderWeb.Pages
 {
-    public class CorrectiveSignatureawsNewModel : PageModel
+    public class CorrectiveSignatureawsNewModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string? apiurl { get; set; }

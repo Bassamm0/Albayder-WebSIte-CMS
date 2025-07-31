@@ -11,7 +11,7 @@ using System.Text;
 
 namespace AlbayaderWeb.Pages
 {
-    public class ticketsModel : PageModel
+    public class ticketsModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string? apiurl { get; set; }
