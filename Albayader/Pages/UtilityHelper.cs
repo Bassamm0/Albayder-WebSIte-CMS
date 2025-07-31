@@ -4,33 +4,22 @@ namespace AlbayaderWeb
 {
     public static class UtilityHelper
     {
-    
+
         public static DateTime convertUTCtoTimeZone(DateTime timeUtc, string timezone)
         {
-
-            string windowsTimeZoneId = TZConvert.IanaToWindows(timezone);
-            DateTime cstTime= new DateTime(); 
-
-            //if (timezone == "Asia/Dubai")
-            //{
-            //    timezone = "Arabian Standard Time";
-            //}
-           
             try
             {
-                TimeZoneInfo cstZone = TimeZoneInfo.FindSystemTimeZoneById(windowsTimeZoneId);
-                 cstTime = TimeZoneInfo.ConvertTimeFromUtc(timeUtc, cstZone);
+                string windowsTimeZoneId = TZConvert.IanaToWindows(timezone);
+                TimeZoneInfo targetZone = TimeZoneInfo.FindSystemTimeZoneById(windowsTimeZoneId);
+                return TimeZoneInfo.ConvertTimeFromUtc(timeUtc, targetZone);
             }
             catch (Exception e)
             {
-
+                Console.WriteLine($"Timezone conversion failed: {e.Message}");
+                return timeUtc; // fallback to original
             }
-            
-           
-    
-                          
-            return cstTime;
         }
+
 
 
     }

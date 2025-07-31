@@ -18,3 +18,8 @@ Log Entry : 3:09:03 PM Wednesday, May 31, 2023
   :Date:5/31/2023 3:09:03 PM
  Error Message: No RegionEndpoint or ServiceURL configured
 -------------------------------
+
+Log Entry : 8:13:38AM Thursday, July 31, 2025
+  :Date:7/31/2025 8:13:38AM
+ Error Message: Object reference not set to an instance of an object.
+-------------------------------

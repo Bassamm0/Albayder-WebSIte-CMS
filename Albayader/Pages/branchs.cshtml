@@ -4,155 +4,164 @@
 @using System.Reflection
 @using AlbayaderWeb.Resources
 @using AlbayaderWeb.Services
+@using System.Globalization
 @inject SharedResourceService Localizer
 @{
- 
-    ViewData["Title"] = @Model.title + @Localizer.GetString("Branchs");
+
+  ViewData["Title"] = @Model.title + @Localizer.GetString("Branchs");
+}
+@{
+  var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+  var dir = isRTL ? "rtl" : "ltr";
 }
 <div class="content-wrapper">
 
-    <section class="content-header">
-          <div class="container-fluid">
-            <div class="row mb-2">
-              <div class="col-sm-6">
-                <ol class="breadcrumb float-sm-left">
-                  <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
-                  <li class="breadcrumb-item " ><a href="company" >@Localizer.GetString("Companies")</a> </li>
-                  <li class="breadcrumb-item active" id="titleBranch">@Model.title @Localizer.GetString("Branches")</li>
-                </ol>
-              </div>
-               <div class="col-sm-6">
-                <ol class="breadcrumb float-sm-right">
-                    <form method="post">
-                  <button type="submit" class="btn btn-default" asp-page-handler="AddBranch" asp-route-companyname="@Model.title" asp-route-companyid="@Model.companyId" style="background-color: rgb(250, 245, 245);"><i class="fas fa-plus"></i></button>
-                  
-                    </form>
-              
-                </ol>
-              </div>
-            </div>
-            
-             
-     
-          </div>
-          <!-- /.container-fluid -->
-        </section>
+  <section class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-6">
+          <nav style="--bs-breadcrumb-divider: /;" aria-label="breadcrumb">
+             <ol class="breadcrumb " dir="@dir">
+              <li class="breadcrumb-item"></li>
+              <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
+              <li class="breadcrumb-item "><a href="company">@Localizer.GetString("Companies")</a> </li>
+              <li class="breadcrumb-item active" id="titleBranch">@Model.title @Localizer.GetString("Branches")</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-right @(isRTL ? "float-left-inforce" : "")">
+            <form method="post">
+              <button type="submit" class="btn btn-default" asp-page-handler="AddBranch"
+                asp-route-companyname="@Model.title" asp-route-companyid="@Model.companyId"
+                style="background-color: rgb(250, 245, 245);"><i class="fas fa-plus"></i></button>
+
+            </form>
+
+          </ol>
+        </div>
+      </div>
 
 
- <!-- Main content -->
-        <section class="content">
-          <div class="container-fluid">
-            <!-- Small boxes (Stat box) -->
-            
-                     <!-- ./col -->
-            
-
- 
-                   <form method="post">
-<div class="row">
-                <!-- small box card start -->
-              
-
-                        @if(Model.branchs != null)
-                        {
-                             @foreach (var item in Model.branchs)
-                                {
-                                   <div class="col-12 col-md-6 col-lg-3 branchHolder" branchid="@item.BranchId" >
-                                     <div class="small-box" style="text-align: center">
-                                    <div class="inner" style="min-height:150px">
-                                        <div>
-                                          
-                                        </div>
-                                        <div>
-                                          <h2> @Html.DisplayFor(modelItem => item.BranchName)</h2>
-                                         
-                                        </div>
-                                      </div>
-                                      <div class="icon">
-                                        <i class="ion ion-pie-graph"></i>
-                                      </div>
-                                      <div class="dropdown">
-                                        <button
-                                          class="small-box-footer dropdown-toggle"
-                                          style="border: 0; width: 100%; background-color: transparent;"
-                                          type="button"
-                                          id="dropdownMenuButton" data-toggle="dropdown"
-                                          aria-haspopup="true"
-                                          aria-expanded="false"
-                                        >
-                                        </button>
-
-                                        <div class="dropdown-menu"
-                                          aria-labelledby="dropdownMenuButton"  style="width: 100%;">
-                                                 <button type="submit" class="dropdown-item" asp-page-handler="EditBranch"
-                                                 asp-route-companyname="@Model.title" asp-route-companyid="@Model.companyId"
-                                                 asp-route-id="@item.BranchId" style="color: rgb(124, 123, 123);">
-                                                     <i class="fas fa-pen"></i> @Localizer.GetString("Edit")</button>
-                                             
-                                             
-                                            <div class="dropdown-divider"></div>
-                                            <button class="dropdown-item text-danger deleteBtn" type="button" id="deleteBtn" name="deletBtn" branchid="@item.BranchId" branchName="@item.BranchName" data-toggle="modal" data-target="#modal-delete">
-                                                <i class="fas fa-trash"></i> @Localizer.GetString("Delete")</button>
-                                        </div>
-                                      </div>
-                                    </div>  
-                                  </div>
-                                
-                                }
-                        }
-                         </div>
-                    </form>
-                 <!-- card end -->
-
-              <!-- ./col -->
-
-
-
-            
-
-            <!-- /.row -->
-          </div>
-          <!-- /.container-fluid -->
-        </section>
-        <!-- /.content -->
 
     </div>
-       <div class="modal fade" id="modal-delete">
-        <div class="modal-dialog">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h4 class="modal-title">@Localizer.GetString("Delete_Confirmation")</h4>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body">
-              <div id="Deletetext">
-                 @Localizer.GetString("Delete_Confirmation_MSG")
-                  <span style="font-weight:bold;" id=branchToDeleteName>
+    <!-- /.container-fluid -->
+  </section>
 
-                  </span>
-                  <div class="deleteWarning" > @Localizer.GetString("Delete_Confirmation_RollBack")</div>
+
+  <!-- Main content -->
+  <section class="content">
+    <div class="container-fluid">
+      <!-- Small boxes (Stat box) -->
+
+      <!-- ./col -->
+
+
+
+      <form method="post">
+        <div class="row">
+          <!-- small box card start -->
+
+
+          @if (Model.branchs != null)
+          {
+            @foreach (var item in Model.branchs)
+            {
+              <div class="col-12 col-md-6 col-lg-3 branchHolder" branchid="@item.BranchId">
+                <div class="small-box" style="text-align: center">
+                  <div class="inner" style="min-height:150px">
+                    <div>
+
+                    </div>
+                    <div>
+                      <h2> @Html.DisplayFor(modelItem => item.BranchName)</h2>
+
+                    </div>
+                  </div>
+                  <div class="icon">
+                    <i class="ion ion-pie-graph"></i>
+                  </div>
+                  <div class="dropdown">
+                    <button class="small-box-footer dropdown-toggle"
+                      style="border: 0; width: 100%; background-color: transparent;" type="button" id="dropdownMenuButton"
+                      data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    </button>
+
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="width: 100%;">
+                      <button type="submit" class="dropdown-item" asp-page-handler="EditBranch"
+                        asp-route-companyname="@Model.title" asp-route-companyid="@Model.companyId"
+                        asp-route-id="@item.BranchId" style="color: rgb(124, 123, 123);">
+                        <i class="fas fa-pen"></i> @Localizer.GetString("Edit")</button>
+
+
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item text-danger deleteBtn" type="button" id="deleteBtn" name="deletBtn"
+                        branchid="@item.BranchId" branchName="@item.BranchName" data-toggle="modal"
+                        data-target="#modal-delete">
+                        <i class="fas fa-trash"></i> @Localizer.GetString("Delete")</button>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
-            <form method="post" id="deleteForm" enctype="multipart/form-data">
-              <div class="modal-footer justify-content-between">
-              <button type="button" class="btn btn-default" data-dismiss="modal">@Localizer.GetString("Close")</button>
-              <button type="button" class="btn btn-danger" asp-page-handler="Deletebranch" asp-route-id="" id="Deletebranch">@Localizer.GetString("Delete")</button>
-              <input type="hidden" id="deletedbranchId" name="deletedbranchId" />
-            </div>
-            </form>
-           
-          </div>
-          <!-- /.modal-content -->
-        </div>
-        <!-- /.modal-dialog -->
-      </div>
-      <!-- /.modal -->
 
-  
-    <!-- jQuery -->
-    <script src="plugins/jquery/jquery.min.js"></script>
-       <!-- Bootstrap 4 -->
-    <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+            }
+          }
+        </div>
+      </form>
+      <!-- card end -->
+
+      <!-- ./col -->
+
+
+
+
+
+      <!-- /.row -->
+    </div>
+    <!-- /.container-fluid -->
+  </section>
+  <!-- /.content -->
+
+</div>
+<div class="modal fade" id="modal-delete">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">@Localizer.GetString("Delete_Confirmation")</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="Deletetext">
+          @Localizer.GetString("Delete_Confirmation_MSG")
+          <span style="font-weight:bold;" id=branchToDeleteName>
+
+          </span>
+          <div class="deleteWarning"> @Localizer.GetString("Delete_Confirmation_RollBack")</div>
+        </div>
+      </div>
+      <form method="post" id="deleteForm" enctype="multipart/form-data">
+        <div class="modal-footer justify-content-between">
+          <button type="button" class="btn btn-default" data-dismiss="modal">@Localizer.GetString("Close")</button>
+          <button type="button" class="btn btn-danger" asp-page-handler="Deletebranch" asp-route-id=""
+            id="Deletebranch">@Localizer.GetString("Delete")</button>
+          <input type="hidden" id="deletedbranchId" name="deletedbranchId" />
+        </div>
+      </form>
+
+    </div>
+    <!-- /.modal-content -->
+  </div>
+  <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+
+<!-- jQuery -->
+<script src="plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 4 -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
 <script type="module" src="~/js/pages/branchModule.js"></script>

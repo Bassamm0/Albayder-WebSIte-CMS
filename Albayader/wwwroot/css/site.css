@@ -402,3 +402,21 @@ progress {
     background: white;
     border: 1px solid #ddd;
 }
+.text-right {
+    text-align: right;
+}
+.text-left {
+    text-align: left;
+}
+.float-left-inforce{
+    float: left !important;
+}
+.float-right-inforce{
+    float: right !important;
+}
+.dropdown-item{
+    text-align: justify;
+}
+html[dir="rtl"] .breadcrumb {
+  --bs-breadcrumb-divider: '<';
+}

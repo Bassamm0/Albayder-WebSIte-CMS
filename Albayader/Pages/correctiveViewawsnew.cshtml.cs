@@ -7,7 +7,7 @@ using System.Net.Http.Headers;
 
 namespace AlbayaderWeb.Pages
 {
-    public class correctiveViewawsnewModel : PageModel
+    public class correctiveViewawsnewModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string? apiurl { get; set; }

@@ -1,6 +1,7 @@
 ﻿@page
 @model IndexModel
 @using AlbayaderWeb.Services
+@using System.Globalization
 @inject SharedResourceService Localizer
 @{
     ViewData["Title"] = @Localizer.GetString("Login");
@@ -8,7 +9,10 @@
 
 }
 
-
+@{
+  var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+  var dir = isRTL ? "rtl" : "ltr";
+}
    
 
 

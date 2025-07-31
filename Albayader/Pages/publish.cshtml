@@ -1,12 +1,16 @@
 ﻿@page
 @model AlbayaderWeb.Pages.publishModel
 @using AlbayaderWeb.Services
+@using System.Globalization
 @inject SharedResourceService Localizer
 @{
     ViewData["Title"] =@Localizer.GetString("unpublished_Services");
 }
 
-
+@{
+  var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+  var dir = isRTL ? "rtl" : "ltr";
+}
 
 <!-- daterange picker -->
 <link rel="stylesheet" href="plugins/daterangepicker/daterangepicker.css">
@@ -22,10 +26,13 @@
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <ol class="breadcrumb float-sm-left">
-                        <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
-                        <li class="breadcrumb-item active">@Localizer.GetString("Report")</li>
-                    </ol>
+                     <nav style="--bs-breadcrumb-divider: /;" aria-label="breadcrumb">
+                         <ol class="breadcrumb " dir="@dir">
+              <li class="breadcrumb-item"></li>
+                            <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
+                            <li class="breadcrumb-item active">@Localizer.GetString("Report")</li>
+                        </ol>
+                    </nav>
                 </div>
 
             </div>
@@ -331,7 +338,9 @@
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
 <!-- Bootstrap 4 -->
-<script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
 <!-- Tempusdominus Bootstrap 4 -->
 <!-- Select2 -->
 <script src="plugins/select2/js/select2.full.min.js"></script>

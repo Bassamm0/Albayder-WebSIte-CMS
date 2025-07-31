@@ -2,12 +2,13 @@ using Entity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Newtonsoft.Json;
+using System.Globalization;
 using System.Net.Http.Headers;
 using System.Text;
 
 namespace AlbayaderWeb.Pages
 {
-    public class PreventiveViewawsModel : PageModel
+    public class PreventiveViewawsModel : BasePageModel
     {
         AppConfiguration AppConfig = new AppConfiguration();
         public string? apiurl { get; set; }
@@ -52,6 +53,17 @@ namespace AlbayaderWeb.Pages
             {
                 _service.CompletionDate = UtilityHelper.convertUTCtoTimeZone(DateTime.Parse(_service.CompletionDate), timezone).ToString();
             }
+
+
+            // if (!string.IsNullOrEmpty(_service.CompletionDate) &&
+            //     DateTime.TryParse(_service.CompletionDate, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsedDate))
+            // {
+            //     var convertedDate = UtilityHelper.convertUTCtoTimeZone(parsedDate, timezone);
+
+            //     // Use Arabic culture for formatting (output)
+            //     var arabicCulture = new CultureInfo("ar-AE"); // or "ar-SA", "ar-EG" depending on your target
+            //     _service.CompletionDate = convertedDate.ToString("dd MMMM yyyy HH:mm:ss", arabicCulture);
+            // }
 
 
             int statusId = _service.StatusId;
