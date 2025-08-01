@@ -107,10 +107,10 @@
                                                                           <button type="submit" class="dropdown-item" asp-page-handler="Editequipment"
                                                                               asp-route-companyid="@item.EquipmentId"
                                                                              asp-route-id="@item.EquipmentId" >
-                                                                                 @Localizer.GetString("Edit_equipment")</button>
+                                                                                 @Localizer.GetString("Edit")</button>
                                              
                                                                           
-                                                                          <li class="deleteequipment" equipmentName="@item.Name" equipmentId="@item.EquipmentId" data-toggle="modal" data-target="#modal-delete"><a  class="dropdown-item " href="#"  >@Localizer.GetString("Delete_equipment")</a></li>
+                                                                          <li class="deleteequipment" equipmentName="@item.Name" equipmentId="@item.EquipmentId" data-toggle="modal" data-target="#modal-delete"><a  class="dropdown-item " href="#"  >@Localizer.GetString("Delete")</a></li>
                                                
 
                                                                       </ul>

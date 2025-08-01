@@ -99,7 +99,7 @@
                             <div class="col-md-12">
                                  <div class="form-group">
                            
-                                <label>@Localizer.GetString("SClient_Branch")</label>
+                                <label>@Localizer.GetString("Client_Branch")</label>
                                 <select name="ddBranch" id="ddBranch" class="form-control select2" style="width: 100%;" >
                  
     
@@ -194,7 +194,9 @@
                                 $('#eventFixHolder').css('display', 'block')
                                
                                 $("#ddCompanies").val(@Model._event.compnayId).trigger('change');
-                                $("#ddBranch").val(@Model._event.branchId).trigger('change');
+                                 setTimeout(() => {
+                                     $("#ddBranch").val(@Model._event.branchId).trigger('change');
+                                  }, 100);
                                 $("#ddTechnicain").val(@Model._event.TechnicanId).trigger('change');
                             }
                       }, 100);
@@ -214,10 +216,10 @@
                                 <label>@Localizer.GetString("Event_Type")</label>
                                 <select name="ddType" id="ddType" class="form-control select2" style="width: 100%;">
                                      <option value="">@Localizer.GetString("Select_Type")</option>
-                                    <option value="1">@Localizer.GetString("reventive Visit")</option>
+                                    <option value="1">@Localizer.GetString("Preventive_Visit")</option>
                                     <option value="2">@Localizer.GetString("Corrective_Visit")</option>
                                      <option value="3">@Localizer.GetString("Emergency_Visit")</option>
-                                    <option value="4">@Localizer.GetString("Genral_Event")</option>
+                                    <option value="4">@Localizer.GetString("General_Event")</option>
                                     <option value="5">@Localizer.GetString("Internal_Event")</option>
                         
 

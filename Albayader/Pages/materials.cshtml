@@ -106,17 +106,17 @@
                                                                       <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
                                   
 
-                                                                           <li class="ViewMaterial" materialId="@item.MaterialId"  data-toggle="modal" data-target="#modal-view"><a  class="dropdown-item " href="#"  >@Localizer.GetString("View_Material")</a></li>
+                                                                           <li class="ViewMaterial" materialId="@item.MaterialId"  data-toggle="modal" data-target="#modal-view"><a  class="dropdown-item " href="#"  >@Localizer.GetString("View")</a></li>
                                                                           <li class="EditMaterial" materialId="@item.MaterialId">
                                                                              @* <a  class="dropdown-item " href="ManageMaterial?Smode=edit&id=@item.MaterialId"  >Edit Material</a></li>*@
                                                                           
                                                                           <button type="submit" class="dropdown-item" asp-page-handler="EditMaterial"
                                                                               asp-route-companyid="@item.MaterialId"
                                                                              asp-route-id="@item.MaterialId" >
-                                                                                 @Localizer.GetString("Edit_Material")</button>
+                                                                                 @Localizer.GetString("Edit")</button>
                                              
                                                                           
-                                                                          <li class="deleteMaterial" materialName="@item.MaterialName" materialId="@item.MaterialId" data-toggle="modal" data-target="#modal-delete"><a  class="dropdown-item " href="#"  >@Localizer.GetString("Delete_Material")</a></li>
+                                                                          <li class="deleteMaterial" materialName="@item.MaterialName" materialId="@item.MaterialId" data-toggle="modal" data-target="#modal-delete"><a  class="dropdown-item " href="#"  >@Localizer.GetString("Delete")</a></li>
                                                
 
                                                                       </ul>
