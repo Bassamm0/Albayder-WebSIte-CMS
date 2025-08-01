@@ -1273,4 +1273,19 @@
   <data name="Client" xml:space="preserve">
     <value>Client</value>
   </data>
+  <data name="Assgin" xml:space="preserve">
+    <value>Assgin</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>Print</value>
+  </data>
+  <data name="Comment_on" xml:space="preserve">
+    <value>Comment on</value>
+  </data>
+  <data name="Add_Comment" xml:space="preserve">
+    <value>Add Comment</value>
+  </data>
+  <data name="View_Comment" xml:space="preserve">
+    <value>View Comment</value>
+  </data>
 </root>

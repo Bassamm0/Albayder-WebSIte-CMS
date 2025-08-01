@@ -554,7 +554,7 @@
     <value>تسجيل الدخول</value>
   </data>
   <data name="I_forgot_my_password" xml:space="preserve">
-    <value>لقد نسيت كلمة المرور الخاصة بي</value>
+    <value>لقد نسيت كلمة المرور</value>
   </data>
   <data name="Logout" xml:space="preserve">
     <value>تسجيل الخروج</value>
@@ -1272,5 +1272,20 @@
   </data>
   <data name="Client" xml:space="preserve">
     <value>عميل</value>
+  </data>
+  <data name="Assgin" xml:space="preserve">
+    <value>تعيين</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>طباعة </value>
+  </data>
+  <data name="Comment_on" xml:space="preserve">
+    <value>التعليق على</value>
+  </data>
+  <data name="Add_Comment" xml:space="preserve">
+    <value>إضافة تعليق</value>
+  </data>
+  <data name="View_Comment" xml:space="preserve">
+    <value>عرض التعليق</value>
   </data>
 </root>
