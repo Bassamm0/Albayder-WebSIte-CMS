@@ -883,8 +883,8 @@
   <data name="Tickets" xml:space="preserve">
     <value>Tickets</value>
   </data>
-  <data name="Submit_A_Ticket" xml:space="preserve">
-    <value>Submit A Ticket</value>
+  <data name="New_Ticket" xml:space="preserve">
+    <value>New Ticket</value>
   </data>
   <data name="Ticket_details" xml:space="preserve">
     <value>Ticket details</value>
@@ -985,8 +985,8 @@
   <data name="Closed" xml:space="preserve">
     <value>Closed</value>
   </data>
-  <data name="Submit_A_Ticket_For_Client" xml:space="preserve">
-    <value>Submit A Ticket For Client</value>
+  <data name="New_Ticket_For_Client" xml:space="preserve">
+    <value>New  Ticket For Client</value>
   </data>
   <data name="Created_On" xml:space="preserve">
     <value>Created On</value>
@@ -1123,7 +1123,7 @@
   <data name="Manage_Company" xml:space="preserve">
     <value>Manage Company</value>
   </data>
-  <data name="Change_status" xml:space="preserve">
+  <data name="Change_Status" xml:space="preserve">
     <value>Change Status</value>
   </data>
   <data name="Assgin_to _ticket" xml:space="preserve">
@@ -1242,5 +1242,35 @@
   </data>
   <data name="Completion_Date" xml:space="preserve">
     <value>Completion Date</value>
+  </data>
+  <data name="In_Progress" xml:space="preserve">
+    <value>In Progress</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Incomplete" xml:space="preserve">
+    <value>Incomplete</value>
+  </data>
+  <data name="Picture" xml:space="preserve">
+    <value>Picture</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="View_Material" xml:space="preserve">
+    <value>View Material</value>
+  </data>
+  <data name="Delete_Material" xml:space="preserve">
+    <value>Delete Material</value>
+  </data>
+  <data name="Delete_equipment" xml:space="preserve">
+    <value>Delete equipment</value>
+  </data>
+  <data name="Delete_qrcode" xml:space="preserve">
+    <value>Delete qrcode</value>
+  </data>
+  <data name="Client" xml:space="preserve">
+    <value>Client</value>
   </data>
 </root>
