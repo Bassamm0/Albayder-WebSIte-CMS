@@ -3,8 +3,9 @@
 @using System.Resources
 @using System.Reflection
 @using AlbayaderWeb.Resources
-@using AlbayaderWeb.Services
+
 @using System.Globalization
+@using AlbayaderWeb.Services
 @inject SharedResourceService Localizer
 @{
 
@@ -166,3 +167,25 @@
 <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 
 <script type="module" src="~/js/pages/branchModule.js"></script>
+@section LocalizationStrings {
+    <script>
+        window.i18n = {
+            _Preventive_Service: '@Localizer["Preventive_Service"]',
+            _Corrective_Service: '@Localizer["Corrective_Service"]',
+            _Other_Service: '@Localizer["Other_Service"]'
+            _Branches: '@Localizer["Branches"]'
+            _Corrective_AMC: '@Localizer["Corrective_AMC"]'
+            _Corrective_Non_AMC: '@Localizer["Corrective_Non_AMC"]'
+            _Preventive: '@Localizer["Preventive"]'
+            _Service_Types_Ratio: '@Localizer["Service_Types_Ratio"]'
+            _Monthly_Services_Breakdown: '@Localizer["Monthly_Services_Breakdown"]'
+            _All_Services: '@Localizer["All_Services"]'
+            _Total_Services_Per_Month: '@Localizer["Total_Services_Per_Month"]'
+            _Corrective: '@Localizer["Corrective"]'
+            _Service_Types_Per_Month: '@Localizer["Service_Types_Per_Month"]'
+            _Preventive: '@Localizer["Preventive"]'
+            _Preventive: '@Localizer["Preventive"]'
+            _Preventive: '@Localizer["Preventive"]'
+        };
+    </script>
+}

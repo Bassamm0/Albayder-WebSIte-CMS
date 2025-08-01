@@ -99,7 +99,6 @@ document.addEventListener("DOMContentLoaded", () => {
         {
           data: "completionDate",
           render: (data) => {
-            console.log("Raw completionDate:", data);
             return `<div>${convertUtcToTimeZone(data)}</div>`;
           },
         },
