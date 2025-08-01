@@ -29,8 +29,18 @@ document.addEventListener('DOMContentLoaded', () => {
     //     return moment.utc(utcDate).tz(timezone).format('DD-MM-YYYY hh:mm:ss a');
     // };
     const convertUtcToTimeZone = (utcDate) => {
-        return moment.utc(utcDate).tz(timezone).format('DD-MM-YYYY hh:mm:ss a');
-    };
+    if (!utcDate) return "";
+
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+
+    // Parse the known format manually
+    const parsedDate = moment.tz(utcDate, "M/D/YYYY h:mm:ssA", "UTC");
+
+    return parsedDate.isValid()
+      ? parsedDate.tz(timezone).format("DD-MM-YYYY hh:mm:ss a")
+      : "";
+  };
+
 
     const populate = (text, val, controlId) => {
         $(controlId).append(`<option value="${val}">${text}</option>`);
@@ -79,8 +89,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 { data: "vistTypeName", name: "vistTypeName" },
                 // { data: "completionDate", name: "completionDate" },
                 { 
-                    data: "completionDate", 
-                    render: (data) => `<div>${convertUtcToTimeZone(data.completionDate)}</div>`
+                   data: "completionDate",
+                    render: (data) => `<div>${convertUtcToTimeZone(data)}</div>`
                 },
                 { data: "remark", name: "remark" },
                 { 

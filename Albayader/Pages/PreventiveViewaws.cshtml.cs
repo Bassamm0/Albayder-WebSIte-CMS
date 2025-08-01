@@ -49,21 +49,20 @@ namespace AlbayaderWeb.Pages
             _service = await getService(ServiceId);
             //convert datetime to timezone          
             _service.CreatedDate = UtilityHelper.convertUTCtoTimeZone(_service.CreatedDate, timezone);
-            if (_service.CompletionDate != null)
-            {
-                _service.CompletionDate = UtilityHelper.convertUTCtoTimeZone(DateTime.Parse(_service.CompletionDate), timezone).ToString();
-            }
-
-
-            // if (!string.IsNullOrEmpty(_service.CompletionDate) &&
-            //     DateTime.TryParse(_service.CompletionDate, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsedDate))
+            
+            // if (_service.CompletionDate != null)
             // {
-            //     var convertedDate = UtilityHelper.convertUTCtoTimeZone(parsedDate, timezone);
-
-            //     // Use Arabic culture for formatting (output)
-            //     var arabicCulture = new CultureInfo("ar-AE"); // or "ar-SA", "ar-EG" depending on your target
-            //     _service.CompletionDate = convertedDate.ToString("dd MMMM yyyy HH:mm:ss", arabicCulture);
+            //     _service.CompletionDate = UtilityHelper.convertUTCtoTimeZone(DateTime.Parse(_service.CompletionDate), timezone).ToString();
             // }
+
+
+            if (!string.IsNullOrEmpty(_service.CompletionDate) &&
+                DateTime.TryParse(_service.CompletionDate, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsedDate))
+            {
+                var convertedDate = UtilityHelper.convertUTCtoTimeZone(parsedDate, timezone);
+
+                _service.CompletionDate = convertedDate.ToString("dd/MM/yyyy hh:mm tt");
+            }
 
 
             int statusId = _service.StatusId;

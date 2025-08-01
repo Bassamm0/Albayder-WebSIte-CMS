@@ -119,7 +119,7 @@
                                                         <tr>
                                                             <td>#@Html.DisplayFor(modelItem => item.ServiceId)</td>
                                                             <td>@Html.DisplayFor(modelItem => item.BranchName)</td>
-                                                            <td>@Html.DisplayFor(modelItem => item.ServiceTypeName)</td>
+                                                            <td>@Localizer.GetString(@item.ServiceTypeName)</td>
                                                              <td> @item.CreatedDate.ToString("dd/MM/yyyy hh:mm tt")</td>
                                                             <td>@Html.DisplayFor(modelItem => item.TechnicianName)</td>
                                                             @if(@Model.Cloudstore){
