@@ -101,7 +101,7 @@
                                                     <tr>
 
                                                         <th>@Localizer.GetString("Equipment")</th>
-                                                        <th> @Localizer.GetString("SerialNo")</th>
+                                                        <th> @Localizer.GetString("Serial_No")</th>
                                                         <th> @Localizer.GetString("Model")</th>
                                                        
                                                         <th>@Localizer.GetString("Action")</th>
@@ -147,7 +147,7 @@
                                                                                 </button>
 
 
-                                                                            <li class="deleteqrcode" qrcodeName="@item.Equipmentname" EquipmentqrcodeId="@item.EquipmentqrcodeId" data-toggle="modal" data-target="#modal-delete"><a class="dropdown-item " href="#">Delete qrcode</a></li>
+                                                                            <li class="deleteqrcode" qrcodeName="@item.Equipmentname" EquipmentqrcodeId="@item.EquipmentqrcodeId" data-toggle="modal" data-target="#modal-delete"><a class="dropdown-item " href="#">@Localizer.GetString("Delete_qrcode")</a></li>
                                                                             <li class="printqrcode" imgurl="@Model.uploadurl@item.fileName" qrcodeName="@item.Equipmentname" EquipmentqrcodeId="@item.EquipmentqrcodeId">
                                                                                 <a class="dropdown-item " href="#">@Localizer.GetString("print_QR_code")</a>
                                                                             </li>
