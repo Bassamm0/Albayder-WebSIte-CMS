@@ -209,7 +209,7 @@
     <value>يرجى ملاحظة أن هذا الإجراء لا يمكن التراجع عنه ولا يمكن استرداد البيانات المحذوفة</value>
   </data>
   <data name="Designation" xml:space="preserve">
-    <value>تعيين</value>
+    <value>منصب</value>
   </data>
   <data name="Edit" xml:space="preserve">
     <value>تعديل</value>
@@ -416,7 +416,7 @@
     <value>جوال المشرف</value>
   </data>
   <data name="Supervisor_Designation" xml:space="preserve">
-    <value>تعيين المشرف</value>
+    <value>منصب المشرف</value>
   </data>
   <data name="Supervisor_Feedback" xml:space="preserve">
     <value>تقييم المشرف</value>
@@ -1290,5 +1290,29 @@
   </data>
   <data name="Parts_Checked" xml:space="preserve">
     <value>الأجزاء التي تم فحصها</value>
+  </data>
+  <data name="Other_Service" xml:space="preserve">
+    <value>خدمة أخرى</value>
+  </data>
+  <data name="Corrective_AMC" xml:space="preserve">
+    <value> تصحيحي صيانة سنوية</value>
+  </data>
+  <data name="Corrective_Non_AMC" xml:space="preserve">
+    <value> تصحيحي غير صيانة سنوية</value>
+  </data>
+  <data name="_Service_Types_Ratio" xml:space="preserve">
+    <value>نسبة أنواع الخدمة</value>
+  </data>
+  <data name="_Monthly_Services_Breakdown" xml:space="preserve">
+    <value>تفاصيل الخدمات الشهرية</value>
+  </data>
+  <data name="All_Services" xml:space="preserve">
+    <value>جميع الخدمات</value>
+  </data>
+  <data name="_Total_Services_Per_Month" xml:space="preserve">
+    <value>إجمالي الخدمات شهريًا</value>
+  </data>
+  <data name="Service_Types_Per_Month" xml:space="preserve">
+    <value>أنواع الخدمات شهريًا</value>
   </data>
 </root>
