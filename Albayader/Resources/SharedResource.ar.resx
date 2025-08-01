@@ -1240,4 +1240,7 @@
   <data name="All_Branch" xml:space="preserve">
     <value>كل الفروع</value>
   </data>
+  <data name="Completion_Date" xml:space="preserve">
+    <value>تاريخ الانتهاء</value>
+  </data>
 </root>

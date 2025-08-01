@@ -1240,4 +1240,7 @@
   <data name="All_Branch" xml:space="preserve">
     <value>All Branch</value>
   </data>
+  <data name="Completion_Date" xml:space="preserve">
+    <value>Completion Date</value>
+  </data>
 </root>
