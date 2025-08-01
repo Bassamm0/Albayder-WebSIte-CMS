@@ -1300,19 +1300,22 @@
   <data name="Corrective_Non_AMC" xml:space="preserve">
     <value>Corrective Non AMC</value>
   </data>
-  <data name="_Service_Types_Ratio" xml:space="preserve">
+  <data name="Service_Types_Ratio" xml:space="preserve">
     <value>Service Types Ratio</value>
   </data>
-  <data name="_Monthly_Services_Breakdown" xml:space="preserve">
+  <data name="Monthly_Services_Breakdown" xml:space="preserve">
     <value>Monthly Services Breakdown</value>
   </data>
   <data name="All_Services" xml:space="preserve">
     <value>All Services</value>
   </data>
-  <data name="_Total_Services_Per_Month" xml:space="preserve">
+  <data name="Total_Services_Per_Month" xml:space="preserve">
     <value>Total Services Per Month</value>
   </data>
   <data name="Service_Types_Per_Month" xml:space="preserve">
     <value>Service Types Per Month</value>
+  </data>
+  <data name="Corrective_Type_Per_Branch" xml:space="preserve">
+    <value>Corrective Per Branch</value>
   </data>
 </root>

@@ -1300,19 +1300,22 @@
   <data name="Corrective_Non_AMC" xml:space="preserve">
     <value> تصحيحي غير صيانة سنوية</value>
   </data>
-  <data name="_Service_Types_Ratio" xml:space="preserve">
+  <data name="Service_Types_Ratio" xml:space="preserve">
     <value>نسبة أنواع الخدمة</value>
   </data>
-  <data name="_Monthly_Services_Breakdown" xml:space="preserve">
+  <data name="Monthly_Services_Breakdown" xml:space="preserve">
     <value>تفاصيل الخدمات الشهرية</value>
   </data>
   <data name="All_Services" xml:space="preserve">
     <value>جميع الخدمات</value>
   </data>
-  <data name="_Total_Services_Per_Month" xml:space="preserve">
+  <data name="Total_Services_Per_Month" xml:space="preserve">
     <value>إجمالي الخدمات شهريًا</value>
   </data>
   <data name="Service_Types_Per_Month" xml:space="preserve">
     <value>أنواع الخدمات شهريًا</value>
+  </data>
+  <data name="Corrective_Type_Per_Branch" xml:space="preserve">
+    <value>تصحيحي لكل فرع</value>
   </data>
 </root>
