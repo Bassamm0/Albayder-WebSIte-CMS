@@ -1288,4 +1288,7 @@
   <data name="View_Comment" xml:space="preserve">
     <value>عرض التعليق</value>
   </data>
+  <data name="Parts_Checked" xml:space="preserve">
+    <value>الأجزاء التي تم فحصها</value>
+  </data>
 </root>

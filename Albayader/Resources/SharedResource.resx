@@ -1288,4 +1288,7 @@
   <data name="View_Comment" xml:space="preserve">
     <value>View Comment</value>
   </data>
+  <data name="Parts_Checked" xml:space="preserve">
+    <value>Parts Checked</value>
+  </data>
 </root>
