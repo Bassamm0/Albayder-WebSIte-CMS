@@ -27,7 +27,7 @@ function createServiceRatioChart(data, Chart) {
     chartInstances.pieChart = new Chart(ctx, {
         type: 'pie',
         data: {
-            labels: ["Preventive", "Corrective AMC", "Corrective Non-AMC"],
+            labels: [ window.i18n?._Preventive, window.i18n?._Corrective_AMC, window.i18n?._Corrective_Non_AMC],
             datasets: [{
                 data: [data.preventiveCount, data.correctiveAMCCount, data.correctiveNoneAMCCount],
                 backgroundColor: [
@@ -43,7 +43,7 @@ function createServiceRatioChart(data, Chart) {
             plugins: {
                 title: {
                     display: true,
-                    text: 'Service Types Ratio'
+                    text: window.i18n?._Service_Types_Ratio
                 }
             }
         }
@@ -58,21 +58,21 @@ function createMonthlyServiceChart(data, Chart) {
             labels: MONTHS,
             datasets: [
                 {
-                    label: "Preventive",
+                    label:window.i18n?._Preventive,
                     data: fillMissingMonths(data.preventMonth),
                     backgroundColor: CHART_COLORS.PREVENTIVE.replace('0.7', '0.5'),
                     borderColor: CHART_COLORS.PREVENTIVE.replace('0.7', '1'),
                     borderWidth: 1
                 },
                 {
-                    label: "Corrective AMC",
+                    label: window.i18n?._Corrective_AMC,
                     data: fillMissingMonths(data.correctiveMonthAMC),
                     backgroundColor: CHART_COLORS.CORRECTIVE_AMC.replace('0.7', '0.5'),
                     borderColor: CHART_COLORS.CORRECTIVE_AMC.replace('0.7', '1'),
                     borderWidth: 1
                 },
                 {
-                    label: "Corrective Non-AMC",
+                    label: window.i18n?._Corrective_Non_AMC,
                     data: fillMissingMonths(data.correctiveMonthNoneAMC),
                     backgroundColor: CHART_COLORS.CORRECTIVE_NON_AMC.replace('0.7', '0.5'),
                     borderColor: CHART_COLORS.CORRECTIVE_NON_AMC.replace('0.7', '1'),
@@ -90,7 +90,7 @@ function createMonthlyServiceChart(data, Chart) {
             plugins: {
                 title: {
                     display: true,
-                    text: 'Monthly Services Breakdown'
+                    text:window.i18n?._Monthly_Services_Breakdown
                 }
             }
         }
@@ -106,7 +106,7 @@ function createAllServicesChart(serviceData, Chart) {
         data: {
             labels: MONTHS,
             datasets: [{
-                label: "All Services",
+                label: window.i18n?._All_Services,
                 data: filledData,
                 backgroundColor: CHART_COLORS.WARRANTY.replace('0.7', '0.5'),
                 borderColor: CHART_COLORS.WARRANTY.replace('0.7', '1'),
@@ -118,7 +118,7 @@ function createAllServicesChart(serviceData, Chart) {
             plugins: {
                 title: {
                     display: true,
-                    text: 'Total Services Per Month'
+                    text: window.i18n?._Total_Services_Per_Month
                 }
             }
         }
@@ -144,14 +144,14 @@ function createBranchServiceChart(preventiveData, correctiveData, Chart) {
             labels: branchNames,
             datasets: [
                 {
-                    label: "Preventive",
+                    label: window.i18n?._Preventive,
                     data: getBranchValues(branchNames, preventiveData),
                     backgroundColor: CHART_COLORS.PREVENTIVE.replace('0.7', '0.5'),
                     borderColor: CHART_COLORS.PREVENTIVE.replace('0.7', '1'),
                     borderWidth: 1
                 },
                 {
-                    label: "Corrective",
+                    label: window.i18n?._Corrective,
                     data: getBranchValues(branchNames, correctiveData),
                     backgroundColor: CHART_COLORS.CORRECTIVE_AMC.replace('0.7', '0.5'),
                     borderColor: CHART_COLORS.CORRECTIVE_AMC.replace('0.7', '1'),
@@ -197,7 +197,7 @@ function createMonthlyServiceTypeChart(data, Chart) {
             plugins: {
                 title: {
                     display: true,
-                    text: 'Service Types Per Month'
+                    text: window.i18n?._Service_Types_Per_Month
                 }
             }
         }

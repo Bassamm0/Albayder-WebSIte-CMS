@@ -2,6 +2,7 @@
 @using AlbayaderWeb.Resources
 @using AlbayaderWeb.Services
 @using System.Globalization
+@using System.Text.Json
 @inject SharedResourceService Localizer
 
 @model AlbayaderWeb.Pages.DashboardModel
@@ -14,7 +15,25 @@
     var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
     var dir = isRTL ? "rtl" : "ltr";
 }
-
+@section LocalizationStrings {
+    <script>
+        window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
+            _Preventive_Service = Localizer["Preventive_Service"],
+            _Corrective_Service = Localizer["Corrective_Service"],
+            _Other_Service = Localizer["Other_Service"],
+            _Branches = Localizer["Branches"],
+            _Preventive = Localizer["Preventive"],
+            _Corrective_AMC = Localizer["Corrective_AMC"],
+            _Corrective_Non_AMC = Localizer["Corrective_Non_AMC"],
+            _Service_Types_Ratio = Localizer["Service_Types_Ratio"],
+            _Monthly_Services_Breakdown = Localizer["Monthly_Services_Breakdown"],
+            _All_Services = Localizer["All_Services"],
+            _Total_Services_Per_Month = Localizer["Total_Services_Per_Month"],
+            _Corrective = Localizer["Corrective"],
+            _Service_Types_Per_Month = Localizer["Service_Types_Per_Month"]
+        }));
+    </script>
+}
 
 <!-- Select2 -->
 <link rel="stylesheet" href="plugins/select2/css/select2.min.css">

@@ -224,6 +224,7 @@
                                 @section Scripts {
                                     <script type="text/javascript">
                                         $(document).ready(function () {
+                                           
                                             const materials = @Html.Raw(Json.Serialize(@arrayused));
                                             const items = [];
                                             const quoteDetailsCount = @Model._Quote.QouteDetails.Count;
