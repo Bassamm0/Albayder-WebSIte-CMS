@@ -3,8 +3,10 @@
 @using System.Resources
 @using System.Reflection
 @using AlbayaderWeb.Resources
-@using AlbayaderWeb.Services
+
 @using System.Globalization
+@using AlbayaderWeb.Services
+@using System.Text.Json
 @inject SharedResourceService Localizer
 @{
 
@@ -14,6 +16,9 @@
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
 }
+
+
+
 <div class="content-wrapper">
 
   <section class="content-header">
@@ -166,3 +171,4 @@
 <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 
 <script type="module" src="~/js/pages/branchModule.js"></script>
+
