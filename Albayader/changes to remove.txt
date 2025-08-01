@@ -3,3 +3,48 @@ AppConfiguration.cs
 var path = Path.Combine(Directory.GetCurrentDirectory(), "albayader/appsettings.json");
 remove albayader/
 
+
+table Emirates
+
+EmirateNameAr
+
+Condition
+ConditionNameAr
+
+
+
+EquipmentType
+EquipmentTypeNameAr
+
+
+eventType
+eventTypeAr
+
+ServiceType
+ServiceTypeNameAr
+
+
+Severity
+SeverityNameAr
+
+
+SiteVistType
+VistTypeNameAr
+
+Status
+NameAr
+
+StatusAfter
+StatusAfterNameAr
+
+
+Country
+NameAr
+
+AMCType
+AMCTypeNameAr
+
+Positions
+NameAr
+
+
