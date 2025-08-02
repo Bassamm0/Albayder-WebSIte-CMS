@@ -53,7 +53,7 @@ $(document).ready(() => {
             },
             success: (data) => {
                 const arrUpdates = typeof data === 'string' ? JSON.parse(data) : data;
-                $('#ddBranch').append('<option value="">All Branch  ...</option>');
+                $('#ddBranch').append(`<option value="">${window.i18n?._ALL_Branches}</option>`);
                 arrUpdates.forEach(({ branchName, branchId }) => {
                     populate($.trim(branchName), branchId, '#ddBranch');
                 });
@@ -81,13 +81,13 @@ $(document).ready(() => {
                 data.forEach(item => {
                     let dataload = `
             <td><div class="dropdown">
-              <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">Action</button>
+              <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">${window.i18n?._Action}</button>
               <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-                ${item.serviceQuoteFile ? `<li class="ViewPDF" serviceQuoteId="${item.serviceQuoteId}"><a class="dropdown-item" target="_blank" href="${uploadurl}${item.serviceQuoteFile}">View PDF</a></li>` : ''}
+                ${item.serviceQuoteFile ? `<li class="ViewPDF" serviceQuoteId="${item.serviceQuoteId}"><a class="dropdown-item" target="_blank" href="${uploadurl}${item.serviceQuoteFile}">${window.i18n?._View_PDF}</a></li>` : ''}
                 ${userRole !== 'Client Manager' ? `
-                  <li class="ViewQ" serviceQuoteId="${item.serviceQuoteId}"><a class="dropdown-item" href="#" data-toggle="modal" data-target="#modal-view">View</a></li>
-                  <li class="EditQ" serviceQuoteId="${item.serviceQuoteId}"><a class="dropdown-item" href="ManageQuote?Smode=Edit&qid=${item.serviceQuoteId}">Edit</a></li>
-                  <li class="DeleteQ" serviceQuoteId="${item.serviceQuoteId}"><a class="dropdown-item DeleteLinkQ" href="#" data-toggle="modal" data-target="#modal-delete">Delete</a></li>` : ''}
+                  <li class="ViewQ" serviceQuoteId="${item.serviceQuoteId}"><a class="dropdown-item" href="#" data-toggle="modal" data-target="#modal-view">${window.i18n?._View}</a></li>
+                  <li class="EditQ" serviceQuoteId="${item.serviceQuoteId}"><a class="dropdown-item" href="ManageQuote?Smode=Edit&qid=${item.serviceQuoteId}">${window.i18n?._Edit}</a></li>
+                  <li class="DeleteQ" serviceQuoteId="${item.serviceQuoteId}"><a class="dropdown-item DeleteLinkQ" href="#" data-toggle="modal" data-target="#modal-delete">${window.i18n?._Delete}</a></li>` : ''}
               </ul>
             </div></td>`;
 

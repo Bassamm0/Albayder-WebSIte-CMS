@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             const branches = typeof response === 'string' ? JSON.parse(response) : response;
-            branchSelect.innerHTML = '<option value="">All Branch...</option>';
+            branchSelect.innerHTML = `<option value="">${window.i18n?._ALL_Branches}</option>`;
 
             branches.forEach(branch => {
                 populate(branch.branchName, branch.branchId, '#ddBranch');

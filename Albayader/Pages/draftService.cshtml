@@ -2,6 +2,7 @@
 @model AlbayaderWeb.Pages.draftServiceModel
 @using AlbayaderWeb.Services
 @using System.Globalization
+@using System.Text.Json
 @inject SharedResourceService Localizer
 @{
     ViewData["Title"] = @Localizer.GetString("Drafted_Services");
@@ -9,6 +10,14 @@
 @{
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
+}
+
+@section LocalizationStrings {
+    <script>
+        window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
+            _ALL_Branches = Localizer["All_Branches"],
+        }));
+    </script>
 }
 <!-- daterange picker -->
   <link rel="stylesheet" href="plugins/daterangepicker/daterangepicker.css">

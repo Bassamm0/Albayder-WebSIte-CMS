@@ -87,9 +87,9 @@ function fetchMaterialDetails(APIURL, jtoken, materialId) {
         .then(res => res.json())
         .then(data => {
             const html = `
-                <li class="list-group-item"><span class='ViewDetailsTit'>Name:</span> ${data.materialName}</li>
-                <li class="list-group-item"><span class='ViewDetailsTit'>Price:</span> ${data.price}</li>
-                <li class="list-group-item"><span class='ViewDetailsTit'>Description:</span> ${data.description}</li>
+                <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Name}:</span> ${data.materialName}</li>
+                <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Price}:</span> ${data.price}</li>
+                <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Description}:</span> ${data.description}</li>
             `;
             $('#materialDetails').html(html);
         })

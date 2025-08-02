@@ -6,6 +6,7 @@ export const ROLES = {
 };
 
 export const CHART_COLORS = {
+    PLANNED: 'rgba(6, 246, 230, 0.7)',
     PREVENTIVE: 'rgba(76, 203, 133, 0.7)',
     CORRECTIVE_AMC: 'rgba(138, 19, 250, 0.7)',
     CORRECTIVE_NON_AMC: 'rgba(255, 127, 0, 0.7)',

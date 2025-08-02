@@ -5,6 +5,7 @@
 @using AlbayaderWeb.Resources
 @using AlbayaderWeb.Services
 @using System.Globalization
+@using System.Text.Json
 @inject SharedResourceService Localizer
 @{
   ViewData["Title"] = @Localizer.GetString("Calendar");
@@ -13,7 +14,23 @@
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
 }
+@section LocalizationStrings {
+    <script>
+        window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
+            _Technician = Localizer["Technician"],
+            _Branch = Localizer["Branch"],
+            _Title = Localizer["Title"],
+            _Start_Date = Localizer["Start_Date"],
+            _End_Date = Localizer["End_Date"],
+            _Type = Localizer["Type"],
+            _Description = Localizer["Description"],
+            _URL = Localizer["URL"],
 
+
+
+        }));
+    </script>
+}
 <!-- fullCalendar -->
 <link rel="stylesheet" href="../plugins/fullcalendar/main.css">
 <div class="content-wrapper">
@@ -90,7 +107,7 @@
       </div>
 
       <div class="modal-footer justify-content-between">
-        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">@Localizer.GetString("Close")</button>
       </div>
 
 

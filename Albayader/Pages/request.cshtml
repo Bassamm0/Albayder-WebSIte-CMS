@@ -5,7 +5,7 @@
 @inject SharedResourceService Localizer
 @{
 
-    ViewData["Title"] = @Localizer.GetString("Submit_a_Request");
+    ViewData["Title"] = @Localizer.GetString("New_Ticket");
 }
 @{
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
@@ -33,7 +33,7 @@
               <li class="breadcrumb-item"></li>
                             <li class="breadcrumb-item"><a href="Dashboard">@Localizer.GetString("Dashboard")</a></li>
                             <li class="breadcrumb-item "><a href="tickets">@Localizer.GetString("Tickets")</a></li>
-                            <li class="breadcrumb-item active" id="currentLable">@Localizer.GetString("Submit_A_Ticket")</li>
+                            <li class="breadcrumb-item active" id="currentLable">@Localizer.GetString("New_Ticket")</li>
                         </ol>
                     </nav>
                 </div>

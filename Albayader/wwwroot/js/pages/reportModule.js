@@ -97,20 +97,20 @@ document.addEventListener('DOMContentLoaded', () => {
                     data: null,
                     render: (data) => {
                         const viewData = data.serviceTypeId === 1 
-                            ? `<a target="_blank" class="dropdown-item" href="PreventiveViewaws?ServiceId=${data.serviceId}">View Details</a>`
-                            : `<a target="_blank" class="dropdown-item" href="correctiveViewawsnew?ServiceId=${data.serviceId}">View Details</a>`;
+                            ? `<a target="_blank" class="dropdown-item" href="PreventiveViewaws?ServiceId=${data.serviceId}">${window.i18n?._View_Details}</a>`
+                            : `<a target="_blank" class="dropdown-item" href="correctiveViewawsnew?ServiceId=${data.serviceId}">${window.i18n?._View_Details}</a>`;
                         
                         let editData = '';
                         if (arole === "Administrator") {
                             editData = `
                                 <li class="changeDatecss" serviceid="${data.serviceId}">
-                                    <a class="dropdown-item" href="#" data-toggle="modal" data-target="#modal-ChangeDate">Change Date</a>
+                                    <a class="dropdown-item" href="#" data-toggle="modal" data-target="#modal-ChangeDate">${window.i18n?._Change_Date}</a>
                                 </li>
                                 <li class="editDatecss" serviceid="${data.serviceId}">
-                                    <a target="_blank" class="dropdown-item" href="${data.serviceTypeId === 1 ? 'preventiveaws' : 'correctivenew'}?ServiceId=${data.serviceId}&sMode=Edit">Edit</a>
+                                    <a target="_blank" class="dropdown-item" href="${data.serviceTypeId === 1 ? 'preventiveaws' : 'correctivenew'}?ServiceId=${data.serviceId}&sMode=Edit">${window.i18n?._Edit}</a>
                                 </li>
                                 <li class="changeBranchcss" serviceid="${data.serviceId}" companyId="${data.companyId}">
-                                    <a class="dropdown-item" href="#" data-toggle="modal" data-target="#modal-updateBranch">Change Branch</a>
+                                    <a class="dropdown-item" href="#" data-toggle="modal" data-target="#modal-updateBranch">${window.i18n?._Change_Branch}</a>
                                 </li>`;
                         }
 
@@ -118,19 +118,19 @@ document.addEventListener('DOMContentLoaded', () => {
                             <td>
                                 <div class="dropdown">
                                     <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                                        Action
+                                        ${window.i18n?._Action}
                                     </button>
                                     <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
                                         <li class="adddCommentlnk" serviceid="${data.serviceId}">
-                                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#modal-Add">Add Comment</a>
+                                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#modal-Add">${window.i18n?._Add_Comment}</a>
                                         </li>
                                         <li class="viewComment" serviceid="${data.serviceId}">
-                                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#modal-view">View Comments</a>
+                                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#modal-view">${window.i18n?._View_Comment}</a>
                                         </li>
                                         <li>${viewData}</li>
                                         ${editData}
                                         <li class="deleteBtn" serviceid="${data.serviceId}">
-                                            <a class="dropdown-item text-danger" href="#" data-toggle="modal" data-target="#modal-delete">Delete</a>
+                                            <a class="dropdown-item text-danger" href="#" data-toggle="modal" data-target="#modal-delete">${window.i18n?._Delete}</a>
                                         </li>
                                     </ul>
                                 </div>
@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             const branches = typeof response === 'string' ? JSON.parse(response) : response;
-            branchSelect.append('<option value="">All Branch</option>');
+            branchSelect.append(`<option value="">${window.i18n?._ALL_Branches}</option>`);
             
             branches.forEach(branch => {
                 populate(branch.branchName, branch.branchName, '#ddBranch');
@@ -194,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             const branches = typeof response === 'string' ? JSON.parse(response) : response;
-            branchSelect.append('<option value="">Select Branch...</option>');
+            branchSelect.append(`<option value="">${window.i18n?._Select_Branch}</option>`);
             
             branches.forEach(branch => {
                 populate(branch.branchName, branch.branchId, '#ddchangeBranch');

@@ -2,6 +2,7 @@
 @model AlbayaderWeb.Pages.ticketsModel
 @using AlbayaderWeb.Services
 @using System.Globalization
+@using System.Text.Json
 @inject SharedResourceService Localizer
 @{
     ViewData["Title"] = @Localizer.GetString("Tickets");
@@ -10,6 +11,25 @@
 @{
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
+}
+
+
+@section LocalizationStrings {
+    <script>
+        window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
+            _ALL_Branches = Localizer["All_Branches"],
+            _Action = Localizer["Action"],
+            _View_Details = Localizer["View_Details"],
+            _View = Localizer["View"],
+            _Change_Date = Localizer["Change_Date"],
+            _Change_Branch = Localizer["Change_Branch"],
+            _Publish_Service = Localizer["Publish_Service"],
+            _Edit = Localizer["Edit"],
+            _Select_Branch = Localizer["Select_Branch"],
+            _Select_Technician = Localizer["Select_Technician"],
+    
+        }));
+    </script>
 }
 <!-- daterange picker -->
 <link rel="stylesheet" href="plugins/daterangepicker/daterangepicker.css">
@@ -186,7 +206,7 @@
                                                                 <td>@item.CompanyName</td>
                                                                  }
                                                                 <td>@item.BranchName</td>
-                                                                <td>@item.severityName</td>
+                                                                <td>@Localizer.GetString(@item.severityName)</td>
                                                                 <td>@item.creationDate</td>
                                                                 <td>
                                                                 @if(!String.IsNullOrEmpty(@item.onBehafName.Trim()))
@@ -390,7 +410,7 @@
                             <form method="post" id="assignForm" enctype="multipart/form-data">
                             <label for="exampleInputEmail1">@Localizer.GetString("The_ticket_will_be_assgin_to")</label>
                             <select name="ddAssgin" id="ddAssgin" class="form-control select2" style="width: 100%;">
-                                <option value="">@Localizer.GetString("Please Select User")</option>
+                                <option value="">@Localizer.GetString("Please_Select_User")</option>
                                     @if (Model.ViewUser!=null){
                                         @foreach (var user in @Model.ViewUser)
                                         {
@@ -454,7 +474,7 @@
                                 <div class="form-group">
                                 <label>@Localizer.GetString("Site_Vist_Type")</label>
                                 <select name="ddVistType" id="ddVistType" class="form-control select2" style="width: 100%;">
-                                    <option value="">@Localizer.GetString("Select_the_vist_type")</option>
+                                    <option value="">@Localizer.GetString("Select_the_visit_type")</option>
                                     <option value="1">@Localizer.GetString("Planned")</option>
                                     <option value="2">@Localizer.GetString("Warranty")</option>
                                     <option value="3">@Localizer.GetString("Repairing")</option>
@@ -487,7 +507,7 @@
 
                 <div class="modal-footer justify-content-between">
                     <button type="button" class="btn btn-default" data-dismiss="modal" id="createserviceClose">@Localizer.GetString("Close")</button>
-                    <button type="button" class="btn btn-info" id="docreateaservice">@Localizer.GetString("create_a_service")</button>
+                    <button type="button" class="btn btn-info" id="docreateaservice">@Localizer.GetString("Create_a_Service")</button>
                     <input type="hidden" id="createServiceId" name="createServiceId" />
                 </div>
 

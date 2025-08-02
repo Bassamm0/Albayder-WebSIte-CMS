@@ -48,6 +48,7 @@ namespace Entity
         public string monthName { get; set; }
         public int value { get; set; }
          public string VistTypeName { get; set; }
+         public string VistTypeNameAr { get; set; }
 
     }
     public class ServicePerBranchVisit
@@ -57,6 +58,7 @@ namespace Entity
         public int value { get; set; }
         public int branchId { get; set; }
          public string VistTypeName { get; set; }
+         public string VistTypeNameAr { get; set; }
 
     }
 }

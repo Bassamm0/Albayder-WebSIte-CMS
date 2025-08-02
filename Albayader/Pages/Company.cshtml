@@ -5,10 +5,11 @@
 @using AlbayaderWeb.Resources
 @using AlbayaderWeb.Services
 @using System.Globalization
+@using System.Text.Json
 @inject SharedResourceService Localizer
 @{
 
-  ViewData["Title"] = "Companies";
+  ViewData["Title"] = @Localizer.GetString("Companies");
 }
 
 @{
@@ -16,6 +17,24 @@
   var dir = isRTL ? "rtl" : "ltr";
 }
 
+
+@section LocalizationStrings {
+    <script>
+        window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
+            _Name = Localizer["Name"],
+            _Country = Localizer["Country"],
+            _Tel = Localizer["Tel"],
+            _Fax = Localizer["Fax"],
+            _City = Localizer["City"],
+            _Street = Localizer["Street"],
+            _Street_No = Localizer["Street_No"],
+            _Latitude = Localizer["Latitude"],
+            _Longitude = Localizer["Longitude"],
+           
+
+        }));
+    </script>
+}
 <div class="content-wrapper">
   <section class="content-header">
     <div class="container-fluid">
@@ -227,5 +246,5 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
   integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
 
-  
+  <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script type="module" src="~/js/pages/companyModule.js?dt=@DateTime.Now.ToString("yyyyMMddhhmmss")"></script>

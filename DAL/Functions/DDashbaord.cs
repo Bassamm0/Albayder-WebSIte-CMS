@@ -901,13 +901,13 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append("SELECT COUNT(*) as ServiceCount,SV.VistTypeName,( ");
+                    sQuery.Append("SELECT COUNT(*) as ServiceCount,SV.VistTypeName,SV.VistTypeNameAr,( ");
                     sQuery.Append(" Select Convert(char(3),DateName( month , DateAdd( month , MONTH(SR.CompletionDate) , 0 ) - 1 ), 0) )as Mon ");
                     sQuery.Append(" FROM services SR  ");
                     sQuery.Append(" inner join Branchs BR on BR.branchId=SR.BranchId  ");
                     sQuery.Append(" inner join SiteVistType SV on SV.SiteVistTypeId=SR.SiteVistTypeId  ");
                     sQuery.AppendFormat(" WHERE YEAR(SR.CompletionDate) = '{0}' and SR.StatusId=5 and SR.ServiceTypeId =2 and SR.EndDate is null ", year);               
-                    sQuery.Append(" GROUP BY  MONTH(SR.CompletionDate), SV.VistTypeName ");
+                    sQuery.Append(" GROUP BY  MONTH(SR.CompletionDate), SV.VistTypeName,SV.VistTypeNameAr ");
                     sQuery.Append(" Order by MONTH(SR.CompletionDate) ");
 
                     command.CommandText = sQuery.ToString();
@@ -921,6 +921,7 @@ namespace DAL.Functions
                             if (dataReader["ServiceCount"] != DBNull.Value) { oServicePerMonth.value = (int)dataReader["ServiceCount"]; }
                             if (dataReader["Mon"] != DBNull.Value) { oServicePerMonth.monthName = (string)dataReader["Mon"]; }
                              if (dataReader["VistTypeName"] != DBNull.Value) { oServicePerMonth.VistTypeName = (string)dataReader["VistTypeName"]; }
+                             if (dataReader["VistTypeNameAr"] != DBNull.Value) { oServicePerMonth.VistTypeNameAr = (string)dataReader["VistTypeNameAr"]; }
  
                             lServicePerMonth.Add(oServicePerMonth);
                         }
@@ -949,13 +950,13 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append("SELECT COUNT(*) as ServiceCount,SV.VistTypeName,( ");
+                    sQuery.Append("SELECT COUNT(*) as ServiceCount,SV.VistTypeName,SV.VistTypeNameAr,( ");
                     sQuery.Append(" Select Convert(char(3),DateName( month , DateAdd( month , MONTH(SR.CompletionDate) , 0 ) - 1 ), 0) )as Mon ");
                     sQuery.Append(" FROM services SR  ");
                     sQuery.Append(" inner join Branchs BR on BR.branchId=SR.BranchId  ");
                     sQuery.Append(" inner join SiteVistType SV on SV.SiteVistTypeId=SR.SiteVistTypeId  ");
                     sQuery.AppendFormat(" WHERE YEAR(SR.CompletionDate) = '{0}' and SR.StatusId=5 and SR.ServiceTypeId =2 and SR.EndDate is null and  BR.compnayId={1} ", year,companyId);
-                    sQuery.Append(" GROUP BY  MONTH(SR.CompletionDate), SV.VistTypeName ");
+                    sQuery.Append(" GROUP BY  MONTH(SR.CompletionDate), SV.VistTypeName,SV.VistTypeNameAr ");
                     sQuery.Append(" Order by MONTH(SR.CompletionDate) ");
 
                     command.CommandText = sQuery.ToString();
@@ -969,6 +970,7 @@ namespace DAL.Functions
                             if (dataReader["ServiceCount"] != DBNull.Value) { oServicePerMonth.value = (int)dataReader["ServiceCount"]; }
                             if (dataReader["Mon"] != DBNull.Value) { oServicePerMonth.monthName = (string)dataReader["Mon"]; }
                             if (dataReader["VistTypeName"] != DBNull.Value) { oServicePerMonth.VistTypeName = (string)dataReader["VistTypeName"]; }
+                            if (dataReader["VistTypeNameAr"] != DBNull.Value) { oServicePerMonth.VistTypeNameAr = (string)dataReader["VistTypeNameAr"]; }
 
                             lServicePerMonth.Add(oServicePerMonth);
                         }
@@ -996,13 +998,13 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append("SELECT COUNT(*) as ServiceCount,SV.VistTypeName,( ");
+                    sQuery.Append("SELECT COUNT(*) as ServiceCount,SV.VistTypeName,SV.VistTypeNameAr,( ");
                     sQuery.Append(" Select Convert(char(3),DateName( month , DateAdd( month , MONTH(SR.CompletionDate) , 0 ) - 1 ), 0) )as Mon ");
                     sQuery.Append(" FROM services SR  ");
                     sQuery.Append(" inner join Branchs BR on BR.branchId=SR.BranchId  ");
                     sQuery.Append(" inner join SiteVistType SV on SV.SiteVistTypeId=SR.SiteVistTypeId  ");
                     sQuery.AppendFormat(" WHERE YEAR(SR.CompletionDate) = '{0}' and SR.StatusId=5 and SR.ServiceTypeId =2 and SR.EndDate is null and  BR.branchId={1} ", year, BranchId);
-                    sQuery.Append(" GROUP BY  MONTH(SR.CompletionDate), SV.VistTypeName ");
+                    sQuery.Append(" GROUP BY  MONTH(SR.CompletionDate), SV.VistTypeName,SV.VistTypeNameAr ");
                     sQuery.Append(" Order by MONTH(SR.CompletionDate) ");
 
                     command.CommandText = sQuery.ToString();
@@ -1016,6 +1018,7 @@ namespace DAL.Functions
                             if (dataReader["ServiceCount"] != DBNull.Value) { oServicePerMonth.value = (int)dataReader["ServiceCount"]; }
                             if (dataReader["Mon"] != DBNull.Value) { oServicePerMonth.monthName = (string)dataReader["Mon"]; }
                             if (dataReader["VistTypeName"] != DBNull.Value) { oServicePerMonth.VistTypeName = (string)dataReader["VistTypeName"]; }
+                            if (dataReader["VistTypeNameAr"] != DBNull.Value) { oServicePerMonth.VistTypeNameAr = (string)dataReader["VistTypeNameAr"]; }
 
                             lServicePerMonth.Add(oServicePerMonth);
                         }
@@ -1043,12 +1046,12 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append(" SELECT COUNT(serviceId)AS ServiceCount,BR.BranchName,BR.branchId,SV.VistTypeName ");
+                    sQuery.Append(" SELECT COUNT(serviceId)AS ServiceCount,BR.BranchName,BR.branchId,SV.VistTypeName,SV.VistTypeNameAr ");
                     sQuery.Append(" FROM services SR  ");
                     sQuery.Append(" inner join Branchs BR on BR.branchId=SR.BranchId  ");
                     sQuery.Append(" inner join SiteVistType SV on SV.SiteVistTypeId=SR.SiteVistTypeId  ");
                     sQuery.AppendFormat("  where SR.ServiceTypeId =2 and SR.EndDate is null and SR.StatusId=5 and YEAR(SR.CompletionDate) = '{0}' ",year); 
-                    sQuery.Append(" Group by SV.VistTypeName,BR.BranchName,BR.branchId ");
+                    sQuery.Append(" Group by SV.VistTypeName,BR.BranchName,SV.VistTypeNameAr,BR.branchId ");
  
                     command.CommandText = sQuery.ToString();
                     DbDataReader dataReader = command.ExecuteReader();
@@ -1062,6 +1065,7 @@ namespace DAL.Functions
                              if (dataReader["BranchName"] != DBNull.Value) { oServicePerMonth.BranchName = (string)dataReader["BranchName"]; }
                             if (dataReader["VistTypeName"] != DBNull.Value) { oServicePerMonth.VistTypeName = (string)dataReader["VistTypeName"]; }
                             if (dataReader["branchId"] != DBNull.Value) { oServicePerMonth.branchId = (int)dataReader["branchId"]; }
+                             if (dataReader["VistTypeNameAr"] != DBNull.Value) { oServicePerMonth.VistTypeNameAr = (string)dataReader["VistTypeNameAr"]; }
 
                             lServicePerMonth.Add(oServicePerMonth);
                         }
@@ -1090,12 +1094,12 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append(" SELECT COUNT(serviceId)AS ServiceCount,BR.BranchName,BR.branchId,SV.VistTypeName ");
+                    sQuery.Append(" SELECT COUNT(serviceId)AS ServiceCount,BR.BranchName,BR.branchId,SV.VistTypeName,SV.VistTypeNameAr ");
                     sQuery.Append(" FROM services SR  ");
                     sQuery.Append(" inner join Branchs BR on BR.branchId=SR.BranchId  ");
                     sQuery.Append(" inner join SiteVistType SV on SV.SiteVistTypeId=SR.SiteVistTypeId  ");
                     sQuery.AppendFormat("  where SR.ServiceTypeId =2 and SR.EndDate is null and SR.StatusId=5 and BR.compnayId={0}  and YEAR(SR.CompletionDate) = '{1}' ", companyId,year);
-                    sQuery.Append(" Group by SV.VistTypeName,BR.BranchName,BR.branchId ");
+                    sQuery.Append(" Group by SV.VistTypeName,BR.BranchName,SV.VistTypeNameAr,BR.branchId ");
 
                     command.CommandText = sQuery.ToString();
                     DbDataReader dataReader = command.ExecuteReader();
@@ -1109,6 +1113,7 @@ namespace DAL.Functions
                             if (dataReader["BranchName"] != DBNull.Value) { oServicePerMonth.BranchName = (string)dataReader["BranchName"]; }
                             if (dataReader["VistTypeName"] != DBNull.Value) { oServicePerMonth.VistTypeName = (string)dataReader["VistTypeName"]; }
                             if (dataReader["branchId"] != DBNull.Value) { oServicePerMonth.branchId = (int)dataReader["branchId"]; }
+                            if (dataReader["VistTypeNameAr"] != DBNull.Value) { oServicePerMonth.VistTypeNameAr = (string)dataReader["VistTypeNameAr"]; }
 
                             lServicePerMonth.Add(oServicePerMonth);
                         }
@@ -1136,12 +1141,12 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append(" SELECT COUNT(serviceId)AS ServiceCount,BR.BranchName,BR.branchId,SV.VistTypeName ");
+                    sQuery.Append(" SELECT COUNT(serviceId)AS ServiceCount,BR.BranchName,BR.branchId,SV.VistTypeName,SV.VistTypeNameAr ");
                     sQuery.Append(" FROM services SR  ");
                     sQuery.Append(" inner join Branchs BR on BR.branchId=SR.BranchId  ");
                     sQuery.Append(" inner join SiteVistType SV on SV.SiteVistTypeId=SR.SiteVistTypeId  ");
                     sQuery.AppendFormat("  where SR.ServiceTypeId =2 and SR.EndDate is null and SR.StatusId=5 and BR.BranchId={0}  and YEAR(SR.CompletionDate) = '{1}' ", branchId, year);
-                    sQuery.Append(" Group by SV.VistTypeName,BR.BranchName,BR.branchId ");
+                    sQuery.Append(" Group by SV.VistTypeName,SV.VistTypeNameAr,BR.BranchName,BR.branchId ");
 
                     command.CommandText = sQuery.ToString();
                     DbDataReader dataReader = command.ExecuteReader();
@@ -1155,6 +1160,7 @@ namespace DAL.Functions
                             if (dataReader["BranchName"] != DBNull.Value) { oServicePerMonth.BranchName = (string)dataReader["BranchName"]; }
                             if (dataReader["VistTypeName"] != DBNull.Value) { oServicePerMonth.VistTypeName = (string)dataReader["VistTypeName"]; }
                             if (dataReader["branchId"] != DBNull.Value) { oServicePerMonth.branchId = (int)dataReader["branchId"]; }
+                            if (dataReader["VistTypeNameAr"] != DBNull.Value) { oServicePerMonth.VistTypeNameAr = (string)dataReader["VistTypeNameAr"]; }
 
                             lServicePerMonth.Add(oServicePerMonth);
                         }

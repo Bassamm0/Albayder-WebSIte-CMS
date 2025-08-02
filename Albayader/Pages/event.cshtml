@@ -2,6 +2,7 @@
 @model AlbayaderWeb.Pages.eventModel
 @using AlbayaderWeb.Services
 @using System.Globalization
+@using System.Text.Json
 @inject SharedResourceService Localizer
 @{
     ViewData["Title"] = @Localizer.GetString("Events");
@@ -9,6 +10,24 @@
 @{
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
+}
+
+@section LocalizationStrings {
+    <script>
+        window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
+            _Technician = Localizer["Technician"],
+            _Branch = Localizer["Branch"],
+            _Title = Localizer["Title"],
+            _Start_Date = Localizer["Start_Date"],
+            _End_Date = Localizer["End_Date"],
+            _Type = Localizer["Type"],
+            _Description = Localizer["Description"],
+            _URL = Localizer["URL"],
+
+
+
+        }));
+    </script>
 }
 <!-- daterange picker -->
   <link rel="stylesheet" href="plugins/daterangepicker/daterangepicker.css">
@@ -105,7 +124,7 @@
 
                                                                     <div class="dropdown">
                                                                       <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                                                                        Action
+                                                                        @Localizer.GetString("Action")
                                                                       </button>
                                                                       <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
                                   
@@ -205,7 +224,7 @@
             </div>
             <form method="post" id="deleteForm" enctype="multipart/form-data">
               <div class="modal-footer justify-content-between">
-              <button type="button" id="delClose" class="btn btn-default" data-dismiss="modal">@Localizer.GetString("Close<")/button>
+              <button type="button" id="delClose" class="btn btn-default" data-dismiss="modal">@Localizer.GetString("Close")</button>
               <button type="button" class="btn btn-danger" asp-page-handler="DeleteEvent" asp-route-id="" id="DeleteEvent">@Localizer.GetString("Delete")</button>
               <input type="hidden" id="deletedEventId" />
             </div>

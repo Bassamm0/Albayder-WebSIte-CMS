@@ -2,6 +2,7 @@
 @model AlbayaderWeb.Pages.materialsModel
 @using AlbayaderWeb.Services
 @using System.Globalization
+@using System.Text.Json
 @inject SharedResourceService Localizer
 @{
     ViewData["Title"] =  @Localizer.GetString("Materials");
@@ -10,6 +11,25 @@
 @{
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
+}
+@section LocalizationStrings {
+    <script>
+        window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
+            _ALL_Branches = Localizer["All_Branches"],
+            _Action = Localizer["Action"],
+            _View_Details = Localizer["View_Details"],
+            _View = Localizer["View"],
+            _Change_Date = Localizer["Change_Date"],
+            _Change_Branch = Localizer["Change_Branch"],
+            _Publish_Service = Localizer["Publish_Service"],
+            _Edit = Localizer["Edit"],
+            _Delete = Localizer["Delete"],
+            _Name = Localizer["Name"],
+            _Price = Localizer["Price"],
+            _Description = Localizer["Description"],
+
+        }));
+    </script>
 }
 <!-- daterange picker -->
   <link rel="stylesheet" href="plugins/daterangepicker/daterangepicker.css">
@@ -101,7 +121,7 @@
 
                                                                     <div class="dropdown">
                                                                       <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                                                                        Action
+                                                                        @Localizer.GetString("Action")
                                                                       </button>
                                                                       <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
                                   

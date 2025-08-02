@@ -44,17 +44,17 @@ $(document).ready(function () {
                 const dateObject = moment(data.birthday, 'yyyy-mm-D').format('yyyy-mm-DD');
                 const html = `
                     <li class="list-group-item"><img class="logoView" src="uploads/${data.pictureFileName}" /></li>
-                    <li class="list-group-item"><span class='ViewDetailsTit'>First Name:</span> ${data.firstName}</li>
-                    <li class="list-group-item"><span class='ViewDetailsTit'>Last Name:</span> ${data.lastname}</li>
-                    <li class="list-group-item"><span class='ViewDetailsTit'>Email:</span> ${data.email}</li>
-                    <li class="list-group-item"><span class='ViewDetailsTit'>Mobile:</span> ${data.mobile}</li>
-                    <li class="list-group-item"><span class='ViewDetailsTit'>Tel:</span> ${data.telephone}</li>
-                    <li class="list-group-item"><span class='ViewDetailsTit'>Company:</span> ${data.companyName}</li>
-                    <li class="list-group-item"><span class='ViewDetailsTit'>Branch:</span> ${data.branchName}</li>
-                    <li class="list-group-item"><span class='ViewDetailsTit'>Country:</span> ${data.residentContry}</li>
-                    <li class="list-group-item"><span class='ViewDetailsTit'>Nationality:</span> ${data.nationalityName}</li>
-                    <li class="list-group-item"><span class='ViewDetailsTit'>City:</span> ${data.city}</li>
-                    <li class="list-group-item"><span class='ViewDetailsTit'>Birthday:</span> ${dateObject}</li>
+                    <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._First_Name}</span> ${data.firstName}</li>
+                    <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Last_Name}:</span> ${data.lastname}</li>
+                    <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Email}:</span> ${data.email}</li>
+                    <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Mobile}:</span> ${data.mobile}</li>
+                    <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Tel}:</span> ${data.telephone}</li>
+                    <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Company}:</span> ${data.companyName}</li>
+                    <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Branch}:</span> ${data.branchName}</li>
+                    <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Country}:</span> ${data.residentContry}</li>
+                    <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Nationality}:</span> ${data.nationalityName}</li>
+                    <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._City}:</span> ${data.city}</li>
+                    <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Birthday}:</span> ${dateObject}</li>
                 `;
                 $('#UserDetails').html(html);
             })

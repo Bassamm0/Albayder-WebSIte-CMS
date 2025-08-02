@@ -248,45 +248,80 @@ function getBranchValues(branches, data) {
     });
 }
 
+
 function getServiceTypeValues(periods, data, type) {
+    if(window.currentCulture === 'ar') {
+    return periods.map(period => {
+        const found = data?.find(item =>
+            item.monthName === period && item.vistTypeNameAr === type
+        );
+        return found?.value || 0;
+    });
+    }else {
     return periods.map(period => {
         const found = data?.find(item =>
             item.monthName === period && item.vistTypeName === type
         );
         return found?.value || 0;
     });
+    }
+
+    
 }
 
 function getServiceTypeValuesForBranches(branches, data, type) {
+   
+    if(window.currentCulture === 'ar') {
+    return branches.map(branch => {
+        const found = data?.find(item =>
+            item.branchName === branch && item.vistTypeNameAr === type
+        );
+        return found?.value || 0;
+    });
+    }else {
     return branches.map(branch => {
         const found = data?.find(item =>
             item.branchName === branch && item.vistTypeName === type
         );
         return found?.value || 0;
     });
+    }
+   
 }
 
 function getServiceTypeColor(type, opacity) {
+    console.log('getServiceTypeColor', type, opacity);
     const colors = {
+        "Planned": CHART_COLORS.PLANNED,
         "Warranty": CHART_COLORS.WARRANTY,
         "Repairing": CHART_COLORS.REPAIRING,
         "Commissioning and Startup": CHART_COLORS.COMMISSIONING,
         "Installation": CHART_COLORS.INSTALLATION,
         "Site Inspection": CHART_COLORS.INSPECTION,
         "Emergency": CHART_COLORS.EMERGENCY,
-        "Breakdown Emergency": CHART_COLORS.BREAKDOWN
+        "Breakdown Emergency": CHART_COLORS.BREAKDOWN,
+        "مخطط": CHART_COLORS.PLANNED,
+        "ضمان": CHART_COLORS.WARRANTY,
+        "إصلاح": CHART_COLORS.REPAIRING,
+        "التشغيل والبدء": CHART_COLORS.COMMISSIONING,
+        "تركيب": CHART_COLORS.INSTALLATION,
+        "تفتيش الموقع": CHART_COLORS.INSPECTION,
+        "طارئ": CHART_COLORS.EMERGENCY,
+        "طوارئ أعطال": CHART_COLORS.BREAKDOWN
+
     };
     return colors[type].replace('0.7', opacity);
 }
 
 function getServiceTypes() {
     return [
-        "Warranty",
-        "Repairing",
-        "Commissioning and Startup",
-        "Installation",
-        "Site Inspection",
-        "Emergency",
-        "Breakdown Emergency"
+        window.i18n?._Planned,
+        window.i18n?._Warranty,
+        window.i18n?._Repairing,
+        window.i18n?._Commissioning_and_Startup,
+        window.i18n?._Installation,
+        window.i18n?._Site_Inspection,
+        window.i18n?._Emergency,
+        window.i18n?._Breakdown_Emergency
     ];
 }

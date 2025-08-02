@@ -2,6 +2,7 @@
 @model AlbayaderWeb.Pages.quoteModel
 @using AlbayaderWeb.Services
 @using System.Globalization
+@using System.Text.Json
 @inject SharedResourceService Localizer
 @{
     ViewData["Title"]=@Localizer.GetString("Quotes");
@@ -10,6 +11,18 @@
 @{
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
+}
+@section LocalizationStrings {
+    <script>
+        window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
+            _ALL_Branches = Localizer["All_Branches"],
+            _Action = Localizer["Action"],
+            _View_PDF = Localizer["View_PDF"],
+            _View = Localizer["View"],
+            _Edit = Localizer["Edit"],
+            _Delete = Localizer["Delete"],
+        }));
+    </script>
 }
 <!-- daterange picker -->
   <link rel="stylesheet" href="plugins/daterangepicker/daterangepicker.css">

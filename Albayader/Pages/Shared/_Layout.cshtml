@@ -33,6 +33,9 @@
         ? "css/adminlte.ar.css"
         : "css/adminlte.css";
     }
+<script>
+    window.currentCulture = '@System.Globalization.CultureInfo.CurrentUICulture.Name';
+</script>
 
     <link href=@bootstrapCss rel="stylesheet" crossorigin="anonymous" />
 
@@ -442,7 +445,7 @@
                                         <li class="nav-item">
                                             <a href="Partner" class="nav-link" id="supplier">
                                                 <i class="fa-solid fa-handshake"></i>
-                                                <p>@Localizer.GetString("Partner") </p>
+                                                <p>@Localizer.GetString("Partners") </p>
                                             </a>
                                         </li>
 

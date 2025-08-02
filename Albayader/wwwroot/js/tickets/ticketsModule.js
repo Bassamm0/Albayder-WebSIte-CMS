@@ -311,7 +311,7 @@ document.addEventListener("DOMContentLoaded", () => {
       populateDropdown(
         "#ddBranch",
         data,
-        "Select Branch...",
+        window.i18n?._Select_Branch,
         "branchName",
         "branchId"
       );
@@ -326,7 +326,7 @@ document.addEventListener("DOMContentLoaded", () => {
       populateDropdown(
         "#ddtechnicain",
         data,
-        "Select technician...",
+        window.i18n?._Select_Technician,
         (item) => `${item.firstName} ${item.lastname}`,
         "userId"
       );

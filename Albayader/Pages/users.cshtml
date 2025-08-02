@@ -2,6 +2,7 @@
 @model AlbayaderWeb.Pages.UserModel
 @using AlbayaderWeb.Services
 @using System.Globalization
+@using System.Text.Json
 @inject SharedResourceService Localizer
 @{
     ViewData["Title"] = @Localizer.GetString("Users");
@@ -9,6 +10,26 @@
 @{
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
+}
+
+@section LocalizationStrings {
+    <script>
+        window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
+            _First_Name = Localizer["First_Name"],
+            _Last_Name = Localizer["Last_Name"],
+            _Country = Localizer["Country"],
+            _Email = Localizer["Email"],
+            _Mobile = Localizer["Mobile"],
+            _Tel = Localizer["Tel"],
+            _Company = Localizer["Company"],
+            _Branch = Localizer["Branch"],
+            _Nationality = Localizer["Nationality"],
+            _City = Localizer["City"],
+            _Birthday = Localizer["Birthday"],
+     
+
+        }));
+    </script>
 }
 <div class="content-wrapper">
 

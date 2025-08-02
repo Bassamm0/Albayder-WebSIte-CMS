@@ -2,11 +2,29 @@
 @model AlbayaderWeb.Pages.ReportsModel
 @using AlbayaderWeb.Services
 @using System.Globalization
+@using System.Text.Json
 @inject SharedResourceService Localizer
 @{
     ViewData["Title"] = @Localizer.GetString("Reports");
 }
-
+@section LocalizationStrings {
+    <script>
+        window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
+            _ALL_Branches = Localizer["All_Branches"],
+            _Action = Localizer["Action"],
+            _View_Details = Localizer["View_Details"],
+            _View = Localizer["View"],
+            _Change_Date = Localizer["Change_Date"],
+            _Change_Branch = Localizer["Change_Branch"],
+            _Publish_Service = Localizer["Publish_Service"],
+            _Edit = Localizer["Edit"],
+            _Delete = Localizer["Delete"],
+            _Add_Comment = Localizer["Add_Comment"],
+            _View_Comment = Localizer["View_Comment"],
+            _Select_Branch = Localizer["Select_Branch"],
+        }));
+    </script>
+}
 @{
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
@@ -343,7 +361,7 @@
                             <button type="button" class="btn btn-default" data-dismiss="modal"
                                 id="closedate">@Localizer.GetString("Close")</button>
                             <button type="button" class="btn btn-info" id="chnageDate"
-                                name="chnageDate">@Localizer.GetString("change_Date")</button>
+                                name="chnageDate">@Localizer.GetString("Change_Date")</button>
                             <input type="hidden" id="serviceDateId" name="serviceDateId" />
                         </div>
                     </form>
@@ -391,7 +409,7 @@
                             <button type="button" class="btn btn-default" data-dismiss="modal"
                                 id="closeBranch">@Localizer.GetString("Close")</button>
                             <button type="button" class="btn btn-info" id="chnageBranch"
-                                name="chnageBranch">@Localizer.GetString("change_Branch")</button>
+                                name="chnageBranch">@Localizer.GetString("Change_Branch")</button>
                             <input type="hidden" id="servicebranchId" name="servicebranchId" />
                         </div>
                     </form>

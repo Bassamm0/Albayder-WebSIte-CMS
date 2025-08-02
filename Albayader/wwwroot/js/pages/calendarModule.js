@@ -141,20 +141,20 @@ document.addEventListener('DOMContentLoaded', () => {
         .then(response => response.json())
         .then(data => {
             const techname = (data.eventTypeId == 1 || data.eventTypeId == 2) 
-                ? `<li class="list-group-item"><span class='ViewDetailsTit'>Technician:</span> ${data.technicainName || ""}</li>`
+                ? `<li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Technician}:</span> ${data.technicainName || ""}</li>`
                 : '';
             const branchName = (data.eventTypeId == 1 || data.eventTypeId == 2)
-                ? `<li class="list-group-item"><span class='ViewDetailsTit'>Branch:</span> ${data.branchName}</li>`
+                ? `<li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Branch}:</span> ${data.branchName}</li>`
                 : '';
 
-            html = `<li class="list-group-item"><span class='ViewDetailsTit'>Title:</span> ${data.title}</li>
-                   <li class="list-group-item"><span class='ViewDetailsTit'>Start Date:</span> ${data.eventStartDate}</li>
-                   <li class="list-group-item"><span class='ViewDetailsTit'>End Date:</span> ${data.eventEndDate}</li>
-                   <li class="list-group-item"><span class='ViewDetailsTit'>Type:</span> ${data.eventType}</li>
+            html = `<li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Title}:</span> ${data.title}</li>
+                   <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Start_Date}:</span> ${data.eventStartDate}</li>
+                   <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._End_Date}:</span> ${data.eventEndDate}</li>
+                   <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Type}:</span> ${data.eventType}</li>
                    ${techname}
                    ${branchName}
-                   <li class="list-group-item"><span class='ViewDetailsTit'>Description:</span> ${data.description}</li>
-                   <li class="list-group-item"><span class='ViewDetailsTit'>url:</span><a style="word-break: break-word;" target="_blank" href="${data.url}"> ${data.url}</a></li>`;
+                   <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Description}:</span> ${data.description}</li>
+                   <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._URL}:</span><a style="word-break: break-word;" target="_blank" href="${data.url}"> ${data.url}</a></li>`;
 
             $('#EventDetails').html(html);
         })
