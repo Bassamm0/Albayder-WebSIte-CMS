@@ -1351,4 +1351,7 @@
   <data name="Street_No" xml:space="preserve">
     <value>Street No</value>
   </data>
+  <data name="Save_Draft" xml:space="preserve">
+    <value>Save Draft</value>
+  </data>
 </root>

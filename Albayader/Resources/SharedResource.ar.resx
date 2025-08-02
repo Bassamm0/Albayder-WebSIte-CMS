@@ -1351,4 +1351,7 @@
   <data name="Street_No" xml:space="preserve">
     <value>رقم الشارع</value>
   </data>
+  <data name="Save_Draft" xml:space="preserve">
+    <value>حفظ المسودة</value>
+  </data>
 </root>
