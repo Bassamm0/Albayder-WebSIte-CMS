@@ -1354,4 +1354,49 @@
   <data name="Save_Draft" xml:space="preserve">
     <value>حفظ المسودة</value>
   </data>
+  <data name="Back" xml:space="preserve">
+    <value>العودة</value>
+  </data>
+  <data name="_Select_Materials_Used" xml:space="preserve">
+    <value>اختر المواد المستخدمة</value>
+  </data>
+  <data name="_Select_Materials_Required" xml:space="preserve">
+    <value>حدد المواد المطلوبة</value>
+  </data>
+  <data name="Select_Equipment_Type" xml:space="preserve">
+    <value>حدد نوع المعدات</value>
+  </data>
+  <data name="Please_select_equipment_before_image_upload" xml:space="preserve">
+    <value>الرجاء تحديد المعدات قبل تحميل الصورة</value>
+  </data>
+  <data name="files_has_been_uploaded_successfully" xml:space="preserve">
+    <value>تم تحميل الملفات بنجاح</value>
+  </data>
+  <data name="Image_deleted_successfully" xml:space="preserve">
+    <value>تم حذف الصورة بنجاح</value>
+  </data>
+  <data name="Picture_has_been_uploaded_successfully" xml:space="preserve">
+    <value>تم تحميل الصورة بنجاح</value>
+  </data>
+  <data name="Equipment_deleted_successfully" xml:space="preserve">
+    <value>تم حذف المعدات بنجاح</value>
+  </data>
+  <data name="Please_upload_or_remove_the_selected_picture_before_save" xml:space="preserve">
+    <value>يرجى تحميل الصورة المحددة أو إزالتها قبل الحفظ</value>
+  </data>
+  <data name="Service_saved_successfully_as_Draft" xml:space="preserve">
+    <value>تم حفظ الخدمة بنجاح كمسودة</value>
+  </data>
+  <data name="Service_loaded_successfully" xml:space="preserve">
+    <value>تم تحميل الخدمة بنجاح</value>
+  </data>
+  <data name="Select_Condition" xml:space="preserve">
+    <value>حدد الشرط</value>
+  </data>
+  <data name="Select_AMC_Type" xml:space="preserve">
+    <value>حدد  نوع الصيانة السنوية</value>
+  </data>
+  <data name="_Please_select_the_required_fields" xml:space="preserve">
+    <value>الرجاء تحديد الحقول المطلوبة</value>
+  </data>
 </root>

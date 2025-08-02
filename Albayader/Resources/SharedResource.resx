@@ -1354,4 +1354,49 @@
   <data name="Save_Draft" xml:space="preserve">
     <value>Save Draft</value>
   </data>
+  <data name="Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="_Select_Materials_Used" xml:space="preserve">
+    <value>Select Materials Used</value>
+  </data>
+  <data name="_Select_Materials_Required" xml:space="preserve">
+    <value>Select Materials Required</value>
+  </data>
+  <data name="Select_Equipment_Type" xml:space="preserve">
+    <value>Select Equipment Type</value>
+  </data>
+  <data name="Please_select_equipment_before_image_upload" xml:space="preserve">
+    <value>Please select equipment before image upload</value>
+  </data>
+  <data name="files_has_been_uploaded_successfully" xml:space="preserve">
+    <value>files has been uploaded successfully</value>
+  </data>
+  <data name="Image_deleted_successfully" xml:space="preserve">
+    <value>Image deleted successfull</value>
+  </data>
+  <data name="Picture_has_been_uploaded_successfully" xml:space="preserve">
+    <value>Picture has been uploaded successfully</value>
+  </data>
+  <data name="Equipment_deleted_successfully" xml:space="preserve">
+    <value>Equipment deleted successfully</value>
+  </data>
+  <data name="Please_upload_or_remove_the_selected_picture_before_save" xml:space="preserve">
+    <value>Please upload or remove the selected picture before save</value>
+  </data>
+  <data name="Service_saved_successfully_as_Draft" xml:space="preserve">
+    <value>Service saved successfully as Draft</value>
+  </data>
+  <data name="Service_loaded_successfully" xml:space="preserve">
+    <value>Service loaded successfully</value>
+  </data>
+  <data name="Select_Condition" xml:space="preserve">
+    <value>Select Condition</value>
+  </data>
+  <data name="Select_AMC_Type" xml:space="preserve">
+    <value>Select AMC Type</value>
+  </data>
+  <data name="_Please_select_the_required_fields" xml:space="preserve">
+    <value>Please select the required fields</value>
+  </data>
 </root>
