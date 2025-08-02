@@ -94,8 +94,20 @@ document.addEventListener("DOMContentLoaded", () => {
         { data: "serviceId", name: "serviceId" },
         { data: "createrNameReport", name: "createrNameReport" },
         { data: "branchName", name: "branchName" },
-        { data: "serviceTypeName", name: "serviceTypeName" },
-        { data: "vistTypeName", name: "vistTypeName" },
+       {
+            data: (row) =>
+              window.currentCulture === "ar"
+                ? row.serviceTypeNameAr
+                : row.serviceTypeName,
+            name: "serviceTypeName",
+          },
+          {
+            data: (row) =>
+              window.currentCulture === "ar"
+                ? row.vistTypeNameAr
+                : row.vistTypeName,
+            name: "vistTypeName",
+          },
         {
           data: "completionDate",
           render: (data) => {
@@ -202,7 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const branches =
         typeof response === "string" ? JSON.parse(response) : response;
-      branchSelect.append('<option value="">All Branch</option>');
+      branchSelect.append(`<option value="">${window.i18n?._ALL_Branches}</option>`);
 
       branches.forEach((branch) => {
         populate(branch.branchName, branch.branchName, "#ddBranch");
@@ -235,7 +247,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const branches =
         typeof response === "string" ? JSON.parse(response) : response;
-      branchSelect.append('<option value="">Select Branch...</option>');
+      branchSelect.append(`<option value="">${window.i18n?._Select_Branch}</option>`);
 
       branches.forEach((branch) => {
         populate(branch.branchName, branch.branchId, "#ddchangeBranch");

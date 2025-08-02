@@ -17,10 +17,10 @@ namespace Entity
         public DateTime CreatedDate { get; set; }
         public string? CompletionDate { get; set; }
 
-        public string ?Remark { get; set; }
-        public string ?recomendation { get; set; }
-        public string ?serviceRender { get; set; }
-        public string ?rootOfCause { get; set; }
+        public string? Remark { get; set; }
+        public string? recomendation { get; set; }
+        public string? serviceRender { get; set; }
+        public string? rootOfCause { get; set; }
         public int StatusAfterId { get; set; }
 
         public string? SupervisourName { get; set; }
@@ -38,11 +38,15 @@ namespace Entity
         [NotMapped]
         public string? StatusAfterName { get; set; }
         [NotMapped]
+        public string? StatusAfterNameAr { get; set; }
+        [NotMapped]
         public string? TechnicianName { get; set; }
         [NotMapped]
         public string? PictureFileName { get; set; }
         [NotMapped]
         public string? ServiceTypeName { get; set; }
+        [NotMapped]
+        public string? ServiceTypeNameAr { get; set; }
         [NotMapped]
         public string? BranchName { get; set; }
         [NotMapped]
@@ -52,11 +56,13 @@ namespace Entity
         [NotMapped]
         public int? CompanyId { get; set; }
         [NotMapped]
-       public List<EServiceDetails>? ServiceDetails { get; set; }
+        public List<EServiceDetails>? ServiceDetails { get; set; }
         [NotMapped]
         public List<ECorrectiveServiceDetails>? CorrectiveServiceDetails { get; set; }
         [NotMapped]
         public string? VistTypeName { get; set; }
+         [NotMapped]
+        public string? VistTypeNameAr { get; set; }
   
 
     }

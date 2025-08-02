@@ -17,6 +17,7 @@
     <script>
         window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
             _ALL_Branches = Localizer["All_Branches"],
+            _Select_Branch = Localizer["Select_Branch"],
             _Action = Localizer["Action"],
             _View_Details = Localizer["View_Details"],
             _View = Localizer["View"],
@@ -25,6 +26,7 @@
             _Publish_Service = Localizer["Publish_Service"],
             _Edit = Localizer["Edit"],
             _Delete = Localizer["Delete"],
+            
         }));
     </script>
 }
@@ -220,7 +222,7 @@
                     <form method="post" id="deleteForm" enctype="multipart/form-data">
                         <div class="modal-footer justify-content-between">
                             <button type="button" class="btn btn-default" data-dismiss="modal" id="closedate">@Localizer.GetString("Close")</button>
-                            <button type="button" class="btn btn-info" id="chnageDate" name="chnageDate">@Localizer.GetString("change_Date")</button>
+                            <button type="button" class="btn btn-info" id="chnageDate" name="chnageDate">@Localizer.GetString("Change_Date")</button>
                             <input type="hidden" id="serviceDateId" name="serviceDateId" />
                         </div>
                     </form>
@@ -265,7 +267,7 @@
                     <form method="post" id="branchForm" enctype="multipart/form-data">
                         <div class="modal-footer justify-content-between">
                             <button type="button" class="btn btn-default" data-dismiss="modal" id="closeBranch">@Localizer.GetString("Close")</button>
-                            <button type="button" class="btn btn-info" id="chnageBranch" name="chnageBranch">@Localizer.GetString("change_Branch")</button>
+                            <button type="button" class="btn btn-info" id="chnageBranch" name="chnageBranch">@Localizer.GetString("Change_Branch")</button>
                             <input type="hidden" id="servicebranchId" name="servicebranchId" />
                         </div>
                     </form>
@@ -357,6 +359,8 @@
 <!-- Bootstrap 4 -->
 
 <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+
 <!-- Tempusdominus Bootstrap 4 -->
 <!-- Select2 -->
 <script src="plugins/select2/js/select2.full.min.js"></script>

@@ -332,7 +332,7 @@ namespace DAL.Functions
 
                     StringBuilder sQuery = new StringBuilder();
                     sQuery.Append(" select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport, CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
-                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeName, STF.StatusAfterName ,STV.VistTypeName ,SR.* from services SR ");
+                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeName,ST.ServiceTypeNameAr, STF.StatusAfterName , STF.StatusAfterNameAr,STV.VistTypeName,STV.VistTypeNameAr ,SR.* from services SR ");
                     sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
                     sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
                     sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
@@ -362,10 +362,12 @@ namespace DAL.Functions
                             if (dataReader["CreaterName"] != DBNull.Value) { oEServiceModel.CreaterName = (string)dataReader["CreaterName"]; }
                             if (dataReader["TechnicianName"] != DBNull.Value) { oEServiceModel.TechnicianName = (string)dataReader["TechnicianName"]; }
                             if (dataReader["ServiceTypeName"] != DBNull.Value) { oEServiceModel.ServiceTypeName = (string)dataReader["ServiceTypeName"]; }
+                            if (dataReader["ServiceTypeNameAr"] != DBNull.Value) { oEServiceModel.ServiceTypeNameAr = (string)dataReader["ServiceTypeNameAr"]; }
                             if (dataReader["BranchName"] != DBNull.Value) { oEServiceModel.BranchName = (string)dataReader["BranchName"]; }
                             if (dataReader["CompanyName"] != DBNull.Value) { oEServiceModel.CompanyName = (string)dataReader["CompanyName"]; }
                             if (dataReader["StatusAfterId"] != DBNull.Value) { oEServiceModel.StatusAfterId = (int)dataReader["StatusAfterId"]; }
                             if (dataReader["StatusAfterName"] != DBNull.Value) { oEServiceModel.StatusAfterName = (string)dataReader["StatusAfterName"]; }
+                            if (dataReader["StatusAfterNameAr"] != DBNull.Value) { oEServiceModel.StatusAfterNameAr = (string)dataReader["StatusAfterNameAr"]; }
                             if (dataReader["SupervisourFeedback"] != DBNull.Value) { oEServiceModel.SupervisourFeedback = (string)dataReader["SupervisourFeedback"]; }
                             if (dataReader["SupervisourMobile"] != DBNull.Value) { oEServiceModel.SupervisourMobile = (string)dataReader["SupervisourMobile"]; }
                             if (dataReader["SupervisourDesignation"] != DBNull.Value) { oEServiceModel.SupervisourDesignation = (string)dataReader["SupervisourDesignation"]; }
@@ -373,6 +375,7 @@ namespace DAL.Functions
 
                             if (dataReader["Remark"] != DBNull.Value) { oEServiceModel.Remark = (string)dataReader["Remark"]; }
                             if (dataReader["VistTypeName"] != DBNull.Value) { oEServiceModel.VistTypeName = (string)dataReader["VistTypeName"]; }
+                            if (dataReader["VistTypeNameAr"] != DBNull.Value) { oEServiceModel.VistTypeNameAr = (string)dataReader["VistTypeNameAr"]; }
                             if (dataReader["CompanyId"] != DBNull.Value) { oEServiceModel.CompanyId = (int)dataReader["CompanyId"]; }
                             if (dataReader["serviceRender"] != DBNull.Value) { oEServiceModel.serviceRender = (string)dataReader["serviceRender"]; }
                             if (dataReader["CreaterNameReport"] != DBNull.Value) { oEServiceModel.CreaterNameReport = (string)dataReader["CreaterNameReport"]; }
@@ -565,7 +568,7 @@ namespace DAL.Functions
 
                     StringBuilder sQuery = new StringBuilder();
                     sQuery.Append(" select  CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport, CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
-                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeName, STF.StatusAfterName ,STV.VistTypeName ,SR.* from services SR ");
+                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeName, ST.ServiceTypeNameAr, STF.StatusAfterName, STF.StatusAfterNameAr  ,STV.VistTypeName,STV.VistTypeNameAr ,SR.* from services SR ");
                     sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
                     sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
                     sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
@@ -595,17 +598,20 @@ namespace DAL.Functions
                             if (dataReader["CreaterName"] != DBNull.Value) { oEServiceModel.CreaterName = (string)dataReader["CreaterName"]; }
                             if (dataReader["TechnicianName"] != DBNull.Value) { oEServiceModel.TechnicianName = (string)dataReader["TechnicianName"]; }
                             if (dataReader["ServiceTypeName"] != DBNull.Value) { oEServiceModel.ServiceTypeName = (string)dataReader["ServiceTypeName"]; }
+                            if (dataReader["ServiceTypeNameAr"] != DBNull.Value) { oEServiceModel.ServiceTypeNameAr = (string)dataReader["ServiceTypeNameAr"]; }
                             if (dataReader["BranchName"] != DBNull.Value) { oEServiceModel.BranchName = (string)dataReader["BranchName"]; }
                             if (dataReader["CompanyName"] != DBNull.Value) { oEServiceModel.CompanyName = (string)dataReader["CompanyName"]; }
                             if (dataReader["StatusAfterId"] != DBNull.Value) { oEServiceModel.StatusAfterId = (int)dataReader["StatusAfterId"]; }
                             if (dataReader["SupervisourIdCopy"] != DBNull.Value) { oEServiceModel.SupervisourIdCopy = (string)dataReader["SupervisourIdCopy"]; }
                             if (dataReader["StatusAfterName"] != DBNull.Value) { oEServiceModel.StatusAfterName = (string)dataReader["StatusAfterName"]; }
+                            if (dataReader["StatusAfterNameAr"] != DBNull.Value) { oEServiceModel.StatusAfterNameAr = (string)dataReader["StatusAfterNameAr"]; }
                             if (dataReader["SupervisourFeedback"] != DBNull.Value) { oEServiceModel.SupervisourFeedback = (string)dataReader["SupervisourFeedback"]; }
                             if (dataReader["SupervisourMobile"] != DBNull.Value) { oEServiceModel.SupervisourMobile = (string)dataReader["SupervisourMobile"]; }
                             if (dataReader["SupervisourDesignation"] != DBNull.Value) { oEServiceModel.SupervisourDesignation = (string)dataReader["SupervisourDesignation"]; }
 
                             if (dataReader["Remark"] != DBNull.Value) { oEServiceModel.Remark = (string)dataReader["Remark"]; }
                             if (dataReader["VistTypeName"] != DBNull.Value) { oEServiceModel.VistTypeName = (string)dataReader["VistTypeName"]; }
+                            if (dataReader["VistTypeNameAr"] != DBNull.Value) { oEServiceModel.VistTypeNameAr = (string)dataReader["VistTypeNameAr"]; }
                             if (dataReader["CompanyId"] != DBNull.Value) { oEServiceModel.CompanyId = (int)dataReader["CompanyId"]; }
                             if (dataReader["serviceRender"] != DBNull.Value) { oEServiceModel.serviceRender = (string)dataReader["serviceRender"]; }
                             if (dataReader["CreaterNameReport"] != DBNull.Value) { oEServiceModel.CreaterNameReport = (string)dataReader["CreaterNameReport"]; }
@@ -720,7 +726,7 @@ namespace DAL.Functions
 
                     StringBuilder sQuery = new StringBuilder();
                     sQuery.Append("select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
-                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeName, STF.StatusAfterName ,STV.VistTypeName ,SR.* from services SR ");
+                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeName,ST.ServiceTypeNameAr, STF.StatusAfterName, STF.StatusAfterNameAr  ,STV.VistTypeName ,STV.VistTypeNameAr,SR.* from services SR ");
                     sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
                     sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
                     sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
@@ -750,14 +756,17 @@ namespace DAL.Functions
                             if (dataReader["CreaterName"] != DBNull.Value) { oEServiceModel.CreaterName = (string)dataReader["CreaterName"]; }
                             if (dataReader["TechnicianName"] != DBNull.Value) { oEServiceModel.TechnicianName = (string)dataReader["TechnicianName"]; }
                             if (dataReader["ServiceTypeName"] != DBNull.Value) { oEServiceModel.ServiceTypeName = (string)dataReader["ServiceTypeName"]; }
+                            if (dataReader["ServiceTypeNameAr"] != DBNull.Value) { oEServiceModel.ServiceTypeNameAr = (string)dataReader["ServiceTypeNameAr"]; }
                             if (dataReader["BranchName"] != DBNull.Value) { oEServiceModel.BranchName = (string)dataReader["BranchName"]; }
                             if (dataReader["CompanyName"] != DBNull.Value) { oEServiceModel.CompanyName = (string)dataReader["CompanyName"]; }
                             if (dataReader["StatusAfterId"] != DBNull.Value) { oEServiceModel.StatusAfterId = (int)dataReader["StatusAfterId"]; }
                             if (dataReader["StatusAfterName"] != DBNull.Value) { oEServiceModel.StatusAfterName = (string)dataReader["StatusAfterName"]; }
+                            if (dataReader["StatusAfterNameAr"] != DBNull.Value) { oEServiceModel.StatusAfterNameAr = (string)dataReader["StatusAfterNameAr"]; }
                             if (dataReader["SupervisourFeedback"] != DBNull.Value) { oEServiceModel.SupervisourFeedback = (string)dataReader["SupervisourFeedback"]; }
                             if (dataReader["SupervisourIdCopy"] != DBNull.Value) { oEServiceModel.SupervisourIdCopy = (string)dataReader["SupervisourIdCopy"]; }
                             if (dataReader["Remark"] != DBNull.Value) { oEServiceModel.Remark = (string)dataReader["Remark"]; }
                             if (dataReader["VistTypeName"] != DBNull.Value) { oEServiceModel.VistTypeName = (string)dataReader["VistTypeName"]; }
+                            if (dataReader["VistTypeNameAr"] != DBNull.Value) { oEServiceModel.VistTypeNameAr = (string)dataReader["VistTypeNameAr"]; }
                             // oEServiceModel.ServiceDetails = getAllServiceDetails(oEServiceModel.ServiceId);
                             if (dataReader["SupervisourMobile"] != DBNull.Value) { oEServiceModel.SupervisourMobile = (string)dataReader["SupervisourMobile"]; }
                             if (dataReader["SupervisourDesignation"] != DBNull.Value) { oEServiceModel.SupervisourDesignation = (string)dataReader["SupervisourDesignation"]; }
@@ -792,7 +801,7 @@ namespace DAL.Functions
 
                     StringBuilder sQuery = new StringBuilder();
                     sQuery.Append("select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
-                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,ST.ServiceTypeName, STF.StatusAfterName ,STV.VistTypeName ,SR.* from services SR ");
+                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,ST.ServiceTypeName,ST.ServiceTypeNameAr, STF.StatusAfterName ,STF.StatusAfterNameAr ,STV.VistTypeName ,STV.VistTypeNameAr ,SR.* from services SR ");
                     sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
                     sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
                     sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
@@ -822,14 +831,17 @@ namespace DAL.Functions
                             if (dataReader["CreaterName"] != DBNull.Value) { oEServiceModel.CreaterName = (string)dataReader["CreaterName"]; }
                             if (dataReader["TechnicianName"] != DBNull.Value) { oEServiceModel.TechnicianName = (string)dataReader["TechnicianName"]; }
                             if (dataReader["ServiceTypeName"] != DBNull.Value) { oEServiceModel.ServiceTypeName = (string)dataReader["ServiceTypeName"]; }
+                            if (dataReader["ServiceTypeNameAr"] != DBNull.Value) { oEServiceModel.ServiceTypeNameAr = (string)dataReader["ServiceTypeNameAr"]; }
                             if (dataReader["BranchName"] != DBNull.Value) { oEServiceModel.BranchName = (string)dataReader["BranchName"]; }
                             if (dataReader["CompanyName"] != DBNull.Value) { oEServiceModel.CompanyName = (string)dataReader["CompanyName"]; }
                             if (dataReader["StatusAfterId"] != DBNull.Value) { oEServiceModel.StatusAfterId = (int)dataReader["StatusAfterId"]; }
                             if (dataReader["StatusAfterName"] != DBNull.Value) { oEServiceModel.StatusAfterName = (string)dataReader["StatusAfterName"]; }
+                            if (dataReader["StatusAfterNameAr"] != DBNull.Value) { oEServiceModel.StatusAfterNameAr = (string)dataReader["StatusAfterNameAr"]; }
                             if (dataReader["SupervisourFeedback"] != DBNull.Value) { oEServiceModel.SupervisourFeedback = (string)dataReader["SupervisourFeedback"]; }
                             if (dataReader["SupervisourIdCopy"] != DBNull.Value) { oEServiceModel.SupervisourIdCopy = (string)dataReader["SupervisourIdCopy"]; }
                             if (dataReader["Remark"] != DBNull.Value) { oEServiceModel.Remark = (string)dataReader["Remark"]; }
                              if (dataReader["VistTypeName"] != DBNull.Value) { oEServiceModel.VistTypeName = (string)dataReader["VistTypeName"]; }
+                             if (dataReader["VistTypeNameAr"] != DBNull.Value) { oEServiceModel.VistTypeNameAr = (string)dataReader["VistTypeNameAr"]; }
 
 
                             if (dataReader["SupervisourMobile"] != DBNull.Value) { oEServiceModel.SupervisourMobile = (string)dataReader["SupervisourMobile"]; }
@@ -874,7 +886,7 @@ namespace DAL.Functions
 
                     StringBuilder sQuery = new StringBuilder();
                     sQuery.Append("select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
-                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,ST.ServiceTypeName, STF.StatusAfterName ,STV.VistTypeName ,SR.* from services SR ");
+                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,ST.ServiceTypeName,ST.ServiceTypeNamAr, STF.StatusAfterName , STF.StatusAfterNameAr ,STV.VistTypeName  ,STV.VistTypeNameAr,SR.* from services SR ");
                     sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
                     sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
                     sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
@@ -904,14 +916,17 @@ namespace DAL.Functions
                             if (dataReader["CreaterName"] != DBNull.Value) { oEServiceModel.CreaterName = (string)dataReader["CreaterName"]; }
                             if (dataReader["TechnicianName"] != DBNull.Value) { oEServiceModel.TechnicianName = (string)dataReader["TechnicianName"]; }
                             if (dataReader["ServiceTypeName"] != DBNull.Value) { oEServiceModel.ServiceTypeName = (string)dataReader["ServiceTypeName"]; }
+                            if (dataReader["ServiceTypeNameAr"] != DBNull.Value) { oEServiceModel.ServiceTypeNameAr = (string)dataReader["ServiceTypeNameAr"]; }
                             if (dataReader["BranchName"] != DBNull.Value) { oEServiceModel.BranchName = (string)dataReader["BranchName"]; }
                             if (dataReader["CompanyName"] != DBNull.Value) { oEServiceModel.CompanyName = (string)dataReader["CompanyName"]; }
                             if (dataReader["StatusAfterId"] != DBNull.Value) { oEServiceModel.StatusAfterId = (int)dataReader["StatusAfterId"]; }
                             if (dataReader["StatusAfterName"] != DBNull.Value) { oEServiceModel.StatusAfterName = (string)dataReader["StatusAfterName"]; }
+                            if (dataReader["StatusAfterNameAr"] != DBNull.Value) { oEServiceModel.StatusAfterNameAr = (string)dataReader["StatusAfterNameAr"]; }
                             if (dataReader["SupervisourFeedback"] != DBNull.Value) { oEServiceModel.SupervisourFeedback = (string)dataReader["SupervisourFeedback"]; }
                             if (dataReader["SupervisourIdCopy"] != DBNull.Value) { oEServiceModel.SupervisourIdCopy = (string)dataReader["SupervisourIdCopy"]; }
                             if (dataReader["Remark"] != DBNull.Value) { oEServiceModel.Remark = (string)dataReader["Remark"]; }
                             if (dataReader["VistTypeName"] != DBNull.Value) { oEServiceModel.VistTypeName = (string)dataReader["VistTypeName"]; }
+                            if (dataReader["VistTypeNameAr"] != DBNull.Value) { oEServiceModel.VistTypeNameAr = (string)dataReader["VistTypeNameAr"]; }
 
 
                             if (dataReader["SupervisourMobile"] != DBNull.Value) { oEServiceModel.SupervisourMobile = (string)dataReader["SupervisourMobile"]; }
@@ -956,7 +971,7 @@ namespace DAL.Functions
 
                     StringBuilder sQuery = new StringBuilder();
                     sQuery.Append("select  CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
-                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,ST.ServiceTypeName, STF.StatusAfterName ,STV.VistTypeName ,SR.* from services SR ");
+                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,ST.ServiceTypeName,ST.ServiceTypeNameAr, STF.StatusAfterName, STF.StatusAfterNameAr ,STV.VistTypeName  ,STV.VistTypeNameAr ,SR.* from services SR ");
                     sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
                     sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
                     sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
@@ -986,14 +1001,17 @@ namespace DAL.Functions
                             if (dataReader["CreaterName"] != DBNull.Value) { oEServiceModel.CreaterName = (string)dataReader["CreaterName"]; }
                             if (dataReader["TechnicianName"] != DBNull.Value) { oEServiceModel.TechnicianName = (string)dataReader["TechnicianName"]; }
                             if (dataReader["ServiceTypeName"] != DBNull.Value) { oEServiceModel.ServiceTypeName = (string)dataReader["ServiceTypeName"]; }
+                            if (dataReader["ServiceTypeNameAr"] != DBNull.Value) { oEServiceModel.ServiceTypeNameAr = (string)dataReader["ServiceTypeNameAr"]; }
                             if (dataReader["BranchName"] != DBNull.Value) { oEServiceModel.BranchName = (string)dataReader["BranchName"]; }
                             if (dataReader["CompanyName"] != DBNull.Value) { oEServiceModel.CompanyName = (string)dataReader["CompanyName"]; }
                             if (dataReader["StatusAfterId"] != DBNull.Value) { oEServiceModel.StatusAfterId = (int)dataReader["StatusAfterId"]; }
                             if (dataReader["StatusAfterName"] != DBNull.Value) { oEServiceModel.StatusAfterName = (string)dataReader["StatusAfterName"]; }
+                            if (dataReader["StatusAfterNameAr"] != DBNull.Value) { oEServiceModel.StatusAfterNameAr = (string)dataReader["StatusAfterNameAr"]; }
                             if (dataReader["SupervisourFeedback"] != DBNull.Value) { oEServiceModel.SupervisourFeedback = (string)dataReader["SupervisourFeedback"]; }
                             if (dataReader["SupervisourIdCopy"] != DBNull.Value) { oEServiceModel.SupervisourIdCopy = (string)dataReader["SupervisourIdCopy"]; }
                             if (dataReader["Remark"] != DBNull.Value) { oEServiceModel.Remark = (string)dataReader["Remark"]; }
                             if (dataReader["VistTypeName"] != DBNull.Value) { oEServiceModel.VistTypeName = (string)dataReader["VistTypeName"]; }
+                            if (dataReader["VistTypeNameAr"] != DBNull.Value) { oEServiceModel.VistTypeNameAr = (string)dataReader["VistTypeNameAr"]; }
 
 
                             if (dataReader["SupervisourMobile"] != DBNull.Value) { oEServiceModel.SupervisourMobile = (string)dataReader["SupervisourMobile"]; }
@@ -1039,7 +1057,7 @@ namespace DAL.Functions
 
                     StringBuilder sQuery = new StringBuilder();
                     sQuery.Append("select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
-                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeName, STF.StatusAfterName ,STV.VistTypeName ,SR.* from services SR ");
+                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeNameST.ServiceTypeNameAr, STF.StatusAfterName, STF.StatusAfterNameAr ,STV.VistTypeName ,STV.VistTypeNameAr ,SR.* from services SR ");
                     sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
                     sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
                     sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
@@ -1069,13 +1087,16 @@ namespace DAL.Functions
                             if (dataReader["CreaterName"] != DBNull.Value) { oEServiceModel.CreaterName = (string)dataReader["CreaterName"]; }
                             if (dataReader["TechnicianName"] != DBNull.Value) { oEServiceModel.TechnicianName = (string)dataReader["TechnicianName"]; }
                             if (dataReader["ServiceTypeName"] != DBNull.Value) { oEServiceModel.ServiceTypeName = (string)dataReader["ServiceTypeName"]; }
+                            if (dataReader["ServiceTypeNameAr"] != DBNull.Value) { oEServiceModel.ServiceTypeNameAr = (string)dataReader["ServiceTypeNameAr"]; }
                             if (dataReader["BranchName"] != DBNull.Value) { oEServiceModel.BranchName = (string)dataReader["BranchName"]; }
                             if (dataReader["CompanyName"] != DBNull.Value) { oEServiceModel.CompanyName = (string)dataReader["CompanyName"]; }
                             if (dataReader["StatusAfterId"] != DBNull.Value) { oEServiceModel.StatusAfterId = (int)dataReader["StatusAfterId"]; }
                             if (dataReader["StatusAfterName"] != DBNull.Value) { oEServiceModel.StatusAfterName = (string)dataReader["StatusAfterName"]; }
+                            if (dataReader["StatusAfterNameAr"] != DBNull.Value) { oEServiceModel.StatusAfterNameAr = (string)dataReader["StatusAfterNameAr"]; }
                             if (dataReader["SupervisourFeedback"] != DBNull.Value) { oEServiceModel.SupervisourFeedback = (string)dataReader["SupervisourFeedback"]; }
                             if (dataReader["Remark"] != DBNull.Value) { oEServiceModel.Remark = (string)dataReader["Remark"]; }
                             if (dataReader["VistTypeName"] != DBNull.Value) { oEServiceModel.VistTypeName = (string)dataReader["VistTypeName"]; }
+                            if (dataReader["VistTypeNameAr"] != DBNull.Value) { oEServiceModel.VistTypeNameAr = (string)dataReader["VistTypeNameAr"]; }
 
                             if (dataReader["SupervisourMobile"] != DBNull.Value) { oEServiceModel.SupervisourMobile = (string)dataReader["SupervisourMobile"]; }
                             if (dataReader["SupervisourDesignation"] != DBNull.Value) { oEServiceModel.SupervisourDesignation = (string)dataReader["SupervisourDesignation"]; }
@@ -1112,7 +1133,7 @@ namespace DAL.Functions
 
                     StringBuilder sQuery = new StringBuilder();
                     sQuery.Append("select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
-                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeName, STF.StatusAfterName ,STV.VistTypeName ,SR.* from services SR ");
+                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeName,ST.ServiceTypeNameAr, STF.StatusAfterName, STF.StatusAfterNameAr ,STV.VistTypeName ,STV.VistTypeNameAr ,SR.* from services SR ");
                     sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
                     sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
                     sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
@@ -1142,13 +1163,16 @@ namespace DAL.Functions
                             if (dataReader["CreaterName"] != DBNull.Value) { oEServiceModel.CreaterName = (string)dataReader["CreaterName"]; }
                             if (dataReader["TechnicianName"] != DBNull.Value) { oEServiceModel.TechnicianName = (string)dataReader["TechnicianName"]; }
                             if (dataReader["ServiceTypeName"] != DBNull.Value) { oEServiceModel.ServiceTypeName = (string)dataReader["ServiceTypeName"]; }
+                            if (dataReader["ServiceTypeNameAr"] != DBNull.Value) { oEServiceModel.ServiceTypeNameAr = (string)dataReader["ServiceTypeNameAr"]; }
                             if (dataReader["BranchName"] != DBNull.Value) { oEServiceModel.BranchName = (string)dataReader["BranchName"]; }
                             if (dataReader["CompanyName"] != DBNull.Value) { oEServiceModel.CompanyName = (string)dataReader["CompanyName"]; }
                             if (dataReader["StatusAfterId"] != DBNull.Value) { oEServiceModel.StatusAfterId = (int)dataReader["StatusAfterId"]; }
                             if (dataReader["StatusAfterName"] != DBNull.Value) { oEServiceModel.StatusAfterName = (string)dataReader["StatusAfterName"]; }
+                            if (dataReader["StatusAfterNameAr"] != DBNull.Value) { oEServiceModel.StatusAfterNameAr = (string)dataReader["StatusAfterNameAr"]; }
                             if (dataReader["SupervisourFeedback"] != DBNull.Value) { oEServiceModel.SupervisourFeedback = (string)dataReader["SupervisourFeedback"]; }
                             if (dataReader["Remark"] != DBNull.Value) { oEServiceModel.Remark = (string)dataReader["Remark"]; }
                             if (dataReader["VistTypeName"] != DBNull.Value) { oEServiceModel.VistTypeName = (string)dataReader["VistTypeName"]; }
+                            if (dataReader["VistTypeNameAr"] != DBNull.Value) { oEServiceModel.VistTypeNameAr = (string)dataReader["VistTypeNameAr"]; }
 
                             if (dataReader["SupervisourMobile"] != DBNull.Value) { oEServiceModel.SupervisourMobile = (string)dataReader["SupervisourMobile"]; }
                             if (dataReader["SupervisourDesignation"] != DBNull.Value) { oEServiceModel.SupervisourDesignation = (string)dataReader["SupervisourDesignation"]; }
