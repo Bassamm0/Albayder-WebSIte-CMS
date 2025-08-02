@@ -1,6 +1,7 @@
 ﻿@page
 @using AlbayaderWeb.Services
 @using System.Globalization
+@using System.Text.Json
 @model AlbayaderWeb.Pages.PreventiveawsModel
 
 @inject IViewLocalizer Localizer
@@ -11,6 +12,41 @@
 @{
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
+}
+
+
+
+
+@section LocalizationStrings {
+    <script>
+        window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
+            _Delete = Localizer["Delete"],
+            _Elect_Parts = Localizer["Elect_Parts"],
+            _Moving_Parts = Localizer["Moving_Parts"],
+            _Bearings = Localizer["Bearings"],
+            _Belts = Localizer["Belts"],
+            _Motor = Localizer["Motor"],
+            _Heater = Localizer["Heater"],
+            _Safety_Switch = Localizer["Safety_Switch"],
+            _Control_Board = Localizer["Control_Board"],
+            _Compressor = Localizer["Compressor"],
+            _Tmp_Control = Localizer["Tmp_Control"],
+            _Select_Materials_Used = Localizer["_Select_Materials_Used"],
+            _Select_Materials_Required = Localizer["Select_Materials_Required"],
+            _Select_Equipment_Type = Localizer["Select_Equipment_Type"],
+            _Please_select_equipment_before_image_upload = Localizer["Please_select_equipment_before_image_upload"],
+            _files_has_been_uploaded_successfully = Localizer["_files_has_been_uploaded_successfully"],
+            _Image_deleted_successfully = Localizer["Image_deleted_successfully"],
+            _Picture_has_been_uploaded_successfully = Localizer["_Picture_has_been_uploaded_successfully"],
+            _Equipment_deleted_successfully = Localizer["Equipment_deleted_successfully"],
+            _Please_upload_or_remove_the_selected_picture_before_save = Localizer["Please_upload_or_remove_the_selected_picture_before_save"],
+            _Service_saved_successfully_as_Draft = Localizer["Service_saved_successfully_as_Draft"],
+            _Service_loaded_successfully = Localizer["Service_loaded_successfully"],
+       
+            
+    
+        }));
+    </script>
 }
 <style>
     .dropdown-menu {
@@ -419,7 +455,7 @@
                         <div class="col">
                             <button type="button" class="btn btn-block btn-info btn-lg" id="SaveAndContinue">
                                 <i class="fa-solid fa-arrow-right"></i>
-                                @Localizer.GetString("Save_and_Continue")
+                                @Localizer.GetString("Save_Continue")
                                 
                             </button>
                         </div>
@@ -458,7 +494,7 @@
                 <div id="Deletetext">
                    @Localizer.GetString("Delete_Confirmation_MSG")
 
-                    <div class="deleteWarning"> Please note that this action can't be rolled back and the deleted data can't be retrived</div>
+                    <div class="deleteWarning">@Localizer.GetString("Delete_Confirmation_RollBack")</div>
                 </div>
             </div>
 

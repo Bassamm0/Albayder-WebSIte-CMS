@@ -110,7 +110,7 @@ $(document).ready(() => {
                         </div>
                         <div>
                             <button type='button' class='btn btn-block btn-info deletImage' filename='${picture.fileName}' data-toggle='modal' data-target='#modal-delete'>
-                                Delete
+                                ${window.i18n?._Delete}
                             </button>
                         </div>
                     </div>`;
@@ -124,7 +124,7 @@ $(document).ready(() => {
                         </div>
                         <div>
                             <button type='button' class='btn btn-block btn-info deletImage' filename='${picture.fileName}' data-toggle='modal' data-target='#modal-delete'>
-                                Delete
+                                ${window.i18n?._Delete}
                             </button>
                         </div>
                     </div>`;
@@ -182,7 +182,7 @@ $(document).ready(() => {
     $("#serviceRecommendation").val(recommendation);
     $("#servicerender").val(serviceRender);
 
-    toastr.success("Service loaded successfully.");
+    toastr.success(window.i18n?._Service_loaded_successfully);
   };
 
   getServiceDetails(_ServiceId);
@@ -205,43 +205,43 @@ $(document).ready(() => {
       <div class="row">
         <div class="col">
           <input type="checkbox" data-toggle="toggle" data-width="75" data-height="50" id="Elect${cn}" name="Elect${cn}" data-on="Yes" data-off="No">
-          <label class="partslable" for="Elect${cn}">Elect Parts</label>
+          <label class="partslable" for="Elect${cn}">${window.i18n?._Elect_Parts}</label>
         </div>
         <div class="col">
           <input type="checkbox" data-toggle="toggle" data-width="75" data-height="50" id="Moving${cn}" name="Moving${cn}" data-on="Yes" data-off="No">
-          <label class="partslable" for="Moving${cn}">Moving Parts</label>
+          <label class="partslable" for="Moving${cn}">${window.i18n?._Moving_Parts}</label>
         </div>
         <div class="col">
           <input type="checkbox" data-toggle="toggle" data-width="75" data-height="50" id="Bearings${cn}" name="Bearings${cn}" data-on="Yes" data-off="No">
-          <label class="partslable" for="Bearings${cn}">Bearings</label>
+          <label class="partslable" for="Bearings${cn}">${window.i18n?._Bearings}</label>
         </div>
         <div class="col">
           <input type="checkbox" data-toggle="toggle" data-width="75" data-height="50" id="Bells${cn}" name="Bells${cn}" data-on="Yes" data-off="No">
-          <label class="partslable" for="Bells${cn}">Belts</label>
+          <label class="partslable" for="Bells${cn}">${window.i18n?._Belts}</label>
         </div>
         <div class="col">
           <input type="checkbox" data-toggle="toggle" data-width="75" data-height="50" id="Motor${cn}" name="Motor${cn}" data-on="Yes" data-off="No">
-          <label class="partslable" for="Motor${cn}">Motor</label>
+          <label class="partslable" for="Motor${cn}">${window.i18n?._Motor}</label>
         </div>
         <div class="col">
           <input type="checkbox" data-toggle="toggle" data-width="75" data-height="50" id="Heater${cn}" name="Heater${cn}" data-on="Yes" data-off="No">
-          <label class="partslable" for="Heater${cn}">Heater</label>
+          <label class="partslable" for="Heater${cn}">${window.i18n?._Heater}</label>
         </div>
         <div class="col">
           <input type="checkbox" data-toggle="toggle" data-width="75" data-height="50" id="Safety${cn}" name="Safety${cn}" data-on="Yes" data-off="No">
-          <label class="partslable" for="Safety${cn}">Safety Switch</label>
+          <label class="partslable" for="Safety${cn}">${window.i18n?._Safety_Switch}</label>
         </div>
         <div class="col">
           <input type="checkbox" data-toggle="toggle" data-width="75" data-height="50" id="Control${cn}" name="Control${cn}" data-on="Yes" data-off="No">
-          <label class="partslable" for="Control${cn}">Control Board</label>
+          <label class="partslable" for="Control${cn}">${window.i18n?._Control_Board}</label>
         </div>
         <div class="col">
           <input type="checkbox" data-toggle="toggle" data-width="75" data-height="50" id="Compressor${cn}" name="Compressor${cn}" data-on="Yes" data-off="No">
-          <label class="partslable" for="Compressor${cn}">Compressor</label>
+          <label class="partslable" for="Compressor${cn}">${window.i18n?._Compressor}</label>
         </div>
         <div class="col">
           <input type="checkbox" data-toggle="toggle" data-width="75" data-height="50" id="Tmp${cn}" name="Tmp${cn}" data-on="Yes" data-off="No">
-          <label class="partslable" for="Tmp${cn}">Tmp. Control</label>
+          <label class="partslable" for="Tmp${cn}">${window.i18n?._Tmp_Control}</label>
         </div>
       </div>`;
 
@@ -316,13 +316,13 @@ $(document).ready(() => {
     $("#Equipments1, #MaterialUsed1, #Rquiredmaterials1, #ddType1").select2();
     $(`#Equipments${cn}`).attr("required", true).select2();
     $(`#MaterialUsed${cn}`).select2({
-      placeholder: "Select Materials Used...",
+      placeholder: window.i18n?._Select_Materials_Used
     });
     $(`#Rquiredmaterials${cn}`).select2({
-      placeholder: "Select Materials Required...",
+      placeholder: window.i18n?._Select_Materials_Required,
     });
     $(`#ddType${cn}`)
-      .select2({ placeholder: "Select Equipment Type..." })
+      .select2({ placeholder: window.i18n?._Select_Equipment_Type })
       .val(null)
       .trigger("change");
   };
@@ -352,7 +352,7 @@ $(document).ready(() => {
     const pictureType = $(this).next().children("input").attr("picturetype");
 
     if ($(`#Equipments${EquId}`).val() == "") {
-      alert("Please select Equipment before uploading any image");
+      alert(window.i18n?._Please_select_equipment_before_image_upload);
       return;
     }
 
@@ -502,7 +502,7 @@ $(document).ready(() => {
           validationElem
             .children(".lblMessage")
             .html(
-              `<b>${files.length}</b> files has been uploaded successfully.`
+              `<b>${files.length}</b> ${window.i18n?._files_has_been_uploaded_successfully}`
             );
           validationElem.children(".uploadError").html("");
           $(".fileImage").fileinput("clear");
@@ -527,7 +527,7 @@ $(document).ready(() => {
           });
 
           validationElem.children(".thumbHolder").append(uploadedFiles);
-          toastr.success("Picture uploaded successfully.");
+          toastr.success(window.i18n?._Picture_has_been_uploaded_successfully);
         } else {
           validationElem
             .children(".uploadError")
@@ -656,7 +656,7 @@ $(document).ready(() => {
       complete: () => {
         $("#Closedelete").click();
         $(`.deletImage[filename='${image}']`).parent().parent().remove();
-        toastr.success("Image deleted successfully.");
+        toastr.success(window.i18n._Image_deleted_successfully);
       },
     });
   };
@@ -710,7 +710,7 @@ $(document).ready(() => {
         $("#modal-details").modal("hide");
         deletedform.parent().parent().parent().remove();
         cn--;
-        toastr.success("Equipment deleted successfully.");
+        toastr.success(window.i18n?._Equipment_deleted_successfully);
       },
     });
   };
@@ -724,9 +724,7 @@ $(document).ready(() => {
           $(`#PicturesAfterFix${i}`)[0].files[0] != null ||
           $(`#PicturesBeforeFix${i}`)[0].files[0] != null
         ) {
-          toastr.warning(
-            "Please upload or remove the selected picture before save"
-          );
+          toastr.warning(window.i18n?._Please_upload_or_remove_the_selected_picture_before_save);
           validation = false;
           return;
         }
@@ -741,7 +739,7 @@ $(document).ready(() => {
         } else {
           updateStatus(3);
         }
-        toastr.success("Service saved successfully as Draft.");
+        toastr.success(window.i18n?._Service_saved_successfully_as_Draft);
       }
     }
   });
@@ -886,7 +884,7 @@ $(document).ready(() => {
           $(`#PicturesAfterFix${i}`)[0].files[0] != null ||
           $(`#PicturesBeforeFix${i}`)[0].files[0] != null
         ) {
-          alert("Please upload or remove the selected picture before save");
+          alert(window.i18n?._Please_upload_or_remove_the_selected_picture_before_save);
           validation = false;
           return;
         }

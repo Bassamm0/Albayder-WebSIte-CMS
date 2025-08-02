@@ -1,10 +1,36 @@
 ﻿@page
 @using AlbayaderWeb.Services
 @using System.Globalization
+@using System.Text.Json
 @model AlbayaderWeb.Pages.correctivenewModel
 @inject SharedResourceService Localizer
 @{
     ViewData["Title"] = @Localizer.GetString("Corrective_Service");
+}
+
+@section LocalizationStrings {
+    <script>
+        window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
+            _Delete = Localizer["Delete"],
+            _Please_select_the_required_fields = Localizer["Please_select_the_required_fields"],
+            _Select_AMC_Type = Localizer["Select_AMC_Type"],
+            _Select_Condition = Localizer["Select_Condition"],
+            _Select_Materials_Used = Localizer["_Select_Materials_Used"],
+            _Select_Materials_Required = Localizer["Select_Materials_Required"],
+            _Select_Equipment_Type = Localizer["Select_Equipment_Type"],
+            _Please_select_equipment_before_image_upload = Localizer["Please_select_equipment_before_image_upload"],
+            _files_has_been_uploaded_successfully = Localizer["_files_has_been_uploaded_successfully"],
+            _Image_deleted_successfully = Localizer["Image_deleted_successfully"],
+            _Picture_has_been_uploaded_successfully = Localizer["_Picture_has_been_uploaded_successfully"],
+            _Equipment_deleted_successfully = Localizer["Equipment_deleted_successfully"],
+            _Please_upload_or_remove_the_selected_picture_before_save = Localizer["Please_upload_or_remove_the_selected_picture_before_save"],
+            _Service_saved_successfully_as_Draft = Localizer["Service_saved_successfully_as_Draft"],
+            _Service_loaded_successfully = Localizer["Service_loaded_successfully"],
+       
+            
+    
+        }));
+    </script>
 }
 
 

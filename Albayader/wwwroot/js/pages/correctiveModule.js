@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 </div>
                                 <div>
                                     <button type='button' class='btn btn-block btn-info deletImage' filename='${picture.fileName}' data-toggle='modal' data-target='#modal-delete'>
-                                        Delete
+                                        ${window.i18n?._Delete}
                                     </button>
                                 </div>
                             </div>
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 </div>
                                 <div>
                                     <button type='button' class='btn btn-block btn-info deletImage' filename='${picture.fileName}' data-toggle='modal' data-target='#modal-delete'>
-                                        Delete
+                                        ${window.i18n?._Delete}
                                     </button>
                                 </div>
                             </div>
@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
         $("#rootofcuase").val(ServiceObject.rootOfCause?.replaceAll('<br>', '\n'));
         $("#servicerender").val(ServiceObject.serviceRender?.replaceAll('<br>', '\n'));
 
-        toastr.success("Service loaded successfully.");
+       toastr.success(window.i18n?._Service_loaded_successfully);
     }
 
     function addAnotherFormSer() {
@@ -234,19 +234,19 @@ document.addEventListener('DOMContentLoaded', () => {
         $(`#Equipments${cn}`).attr("required", true).select2();
         
         $(`#MaterialUsed${cn}`).select2({
-            placeholder: 'Select Materials Used...'
+            placeholder: window.i18n?._Select_Materials_Used
         }).val(null).trigger('change');
         
         $(`#ddCondition${cn}`).select2({
-            placeholder: 'Select Materials Used...'
+             placeholder: window.i18n?._Select_Condition
         }).val(null).trigger('change');
         
         $(`#ddAMCType${cn}`).select2({
-            placeholder: 'Select Condition...'
+            placeholder: window.i18n?._Select_AMC_Type
         }).val(null).trigger('change');
         
         $(`#ddType${cn}`).select2({
-            placeholder: 'Select Equipment Type...'
+            placeholder: window.i18n?._Select_Equipment_Type
         }).val(null).trigger('change');
     }
 
@@ -304,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
             
-            toastr.success("Equipment deleted successfully.");
+            toastr.success(window.i18n?._Equipment_deleted_successfully);
             $('#modal-details').modal('hide');
             $deletedform.parent('div').parent('div').parent('div').remove()
            
@@ -318,13 +318,13 @@ document.addEventListener('DOMContentLoaded', () => {
         $("#correctiveForm").submit(e => false);
 
         if (!$('#correctiveForm').valid()) {
-            toastr.warning("Please select the required fields.");
+            toastr.warning(window.i18n?._Please_select_the_required_fields);
             return false;
         }
 
         const EquId = e.currentTarget.nextElementSibling.querySelector('input').getAttribute('EquId');
         if (!document.getElementById(`Equipments${EquId}`).value) {
-            alert('Please select Equipment before uploading any image');
+            alert(window.i18n?._Please_select_equipment_before_image_upload);
             return;
         }
 
@@ -478,7 +478,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 $(validationElem).find(".thumbHolder").append(uploadedFiles);
-                toastr.success("Picture uploaded successfully.");
+                 toastr.success(window.i18n?._Picture_has_been_uploaded_successfully);
             } else {
                 $(validationElem).find('.uploadError').html('Something went wrong, please contact the administrator');
             }
@@ -542,7 +542,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             $('#Closedelete').click();
             document.querySelector(`.deletImage[filename="${image}"]`).parentElement.parentElement.remove();
-            toastr.success("Image deleted successfully.");
+             toastr.success(window.i18n._Image_deleted_successfully);
         } catch (error) {
             if (error.status === 401) {
                 window.location.href = 'Index';
@@ -565,7 +565,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if ($("#correctiveForm").valid()) {
             for (let i = 1; i <= cn; i++) {
                 if ($(`#PicturesAfterFix${i}`)[0].files[0] || $(`#PicturesBeforeFix${i}`)[0].files[0]) {
-                    toastr.warning('Please upload or remove the selected picture before save');
+                   toastr.warning(window.i18n?._Please_upload_or_remove_the_selected_picture_before_save);
                     return;
                 }
             }
@@ -654,7 +654,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if ($("#correctiveForm").valid()) {
             for (let i = 1; i <= cn; i++) {
                 if ($(`#PicturesAfterFix${i}`)[0].files[0] || $(`#PicturesBeforeFix${i}`)[0].files[0]) {
-                    alert('Please upload or remove the selected picture before save');
+                     alert(window.i18n?._Please_upload_or_remove_the_selected_picture_before_save);
                     return;
                 }
             }
@@ -710,7 +710,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.location.href = `CorrectiveSignatureawsNew?ServiceId=${_ServiceId}`;
                 }
 
-            toastr.success("Service status updated successfully.");
+             toastr.success(window.i18n?._Service_loaded_successfully);
         } catch (error) {
             if (error.status === 401) {
                 window.location.href = 'Index';
