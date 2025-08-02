@@ -1318,4 +1318,37 @@
   <data name="Corrective_Type_Per_Branch" xml:space="preserve">
     <value>Corrective Per Branch</value>
   </data>
+  <data name="View_PDF" xml:space="preserve">
+    <value>View PDF</value>
+  </data>
+  <data name="View_Details" xml:space="preserve">
+    <value>View Details</value>
+  </data>
+  <data name="Select_Branch" xml:space="preserve">
+    <value>Select Branch</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Select_Technician" xml:space="preserve">
+    <value>Select Technician</value>
+  </data>
+  <data name="Select_the_visit_type" xml:space="preserve">
+    <value>Select the visit type</value>
+  </data>
+  <data name="Please_Select_User" xml:space="preserve">
+    <value>Please Select User</value>
+  </data>
+  <data name="Material_Detials" xml:space="preserve">
+    <value>Material Detials</value>
+  </data>
+  <data name="Partners" xml:space="preserve">
+    <value>Partners</value>
+  </data>
+  <data name="Company_Detials" xml:space="preserve">
+    <value>Company Detials</value>
+  </data>
+  <data name="Street_No" xml:space="preserve">
+    <value>Street No</value>
+  </data>
 </root>

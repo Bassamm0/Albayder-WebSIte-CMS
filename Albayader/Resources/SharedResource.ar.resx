@@ -1318,4 +1318,37 @@
   <data name="Corrective_Type_Per_Branch" xml:space="preserve">
     <value>تصحيحي لكل فرع</value>
   </data>
+  <data name="View_PDF" xml:space="preserve">
+    <value>عرض ملف PDF</value>
+  </data>
+  <data name="View_Details" xml:space="preserve">
+    <value>عرض التفاصيل</value>
+  </data>
+  <data name="Select_Branch" xml:space="preserve">
+    <value>اختر الفرع</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>اضف</value>
+  </data>
+  <data name="Select_Technician" xml:space="preserve">
+    <value>اختر الفني</value>
+  </data>
+  <data name="Select_the_visit_type" xml:space="preserve">
+    <value>حدد نوع الزيارة</value>
+  </data>
+  <data name="Please_Select_User" xml:space="preserve">
+    <value>الرجاء تحديد المستخدم</value>
+  </data>
+  <data name="Material_Detials" xml:space="preserve">
+    <value>تفاصيل المواد</value>
+  </data>
+  <data name="Partners" xml:space="preserve">
+    <value>شركاؤنا</value>
+  </data>
+  <data name="Company_Detials" xml:space="preserve">
+    <value>تفاصيل الشركة</value>
+  </data>
+  <data name="Street_No" xml:space="preserve">
+    <value>رقم الشارع</value>
+  </data>
 </root>
