@@ -1615,4 +1615,19 @@
   <data name="Enter_Model" xml:space="preserve">
     <value>Enter Model</value>
   </data>
+  <data name="Drag_drop_files_here" xml:space="preserve">
+    <value>Drag &amp; drop files here</value>
+  </data>
+  <data name="exceeds_maximum_allowed" xml:space="preserve">
+    <value>exceeds maximum allowed upload size of</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Number_of_files_selected_for_upload" xml:space="preserve">
+    <value>Number of files selected for upload</value>
+  </data>
+  <data name="exceeds_maximum_allowed_limit_of" xml:space="preserve">
+    <value>exceeds maximum allowed limit of</value>
+  </data>
 </root>

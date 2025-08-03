@@ -1615,4 +1615,19 @@
   <data name="Enter_Model" xml:space="preserve">
     <value>أدخل النموذج</value>
   </data>
+  <data name="Drag_drop_files_here" xml:space="preserve">
+    <value>اسحب وأفلِت الملفات هنا</value>
+  </data>
+  <data name="exceeds_maximum_allowed" xml:space="preserve">
+    <value>يتجاوز الحد الأقصى لحجم التحميل المسموح به</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>ملف</value>
+  </data>
+  <data name="Number_of_files_selected_for_upload" xml:space="preserve">
+    <value>عدد الملفات المحددة للتحميل</value>
+  </data>
+  <data name="exceeds_maximum_allowed_limit_of" xml:space="preserve">
+    <value>يتجاوز الحد الأقصى المسموح به</value>
+  </data>
 </root>
