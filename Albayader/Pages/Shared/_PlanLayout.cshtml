@@ -1,4 +1,33 @@
 ﻿
+@using Microsoft.AspNetCore.Http
+@using AlbayaderWeb.Resources
+@using AlbayaderWeb.Services
+@using System.Globalization
+@using System.Text.Json
+@inject SharedResourceService Localizer
+@{
+<script>
+        window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
+            
+            _Please_enter_a_email_address = Localizer["Please_enter_a_email_address"],
+            _Please_provide_a_password = Localizer["Please_provide_a_password"],
+            _Your_password_must_be_at_least = Localizer["Your_password_must_be_at_least"],
+            _Please_use_mm_format = Localizer["Please_use_mm_format"],
+            _Invalid_decimal_format_max_digits = Localizer["Invalid_decimal_format_max_digits"],
+            
+            
+            _Browse = Localizer["Browse"],
+            _Remove = Localizer["Remove"],
+            _Cancel = Localizer["Cancel"],
+            _Upload = Localizer["Upload"],
+          
+            
+
+           
+        }));
+    </script>
+}
+
 <!DOCTYPE html>
 
 <html>

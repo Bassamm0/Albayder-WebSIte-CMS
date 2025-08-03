@@ -8,7 +8,7 @@
 @{
     var fullReturnUrl = Context.Request.Path + Context.Request.QueryString;
 }
-{
+@{
     <script>
         window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
             _This_field_is_required = Localizer["This_field_is_required"],

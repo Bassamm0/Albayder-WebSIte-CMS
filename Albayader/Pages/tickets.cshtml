@@ -244,21 +244,21 @@
                                                                
 
                                                                 @if(@item.ticketStatusId==1){
-                                                                     <td style="text-align:center ;"> <span class="badge badge-purple" >@item.StatusName</span> </td>
+                                                                     <td style="text-align:center ;"> <span class="badge badge-purple" >@Localizer.GetString(@item.StatusName)</span> </td>
                                                                 }else if(@item.ticketStatusId==2){
-                                                                     <td style="text-align:center ;"> <span class="badge badge-Lightblue" >@item.StatusName</span> </td>
+                                                                     <td style="text-align:center ;"> <span class="badge badge-Lightblue" >@Localizer.GetString(@item.StatusName)</span> </td>
                                                                 }else if(@item.ticketStatusId==3){
-                                                                     <td style="text-align:center ;"> <span class="badge badge-warning" >@item.StatusName</span> </td>
+                                                                     <td style="text-align:center ;"> <span class="badge badge-warning" >@Localizer.GetString(@item.StatusName)</span> </td>
                                                                 }else if(@item.ticketStatusId==4){
-                                                            <td style="text-align:center ;"> <span class="badge badge-dark">@item.StatusName</span> </td>
+                                                            <td style="text-align:center ;"> <span class="badge badge-dark">@Localizer.GetString(@item.StatusName)</span> </td>
                                                                 }else if(@item.ticketStatusId==5){
-                                                            <td style="text-align:center ;"> <span class="badge badge-danger">@item.StatusName</span> </td>
+                                                            <td style="text-align:center ;"> <span class="badge badge-danger">@Localizer.GetString(@item.StatusName)</span> </td>
                                                                 }else if(@item.ticketStatusId==6){
-                                                                     <td style="text-align:center ;"> <span class="badge badge-orang" >@item.StatusName</span> </td>
+                                                                     <td style="text-align:center ;"> <span class="badge badge-orang" >@Localizer.GetString(@item.StatusName)</span> </td>
                                                             }
                                                             else if (@item.ticketStatusId == 8)
                                                             {
-                                                                <td style="text-align:center ;"> <span class="badge badge-blue">@item.StatusName</span> </td>
+                                                                <td style="text-align:center ;"> <span class="badge badge-blue">@Localizer.GetString(@item.StatusName)</span> </td>
                                                             }
 
                                                              
