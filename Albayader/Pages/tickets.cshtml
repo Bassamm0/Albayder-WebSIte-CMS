@@ -108,7 +108,9 @@
                                       
                                         <div class="input-group date" id="startDateHolder" data-target-input="nearest">
                                             <input type="text" class="form-control datetimepicker-input"
-                                                   data-target="#startDate" id="startDate" name="startDate" placeholder="Select Start Date" value="@Model.storeStartDate" />
+                                                   data-target="#startDate" id="startDate" name="startDate" 
+                                                  placeholder="@Localizer.GetString("Select_Start_Date")"
+                                                    value="@Model.storeStartDate" />
                                             <div class="input-group-append" data-target="#startDate" data-toggle="datetimepicker">
                                                 <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                             </div>
@@ -124,7 +126,9 @@
                                   
                                      <div class="input-group date" id="EndDateHolder" data-target-input="nearest">
                                         <input type="text" class="form-control datetimepicker-input" data-target="#endDate"
-                                        id="endDate" name="endDate" placeholder="Select End Date" value="@Model.storeEndDate" />
+                                        id="endDate" name="endDate"
+                                        placeholder="@Localizer.GetString("Select_End_Date")"
+                                         value="@Model.storeEndDate" />
                                         <div class="input-group-append" data-target="#endDate" data-toggle="datetimepicker">
                                             <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                         </div>
@@ -491,7 +495,9 @@
                                     <label>@Localizer.GetString("Select_Visit_Time") </label>
                                     <div class="input-group date" id="startDateHolder" data-target-input="nearest">
                                         <input type="text" class="form-control datetimepicker-input"
-                                               data-target="#VisitDate" id="VisitDate" name="VisitDate" placeholder="Select Visit Time" />
+                                               data-target="#VisitDate" id="VisitDate" name="VisitDate" 
+                                               placeholder="@Localizer.GetString("Select_Visit_Time")"
+                                              />
                                         <div class="input-group-append" data-target="#VisitDate" data-toggle="datetimepicker">
                                             <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                         </div>

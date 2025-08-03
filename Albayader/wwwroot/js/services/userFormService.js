@@ -11,7 +11,7 @@ export function getCountries(APIURL) {
         async: false,
         success(data) {
             const list = Array.isArray(data) ? data : JSON.parse(data);
-            $('#ddCountry, #ddNationality').html('<option value="">Select  Country  ...</option>');
+            $('#ddCountry, #ddNationality').html(`<option value="">${window.i18n?._Select_Country}</option>`);
             list.forEach(({ name, countryId }) => {
                 const text = $.trim(name);
                 populate(text, countryId, '#ddNationality');
@@ -38,7 +38,7 @@ export function getPositions(APIURL) {
         async: false,
         success(data) {
             const list = Array.isArray(data) ? data : JSON.parse(data);
-            $('#ddPosition').html('<option value="">Select  position  ...</option>');
+            $('#ddPosition').html(`<option value="">${window.i18n?._Select_Position}</option>`);
             list.forEach(({ name, positionId }) => {
                 const text = $.trim(name);
                 populate(text, positionId, '#ddPosition');
@@ -63,7 +63,7 @@ export function getCompanyBranch(APIURL, jtoken, companyId) {
         },
         success(data) {
             const list = Array.isArray(data) ? data : JSON.parse(data);
-            $('#ddBranch').html('<option value="">Select  Branch  ...</option>');
+            $('#ddBranch').html(`<option value="">${window.i18n?._Select_Branch}</option>`);
             list.forEach(({ branchName, branchId }) => {
                 const text = $.trim(branchName);
                 populate(text, branchId, '#ddBranch');
@@ -88,7 +88,7 @@ export function emailValidation(APIURL, jtoken, email, onSuccess) {
         },
         success(data) {
             if (data) {
-                $("#emailErrorMessage").html('Sorry the email already exist, please use another email.');
+                $("#emailErrorMessage").html(window.i18n?._Sorry_the_email_already_exist_please_use_another_email);
                 toastr.warning("User already exist.");
             } else {
                 onSuccess();

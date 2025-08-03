@@ -2,19 +2,19 @@
     // Date
     $.validator.addMethod('australianDate', value =>
         !value || /^(0?[1-9]|1[012])[- /.](0?[1-9]|[12][0-9]|3[01])[- /.](19|20)?[0-9]{2}$/.test(value),
-        'Please use mm/dd/yyyy format'
+        window.i18n._Please_use_mm_format
     );
 
     // Numbers
     $.validator.addMethod('decimal', value =>
         !value || /^-?[0-9]{0,6}(\.[0-9]{1,7})?$/.test(value),
-        'Invalid decimal format (max 6.7 digits)'
+        window.i18n._Invalid_decimal_format_max_digits
     );
 
     // File types
     $.validator.addMethod('imageAndDoc', value =>
         !value || /\.(jpg|gif|png|bmp|pdf|txt|docx?|xlsx?)$/i.test(value),
-        'Only images/documents allowed'
+        window.i18n._Only_images_documents_allowed
     );
 
 	$.validator.addMethod(
@@ -28,7 +28,7 @@
 			}
 
 		},
-		"Please enter correct value from 0 -255"
+		window.i18n._Please_enter_correct_value_from
 	);
 	// Smallint 
 	$.validator.addMethod(
@@ -40,7 +40,7 @@
 			else
 				return false
 		},
-		"Please enter smallint value."
+		window.i18n._Please_enter_smallint_value
 	);
 	// int 
 	$.validator.addMethod(
@@ -52,7 +52,7 @@
 			else
 				return false
 		},
-		"Please enter  int value."
+		window.i18n._Please_enter_int_value
 	);
 	// bit 
 	$.validator.addMethod(
@@ -64,7 +64,7 @@
 			else
 				return false
 		},
-		"Please enter 0 or 1."
+		window.i18n._Please_enter_0_or_1
 	);
 	// file images 
 	$.validator.addMethod(
@@ -76,7 +76,7 @@
 			else
 				return false
 		},
-		"Sorry only images are allowed ."
+		window.i18n._Sorry_only_images_are_allowed
 	);
 	// file rH 
 	$.validator.addMethod(
@@ -88,7 +88,7 @@
 			else
 				return false
 		},
-		"Sorry only rh file are allowed ."
+		window.i18n._Sorry_only_rh_file_are_allowed
 	);
 	// file rH 
 	$.validator.addMethod(
@@ -100,7 +100,7 @@
 			else
 				return false
 		},
-		"Sorry only images and (pdf),(txt),(doc),(xsl),(docx),(xslx) file are allowed ."
+		window.i18n._Sorry_only_images_and_pdf_txt_doc
 	);
 
 
@@ -113,5 +113,5 @@
 
 			return isNaN(value) && isNaN($(params).val())
 				|| (Number(value) > Number($(params).val()));
-		}, 'Must be greater than {0}.');
+		}, window.i18n._Must_be_greater_than +"{0}.")
 };

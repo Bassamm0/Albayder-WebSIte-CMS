@@ -24,7 +24,7 @@ $(document).ready(() => {
         if ($("#UserForm").valid()) {
             const logoFile = $("#logoFile")[0].files[0];
             if (logoFile) {
-                $('#uploadError').html('Please upload or remove the selected file before save');
+                $('#uploadError').html(window.i18n?._Please_upload_or_remove_the_selected_picture_before_save);
                 e.preventDefault();
                 return;
             }
@@ -73,7 +73,7 @@ $(document).ready(() => {
 
     $("body").on("click", "#UploadLogobtn", function () {
         if (!$("#logoFile")[0].files[0]) {
-            $('#uploadError').html('Please select a file to upload.');
+            $('#uploadError').html(window.i18n?._Please_select_a_file_to_upload);
             return;
         }
 
@@ -93,7 +93,7 @@ $(document).ready(() => {
             },
             success(data) {
                 $("#fileProgress").hide();
-                $("#lblMessage").html(`<b>${data}</b> has been uploaded.`);
+                $("#lblMessage").html(`<b>${data}</b>${window.i18n?._has_been_uploaded}`);
                 $("#uploadedfile").val(data);
                 $('#uploadError').html('');
                 $('#logoFile').val('');
@@ -115,7 +115,7 @@ $(document).ready(() => {
     });
 
     $("body").on("click", "#RemoveLogobtn", function () {
-        $('#logoFile').next('label').html('Select a file');
+        $('#logoFile').next('label').html(window.i18n?._Select_a_file);
         $('#logoFile').val('');
         $('#RemoveLogobtn, #UploadLogobtn').hide();
     });

@@ -17,7 +17,7 @@ $(document).ready(() => {
     try {
       $('#ddCompanies').empty();
       const companies = await fetchCompanies();
-      $('#ddCompanies').append('<option value="">Select Client Company  ...</option>');
+      $('#ddCompanies').append(`<option value="">${window.i18n?._Select_Client_Company}</option>`);
       for (const c of companies) {
         populate($.trim(c.name), c.companyID, '#ddCompanies');
       }
@@ -29,7 +29,7 @@ $(document).ready(() => {
   const loadBranches = async (companyId) => {
     $('#ddBranch').empty();
     const branches = await fetchCompanyBranches(companyId);
-    $('#ddBranch').append('<option value="">Select Branch ...</option>');
+    $('#ddBranch').append(`<option value="">${window.i18n?._Select_Branch}</option>`);
     for (const b of branches) {
       populate($.trim(b.branchName), b.branchId, '#ddBranch');
     }
@@ -39,7 +39,7 @@ $(document).ready(() => {
     try {
       $('#ddUsers').empty();
       const users = await fetchOwnerUsers();
-      $('#ddUsers').append('<option value="">Select Report Creator ...</option>');
+      $('#ddUsers').append(`<option value="">${window.i18n?._Select_Creator}</option>`);
       for (const u of users) {
         populate($.trim(`${u.firstName} ${u.lastname}`), u.userId, '#ddUsers');
       }

@@ -12,12 +12,12 @@
         },
         messages: {
             LoginEmailName: {
-                required: "Please enter a email address",
-                email: "Please enter a valid email address"
+                required: window.i18n._Please_enter_a_email_address,
+                email: window.i18n._Please_enter_a_valid_email_address
             },
             LoginPasswordName: {
-                required: "Please provide a password",
-                minlength: "Your password must be at least 8 characters long"
+                required: window.i18n._Please_provide_a_password,
+                minlength: window.i18n._Your_password_must_be_at_least
             },
         },
         errorElement: 'span',

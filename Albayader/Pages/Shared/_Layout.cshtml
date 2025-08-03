@@ -2,12 +2,59 @@
 @using AlbayaderWeb.Resources
 @using AlbayaderWeb.Services
 @using System.Globalization
+@using System.Text.Json
 @inject SharedResourceService Localizer
 
 @{
     var fullReturnUrl = Context.Request.Path + Context.Request.QueryString;
 }
-
+{
+    <script>
+        window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
+            _This_field_is_required = Localizer["This_field_is_required"],
+            _Please_fix_this_field = Localizer["Please_fix_this_field"],
+            _Please_enter_a_valid_email_address = Localizer["Please_enter_a_valid_email_address"],
+            _Please_enter_a_valid_URL = Localizer["Please_enter_a_valid_URL"],
+            _Please_enter_a_valid_date = Localizer["Please_enter_a_valid_date"],
+            _Please_enter_a_valid_date_ISO = Localizer["Please_enter_a_valid_date_ISO"],
+            _Please_enter_a_valid_number = Localizer["Please_enter_a_valid_number"],
+            _Please_enter_only_digits = Localizer["Please_enter_only_digits"],
+            _Please_enter_the_same_value_again = Localizer["Please_enter_the_same_value_again"],
+            _Please_enter_no_more_than = Localizer["Please_enter_no_more_than"],
+            _characters = Localizer["characters"],
+            _Please_enter_at_least = Localizer["Please_enter_at_least"],
+            _Please_enter_a_value_between = Localizer["Please_enter_a_value_between"],
+            _Please_enter_a_value_less_than_or_equal_to = Localizer["Please_enter_a_value_less_than_or_equal_to"],
+            _Please_enter_a_value_greater_than_or_equal_to = Localizer["Please_enter_a_value_greater_than_or_equal_to"],
+            _Please_enter_a_multiple_of = Localizer["Please_enter_a_multiple_of"],
+            _characters_long = Localizer["characters_long"],
+            _Please_enter_a_email_address = Localizer["Please_enter_a_email_address"],
+            _Please_provide_a_password = Localizer["Please_provide_a_password"],
+            _Your_password_must_be_at_least = Localizer["Your_password_must_be_at_least"],
+            _Please_use_mm_format = Localizer["Please_use_mm_format"],
+            _Invalid_decimal_format_max_digits = Localizer["Invalid_decimal_format_max_digits"],
+            
+            _Only_images_documents_allowed = Localizer["Only_images_documents_allowed"],
+            _Please_enter_correct_value_from = Localizer["Please_enter_correct_value_from"],
+            _Please_enter_smallint_value = Localizer["Please_enter_smallint_value"],
+            _Please_enter_int_value = Localizer["Please_enter_int_value"],
+            _Please_enter_0_or_1 = Localizer["Please_enter_0_or_1"],
+            _Sorry_only_images_are_allowed = Localizer["Sorry_only_images_are_allowed"],
+            _Sorry_only_rh_file_are_allowed = Localizer["Sorry_only_rh_file_are_allowed"],
+            _Sorry_only_images_and_pdf_txt_doc = Localizer["Sorry_only_images_and_pdf_txt_doc"],
+            _Must_be_greater_than = Localizer["Must_be_greater_than"],
+            _Browse = Localizer["Browse"],
+            _Remove = Localizer["Remove"],
+            _Cancel = Localizer["Cancel"],
+            _Upload = Localizer["Upload"],
+            _Search=Localizer["Search"],//important to load datatable
+            _Next=Localizer["Next"],//important to load datatable
+            _Previous=Localizer["Previous"],//important to load datatable
+         
+           
+        }));
+    </script>
+}
 <!DOCTYPE html>
 <html>
 
@@ -86,6 +133,7 @@
                                 </option>
                                 <option value="ar" selected="@(CultureInfo.CurrentUICulture.Name == "ar")">العربية
                                 </option>
+                                
                             </select>
                         </form>
                     </div>
@@ -513,7 +561,7 @@
 
     <input type="hidden" id="utoken" name="utoken" value="@Context.Session.GetString("token")" />
 
-    <script src="plugins/jquery-validation/jquery.validate.min.js"></script>
+    <script src="plugins/jquery-validation/jquery.validate.js"></script>
     <script src="plugins/jquery-validation/additional-methods.min.js"></script>
     <!-- AdminLTE App -->
     <script src="js/adminlte.min.js"></script>

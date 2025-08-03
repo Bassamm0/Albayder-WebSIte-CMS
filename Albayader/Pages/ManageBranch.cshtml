@@ -2,6 +2,7 @@
 @model AlbayaderWeb.Pages.ManageBranchModel
 @using AlbayaderWeb.Services
 @using System.Globalization
+@using System.Text.Json
 @inject SharedResourceService Localizer
 @{
     ViewData["Title"] =@Localizer.GetString("Manage_Company_Branchs");
@@ -10,6 +11,17 @@
 @{
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
+}
+
+@section LocalizationStrings {
+    <script>
+        window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
+            _Please_upload_or_remove_the_selected_picture_before_save = Localizer["Please_upload_or_remove_the_selected_picture_before_save"],
+            _Select_Country = Localizer["Select_Country"],
+   
+  
+        }));
+    </script>
 }
             <!-- Tempusdominus Bootstrap 4 -->
   <link rel="stylesheet" href="plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
@@ -62,7 +74,7 @@
                   <div class="col">
                    <div class="form-group">
                     <label for="companyname">@Localizer.GetString("Branch_Name")</label>
-                    <input type="text" class="form-control" name="BranchName" id="BranchName" placeholder="Enter Company Name" value="@Model._branch.BranchName" />
+                    <input type="text" class="form-control" name="BranchName" id="BranchName" placeholder=@Localizer.GetString("Enter_Branch_Name") value="@Model._branch.BranchName" />
                   </div>
                    <div class="form-group">
                     <label>@Localizer.GetString("Emirates")</label>
@@ -81,16 +93,16 @@
                
                   <div class="form-group">
                     <label for="lat">@Localizer.GetString("District")</label>
-                    <input type="text" class="form-control" name="District" id="District" placeholder="Enter District" value="@Model._branch.District"/>
+                    <input type="text" class="form-control" name="District" id="District" placeholder=@Localizer.GetString("Enter_District") value="@Model._branch.District"/>
                   </div>
 
                   <div class="form-group">
                     <label for="lat">@Localizer.GetString("Latitude")</label>
-                    <input type="text" class="form-control" name="latitude" id="latitude" placeholder="Enter Latitude" value="@Model._branch.Latitude"/>
+                    <input type="text" class="form-control" name="latitude" id="latitude" placeholder=@Localizer.GetString("Enter_Latitude") value="@Model._branch.Latitude"/>
                   </div>
                   <div class="form-group">
                     <label for="long">@Localizer.GetString("Longitude")</label>
-                    <input type="text" class="form-control" name="longitude" id="longitude" placeholder="Enter Longitude" value="@Model._branch.Longitude"/>
+                    <input type="text" class="form-control" name="longitude" id="longitude" placeholder=@Localizer.GetString("Enter_Longitude") value="@Model._branch.Longitude"/>
                   </div>
                  </div>
                      
@@ -115,7 +127,7 @@
                     <div class="col">
                    <div class="form-group">
                     <label for="companyname">@Localizer.GetString("Branch_Name")</label>
-                    <input type="text" class="form-control" name="BranchName" id="BranchName" placeholder="Enter Branch Name" value="" />
+                    <input type="text" class="form-control" name="BranchName" id="BranchName" placeholder=@Localizer.GetString("Enter_Branch_Name") value="" />
                   </div>
                    <div class="form-group">
                     <label>@Localizer.GetString("Emirates")</label>
@@ -134,17 +146,17 @@
                
                   <div class="form-group">
                     <label for="lat">@Localizer.GetString("District")</label>
-                    <input type="text" class="form-control" name="District" id="District" placeholder="Enter District" value=""/>
+                    <input type="text" class="form-control" name="District" id="District" placeholder=@Localizer.GetString("Enter_District") value=""/>
                   </div>
 
                 
                   <div class="form-group">
                     <label for="lat">@Localizer.GetString("Latitude")</label>
-                    <input type="text" class="form-control" name="latitude" id="latitude" placeholder="Enter Latitude" value=""/>
+                    <input type="text" class="form-control" name="latitude" id="latitude" placeholder=@Localizer.GetString("Enter_Latitude") value=""/>
                   </div>
                   <div class="form-group">
                     <label for="long">@Localizer.GetString("Longitude")</label>
-                    <input type="text" class="form-control" name="longitude" id="longitude" placeholder="Enter Longitude" value=""/>
+                    <input type="text" class="form-control" name="longitude" id="longitude" placeholder=@Localizer.GetString("Enter_Longitude") value=""/>
                   </div>
           
 
@@ -176,12 +188,12 @@
             <div class="row" style="float: right;"> 
                   <div class="col">
               <div style="padding: 20px;float:left">
-            <a href='branchs?companyid=@Model.CompanyId&companyName=@Model.CompanyName' class="btn btn-block btn-default btn-lg" style="width: 200px;">Cancel</a>
+            <a href='branchs?companyid=@Model.CompanyId&companyName=@Model.CompanyName' class="btn btn-block btn-default btn-lg" style="width: 200px;">@Localizer.GetString("Cancel")</a>
 
              </div>
 
            <div style="padding: 20px;float:left">
-            <button type="button" id="SaveBranch" class="btn btn-block btn-info btn-lg" style="width: 200px;">Save</button>
+            <button type="button" id="SaveBranch" class="btn btn-block btn-info btn-lg" style="width: 200px;">@Localizer.GetString("Save")</button>
 
              </div>
              </div>

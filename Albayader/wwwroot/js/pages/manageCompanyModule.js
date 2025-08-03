@@ -17,7 +17,7 @@ $(document).ready(() => {
         if ($("#CompanyForm").valid()) {
             const logoFile = $("#logoFile")[0].files[0];
             if (logoFile != null) {
-                $('#uploadError').html('Please upload or remove the selected file before save');
+                $('#uploadError').html(window.i18n?._Please_upload_or_remove_the_selected_picture_before_save);
                 e.preventDefault();
             } else {
                 $('#CompanyForm').submit();

@@ -16,7 +16,7 @@
         success: (data) => {
             const countries = typeof data === 'string' ? JSON.parse(data) : data;
 
-            $countryDropdown.append('<option value="">Select Country ...</option>');
+            $countryDropdown.append(`<option value="">${window.i18n?._Select_Country}<option>`);
 
             countries.forEach(({ countryId, name }) => {
                 const isSelected = selectedCountryId && countryId == selectedCountryId ? 'selected' : '';

@@ -2,6 +2,7 @@
 @model AlbayaderWeb.Pages.preventiveStartModel
 @using AlbayaderWeb.Services
 @using System.Globalization
+@using System.Text.Json
 @inject SharedResourceService Localizer
 @{
   ViewData["Title"] = Localizer.GetString("Service_Initaition");
@@ -9,6 +10,19 @@
 @{
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
+}
+
+
+@section LocalizationStrings {
+    <script>
+        window.i18n = @Html.Raw(JsonSerializer.Serialize(new {
+            _Select_Client_Company = Localizer["Select_Client_Company"],
+            _Delete = Localizer["Delete"],
+            _Select_Branch = Localizer["Select_Branch"],
+            _Select_Creator = Localizer["Select_Creator"],
+  
+        }));
+    </script>
 }
 <style>
   .dropdown-menu {
