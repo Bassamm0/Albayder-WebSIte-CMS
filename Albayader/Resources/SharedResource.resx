@@ -1630,4 +1630,7 @@
   <data name="exceeds_maximum_allowed_limit_of" xml:space="preserve">
     <value>exceeds maximum allowed limit of</value>
   </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
 </root>
