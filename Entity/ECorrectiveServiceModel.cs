@@ -35,6 +35,8 @@ namespace Entity
         public string? CreaterName { get; set; }
         [NotMapped]
         public string? StatusAfterName { get; set; }
+         [NotMapped]
+        public string? StatusAfterNameAr { get; set; }
         [NotMapped]
         public string? TechnicianName { get; set; }
         [NotMapped]

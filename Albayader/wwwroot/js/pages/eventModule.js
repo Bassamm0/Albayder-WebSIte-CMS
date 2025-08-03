@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('Unable to get event:', error);
         }
     };
-
+let eventType=''
     const renderEventDetails = (data) => {
         const isServiceEvent = [1, 2].includes(data.eventTypeId);
         const techname = isServiceEvent 
@@ -88,12 +88,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const branchName = isServiceEvent
             ? `<li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Branch}:</span> ${data.branchName}</li>`
             : '';
-
+                if(window.currentCulture === 'ar') {
+                        eventType=data.eventTypeAr
+                    }else{
+                    eventType=data.eventType
+                    }
         const html = `
             <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Title}:</span> ${data.title}</li>
             <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Start_Date}:</span> ${data.eventStartDate}</li>
             <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._End_Date}:</span> ${data.eventEndDate}</li>
-            <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Type}:</span> ${data.eventType}</li>
+            <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Type}:</span> 
+            ${eventType}
+            </li>
             ${techname}
             ${branchName}
             <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Description}:</span> ${data.description}</li>

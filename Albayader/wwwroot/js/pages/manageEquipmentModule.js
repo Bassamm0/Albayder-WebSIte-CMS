@@ -23,7 +23,11 @@ function initFormValidation() {
         rules: {
             EquipmentName: {
                 required: true,
-                maxlength: 50
+                maxlength: 120
+            },
+            EquipmentNameAr: {
+                required: true,
+                maxlength: 120
             }
         },
         errorElement: 'span',

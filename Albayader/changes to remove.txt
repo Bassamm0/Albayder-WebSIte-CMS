@@ -28,6 +28,7 @@ Severity
 SeverityNameAr
 
 
+
 SiteVistType
 VistTypeNameAr
 
@@ -46,5 +47,9 @@ AMCTypeNameAr
 
 Positions
 NameAr
+
+
+Equipments
+
 
 

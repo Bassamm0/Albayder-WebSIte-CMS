@@ -129,6 +129,7 @@ namespace AlbayaderWeb.Pages
                 try
                 {
                     postEquipment.Name = Request.Form["EquipmentName"];
+                    postEquipment.NameAr = Request.Form["EquipmentNameAr"];
 
                     
                     postEquipment.EquipmentId = Convert.ToInt16(Request.Form["hdEquipmentId"]);
@@ -149,6 +150,7 @@ namespace AlbayaderWeb.Pages
                 try
                 {
                     postEquipment.Name = Request.Form["EquipmentName"];
+                    postEquipment.NameAr = Request.Form["EquipmentNameAr"];
 
                    
                     postEquipment.EquipmentId = Convert.ToInt16(Request.Form["hdEquipmentId"]);

@@ -11,6 +11,7 @@
 @{
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
+  var lang= CultureInfo.CurrentUICulture.Name;
 }
 <link rel="stylesheet" href="~/plugins/lightBox/touchTouch.css">
 
@@ -154,13 +155,31 @@
                                     
                                     <div class="col" style="padding-left: 0px;">
                                         <div class="text-primary">
-                                            <i class="fa-solid fa-gear"></i> <label class="primary" > @Html.DisplayFor(modelItem => item.EquipmentName) </label>
+                                            <i class="fa-solid fa-gear"></i> <label class="primary" > 
+                                                 @if(lang == "ar")
+                                                {
+                                                    @item.EquipmentNameAr
+                                                }
+                                                else
+                                                {   
+                                                @item.EquipmentName 
+                                                }
+                                                
+                                                 </label>
                                         </div>
                                     </div>
 
                                     <div class="col" style="white-space: nowrap;">
 
-                                        <label >@Localizer.GetString("Equipment_Type"):</label> @item.EquipmentTypeName
+                                        <label >@Localizer.GetString("Equipment_Type"):</label> 
+                                        @if(lang == "ar")
+                                                {
+                                                     @item.EquipmentTypeNameAr
+                                                }
+                                                else
+                                                {   
+                                                     @item.EquipmentTypeName
+                                                }
 
                                     </div>
                                 
@@ -377,7 +396,20 @@
                                 <div class="form-group">
                                     <i class="fa-solid fa-battery-full"></i> <label class="ServiceViewHeaders">@Localizer.GetString("Status_After_Service"):</label>
 
-                                    <label style="font-size:20px;font-weight:bold">@Model._service.StatusAfterName</label>
+                                    <label style="font-size:20px;font-weight:bold">
+                                        
+                                         @if(lang == "ar")
+                                           
+                                                {
+                                                     @Model._service.StatusAfterNameAr
+                                                }
+                                                else
+                                                {   
+                                                     @Model._service.StatusAfterName
+                                                }
+                  
+                                        
+                                        </label>
 
                                 </div>
 

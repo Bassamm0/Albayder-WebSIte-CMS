@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'border-color': currColor
         });
     });
-
+let  eventType=''
     const getEvent = (EventId) => {
         let html = '';
         const uri = `${APIURL}calendarevent/geteventById`;
@@ -146,11 +146,20 @@ document.addEventListener('DOMContentLoaded', () => {
             const branchName = (data.eventTypeId == 1 || data.eventTypeId == 2)
                 ? `<li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Branch}:</span> ${data.branchName}</li>`
                 : '';
-
+                    if(window.currentCulture === 'ar') {
+                        eventType=data.eventTypeAr
+                    }else{
+                    eventType=data.eventType
+                    }
             html = `<li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Title}:</span> ${data.title}</li>
                    <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Start_Date}:</span> ${data.eventStartDate}</li>
                    <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._End_Date}:</span> ${data.eventEndDate}</li>
-                   <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Type}:</span> ${data.eventType}</li>
+
+                   <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Type}:</span> 
+                   
+                   ${eventType}
+                   </li>
+
                    ${techname}
                    ${branchName}
                    <li class="list-group-item"><span class='ViewDetailsTit'>${window.i18n?._Description}:</span> ${data.description}</li>

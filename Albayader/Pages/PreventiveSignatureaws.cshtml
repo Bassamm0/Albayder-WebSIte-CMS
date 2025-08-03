@@ -9,6 +9,7 @@
  @{
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
+  var lang= CultureInfo.CurrentUICulture.Name;
 }
 
 <link rel="stylesheet" href="~/plugins/lightBox/touchTouch.css">
@@ -107,7 +108,17 @@
 
                                     <div class="col-md-12" style="padding-left: 0px;">
                                         <div class="text-primary">
-                                            <i class="fa-solid fa-gear"></i> <label class="primary" style="font-size:30px;"> @Html.DisplayFor(modelItem => item.EquipmentName) </label>
+                                            <i class="fa-solid fa-gear"></i> <label class="primary" style="font-size:30px;"> 
+                                                
+                                                @if(lang == "ar")
+                                                {
+                                                    @item.EquipmentNameAr
+                                                }
+                                                else
+                                                {   
+                                                @item.EquipmentName 
+                                                }
+                                                 </label>
                                    
 
 
@@ -116,7 +127,16 @@
                                     <div class="dropdown-divider"></div>
                                     <div class="col-md-12">
 
-                                        <i class="fa-thin fa-gear"></i> <label class="ServiceViewHeaders"> @Localizer.GetString("Equipment_Type"):</label> @item.EquipmentTypeName
+                                        <i class="fa-thin fa-gear"></i> <label class="ServiceViewHeaders"> @Localizer.GetString("Equipment_Type"):</label>
+                                        @if(lang == "ar")
+                                                {
+                                                     @item.EquipmentTypeNameAr
+                                                }
+                                                else
+                                                {   
+                                                     @item.EquipmentTypeName
+                                                }
+                                        
 
                                     </div>
                                     <div class="dropdown-divider"></div>
@@ -336,7 +356,21 @@
                         <div class="form-group">
                             <i class="fa-solid fa-battery-full"></i> <label class="ServiceViewHeaders">@Localizer.GetString("Status_After_Service"):</label>
 
-                            <label >@Model._service.StatusAfterName</label>
+                            <label >
+                                
+                                            @if(lang == "ar")
+                                           
+                                                {
+                                                     @Model._service.StatusAfterNameAr
+                                                }
+                                                else
+                                                {   
+                                                     @Model._service.StatusAfterName
+                                                }
+                  
+
+                                
+                                </label>
 
                         </div>
 
@@ -392,7 +426,7 @@
                 <div id="SignatureMainHodler">
                     <div class="card card-default">
                         <div class="card-header">
-                            <h3 class="card-title">@Localizer.GetString("Client_Review ")</h3>
+                            <h3 class="card-title">@Localizer.GetString("Client_Review")</h3>
 
                             <div class="card-tools">
                                 <button type="button" class="btn btn-tool" data-card-widget="collapse">

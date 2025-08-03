@@ -14,9 +14,14 @@
             success: function (data, textStatus, xhr) {
                 var arrUpdates = (typeof data) == 'string' ? eval('(' + data + ')') : data;
                
-                $('#Equipments1').append('<option value="">Select  Equipments  ...</option>')
+                $('#Equipments1').append(`<option value="">${window.i18n._Select_Equipment}</option>`)
                  for (var i = 0; i < arrUpdates.length; i++) {
-                    text = $.trim(arrUpdates[i].name);
+                        if(window.currentCulture === 'ar') {
+                         text = $.trim(arrUpdates[i].nameAr);
+                        }else {
+                            text = $.trim(arrUpdates[i].name);
+                        }
+
                      val = arrUpdates[i].equipmentId;
                       populate(text, val, '#Equipments1');
                 }

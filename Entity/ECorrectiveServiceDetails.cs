@@ -36,12 +36,19 @@ namespace Entity
         public List<EServicePictures>? servicePictures { get; set; }
         [NotMapped]
         public string? EquipmentName { get; set; }
+         [NotMapped]
+        public string? EquipmentNameAr { get; set; }
 
         [NotMapped]
         public string? ConditionName { get; set; }
+         [NotMapped]
+        public string? ConditionNameAr { get; set; }
+
 
         [NotMapped]
         public string? EquipmentTypeName { get; set; }
+ [NotMapped]
+        public string? EquipmentTypeNameAr { get; set; }
 
 
 

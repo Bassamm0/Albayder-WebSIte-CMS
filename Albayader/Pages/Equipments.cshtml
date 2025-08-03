@@ -7,6 +7,7 @@
      ViewData["Title"] = @Localizer.GetString("Equipments");
 }
 @{
+
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
 }
@@ -88,8 +89,14 @@
 
                                                         <tr>
                                                             
-                                                            
-                                                            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                                                            @if(@System.Globalization.CultureInfo.CurrentUICulture.Name == "ar")
+                                                            {
+                                                                <td>@Html.DisplayFor(modelItem => item.NameAr)</td>
+                                                            }
+                                                            else
+                                                            {
+                                                                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                                                            }
                                                        
                                                  
                                                            

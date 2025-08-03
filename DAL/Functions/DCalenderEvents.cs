@@ -57,6 +57,7 @@ namespace DAL.Functions
                             if (dataReader["TechnicainName"] != DBNull.Value) { oECalenderEvents.TechnicainName = (string)dataReader["TechnicainName"]; }
                             if (dataReader["BranchName"] != DBNull.Value) { oECalenderEvents.BranchName = (string)dataReader["BranchName"]; }
                             if (dataReader["eventType"] != DBNull.Value) { oECalenderEvents.eventType = (string)dataReader["eventType"]; }
+                            if (dataReader["eventTypeAr"] != DBNull.Value) { oECalenderEvents.eventTypeAr = (string)dataReader["eventTypeAr"]; }
 
                             users.Add(oECalenderEvents);
                         }
@@ -116,6 +117,7 @@ namespace DAL.Functions
                             if (dataReader["BranchName"] != DBNull.Value) { oECalenderEvents.BranchName = (string)dataReader["BranchName"]; }
                             if (dataReader["eventType"] != DBNull.Value) { oECalenderEvents.eventType = (string)dataReader["eventType"]; }
                             if (dataReader["statusId"] != DBNull.Value) { oECalenderEvents.statusId = (int)dataReader["statusId"]; }
+                            if (dataReader["eventTypeAr"] != DBNull.Value) { oECalenderEvents.eventTypeAr = (string)dataReader["eventTypeAr"]; }
 
 
                             users.Add(oECalenderEvents);
@@ -290,6 +292,7 @@ namespace DAL.Functions
                             if (dataReader["TechnicainName"] != DBNull.Value) { oECalenderEvents.TechnicainName = (string)dataReader["TechnicainName"]; }
                             if (dataReader["BranchName"] != DBNull.Value) { oECalenderEvents.BranchName = (string)dataReader["BranchName"]; }
                             if (dataReader["eventType"] != DBNull.Value) { oECalenderEvents.eventType = (string)dataReader["eventType"]; }
+                            if (dataReader["eventTypeAr"] != DBNull.Value) { oECalenderEvents.eventTypeAr = (string)dataReader["eventTypeAr"]; }
                             if (dataReader["compnayId"] != DBNull.Value) { oECalenderEvents.compnayId = (int)dataReader["compnayId"]; }
                             if (dataReader["statusId"] != DBNull.Value) { oECalenderEvents.statusId = (int)dataReader["statusId"]; }
 

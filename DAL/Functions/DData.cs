@@ -39,6 +39,7 @@ namespace DAL.Functions
                             EEquipments oEEquipments = new EEquipments();
                             if (dataReader["EquipmentId"] != DBNull.Value) { oEEquipments.EquipmentId = (int)dataReader["EquipmentId"]; }
                             if (dataReader["Name"] != DBNull.Value) { oEEquipments.Name = (string)dataReader["Name"]; }
+                            if (dataReader["NameAr"] != DBNull.Value) { oEEquipments.NameAr = (string)dataReader["NameAr"]; }
                            
 
                             Equipments.Add(oEEquipments);
@@ -129,6 +130,7 @@ namespace DAL.Functions
 
                             if (dataReader["EquipmentId"] != DBNull.Value) { oEEquipments.EquipmentId = (int)dataReader["EquipmentId"]; }
                             if (dataReader["Name"] != DBNull.Value) { oEEquipments.Name = (string)dataReader["Name"]; }
+                            if (dataReader["NameAr"] != DBNull.Value) { oEEquipments.NameAr = (string)dataReader["NameAr"]; }
 
 
                         }
@@ -154,6 +156,7 @@ namespace DAL.Functions
             {
                 context.Equipments.Attach(_Equipment);
                 context.Entry(_Equipment).Property(x => x.Name).IsModified = true;
+                context.Entry(_Equipment).Property(x => x.NameAr).IsModified = true;
 
                 await context.SaveChangesAsync();
             }

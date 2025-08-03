@@ -1209,7 +1209,7 @@ namespace DAL.Functions
 
                     StringBuilder sQuery = new StringBuilder();
                     sQuery.Append("select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName,UT.PictureFileName, ");
-                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,ST.ServiceTypeName ,SR.*,STF.StatusAfterName  from services SR ");
+                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,ST.ServiceTypeName ,SR.*,STF.StatusAfterName,STF.StatusAfterNameAr  from services SR ");
                     sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
                     sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
                     sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
@@ -1244,6 +1244,7 @@ namespace DAL.Functions
                             if (dataReader["Remark"] != DBNull.Value) { oEServiceModel.Remark = (string)dataReader["Remark"]; }
                             if (dataReader["StatusAfterId"] != DBNull.Value) { oEServiceModel.StatusAfterId = (int)dataReader["StatusAfterId"]; }
                             if (dataReader["StatusAfterName"] != DBNull.Value) { oEServiceModel.StatusAfterName = (string)dataReader["StatusAfterName"]; }
+                            if (dataReader["StatusAfterNameAr"] != DBNull.Value) { oEServiceModel.StatusAfterNameAr = (string)dataReader["StatusAfterNameAr"]; }
                             if (dataReader["SupervisourName"] != DBNull.Value) { oEServiceModel.SupervisourName = (string)dataReader["SupervisourName"]; }
                             if (dataReader["SupervisourFeedback"] != DBNull.Value) { oEServiceModel.SupervisourFeedback = (string)dataReader["SupervisourFeedback"]; }
                             if (dataReader["SupervisourSignature"] != DBNull.Value) { oEServiceModel.SupervisourSignature = (string)dataReader["SupervisourSignature"]; }
@@ -1284,7 +1285,7 @@ namespace DAL.Functions
 
                     StringBuilder sQuery = new StringBuilder();
                     sQuery.Append("select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName,UT.PictureFileName, ");
-                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,ST.ServiceTypeName ,SVT.*,SR.*,STF.StatusAfterName  from services SR ");
+                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,ST.ServiceTypeName ,SVT.*,SR.*,STF.StatusAfterName,STF.StatusAfterNameAr  from services SR ");
                     sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
                     sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
                     sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
@@ -1320,6 +1321,7 @@ namespace DAL.Functions
                             if (dataReader["Remark"] != DBNull.Value) { oEServiceModel.Remark = (string)dataReader["Remark"]; }
                             if (dataReader["StatusAfterId"] != DBNull.Value) { oEServiceModel.StatusAfterId = (int)dataReader["StatusAfterId"]; }
                             if (dataReader["StatusAfterName"] != DBNull.Value) { oEServiceModel.StatusAfterName = (string)dataReader["StatusAfterName"]; }
+                            if (dataReader["StatusAfterNameAr"] != DBNull.Value) { oEServiceModel.StatusAfterNameAr = (string)dataReader["StatusAfterNameAr"]; }
                             if (dataReader["SiteVistTypeId"] != DBNull.Value) { oEServiceModel.SiteVistTypeId = (int)dataReader["SiteVistTypeId"]; }
                             if (dataReader["VistTypeName"] != DBNull.Value) { oEServiceModel.VistTypeName = (string)dataReader["VistTypeName"]; }
                             if (dataReader["SupervisourName"] != DBNull.Value) { oEServiceModel.SupervisourName = (string)dataReader["SupervisourName"]; }
@@ -1782,7 +1784,7 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.AppendFormat("  select EQ.Name EquipmentName,* from ServiceDetails  SD  ");
+                    sQuery.AppendFormat("  select EQ.Name EquipmentName,EQ.NameAr EquipmentNameAr,* from ServiceDetails  SD  ");
                     sQuery.AppendFormat(" inner join Equipments EQ on EQ.EquipmentId=SD.EquipmentId ");
                     sQuery.AppendFormat(" inner join EquipmentType ET on ET.EquipmentTypeId=SD.EquipmentTypeId ");
                     sQuery.AppendFormat("  where SD.ServiceId={0} and SD.EndDate is null", serviceId);
@@ -1814,7 +1816,9 @@ namespace DAL.Functions
                             if (dataReader["model"] != DBNull.Value) { oEServiceDetails.model = (string)dataReader["model"]; }
                            
                             if (dataReader["EquipmentName"] != DBNull.Value) { oEServiceDetails.EquipmentName = (string)dataReader["EquipmentName"]; }
+                            if (dataReader["EquipmentNameAr"] != DBNull.Value) { oEServiceDetails.EquipmentNameAr = (string)dataReader["EquipmentNameAr"]; }
                             if (dataReader["EquipmentTypeName"] != DBNull.Value) { oEServiceDetails.EquipmentTypeName = (string)dataReader["EquipmentTypeName"]; }
+                            if (dataReader["EquipmentTypeNameAr"] != DBNull.Value) { oEServiceDetails.EquipmentTypeNameAr = (string)dataReader["EquipmentTypeNameAr"]; }
                             if (dataReader["EquipmentTypeId"] != DBNull.Value) { oEServiceDetails.EquipmentTypeId = (int)dataReader["EquipmentTypeId"]; }
 
                             oEServiceDetails.MaterialsUsed = getMaterialsUsed(oEServiceDetails.ServiceDetailId);
@@ -1847,7 +1851,7 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.AppendFormat(" select *,EQ.Name EquipmentName from CorrectiveServiceDetails CS  ");
+                    sQuery.AppendFormat(" select *,EQ.Name EquipmentName,EQ.NameAr EquipmentNameAr from CorrectiveServiceDetails CS  ");
                     sQuery.AppendFormat(" inner join Equipments EQ on EQ.EquipmentId=CS.EquipmentId ");
                     sQuery.AppendFormat("  inner join Condition CO on CO.ConditionId=CS.ConditionId");
                     sQuery.AppendFormat("  inner join EquipmentType EQT on EQT.EquipmentTypeId=CS.EquipmentTypeId");
@@ -1876,8 +1880,11 @@ namespace DAL.Functions
                             if (dataReader["SerialNo"] != DBNull.Value) { oEServiceDetails.SerialNo = (string)dataReader["SerialNo"]; }
                             if (dataReader["ProblemReported"] != DBNull.Value) { oEServiceDetails.ProblemReported = (string)dataReader["ProblemReported"]; }
                             if (dataReader["EquipmentName"] != DBNull.Value) { oEServiceDetails.EquipmentName = (string)dataReader["EquipmentName"]; }
+                            if (dataReader["EquipmentNameAr"] != DBNull.Value) { oEServiceDetails.EquipmentNameAr = (string)dataReader["EquipmentNameAr"]; }
                             if (dataReader["ConditionName"] != DBNull.Value) { oEServiceDetails.ConditionName = (string)dataReader["ConditionName"]; }
+                            if (dataReader["ConditionNameAr"] != DBNull.Value) { oEServiceDetails.ConditionNameAr = (string)dataReader["ConditionNameAr"]; }
                             if (dataReader["EquipmentTypeName"] != DBNull.Value) { oEServiceDetails.EquipmentTypeName = (string)dataReader["EquipmentTypeName"]; }
+                            if (dataReader["EquipmentTypeNameAr"] != DBNull.Value) { oEServiceDetails.EquipmentTypeNameAr = (string)dataReader["EquipmentTypeNameAr"]; }
                             if (dataReader["AMCTypeId"] != DBNull.Value) { oEServiceDetails.AMCTypeId = (int)dataReader["AMCTypeId"]; }
                             oEServiceDetails.MaterialsUsed = getCorrectMaterialsUsed(oEServiceDetails.CorrectiveServiceDetailsId);
                              oEServiceDetails.servicePictures = getCorrectiveServicePictures(oEServiceDetails.CorrectiveServiceDetailsId);

@@ -34,6 +34,8 @@ namespace Entity
         [NotMapped]
         public string? eventType { get; set; }
         [NotMapped]
+        public string? eventTypeAr { get; set; }
+        [NotMapped]
         public int? compnayId { get; set; }
 
     }

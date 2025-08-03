@@ -9,6 +9,7 @@
 @{
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
+   var lang= CultureInfo.CurrentUICulture.Name;
 }
 <link rel="stylesheet" href="~/plugins/lightBox/touchTouch.css">
 
@@ -171,7 +172,7 @@
                                         </div>
                                         <div class="dropdown-divider"></div>
                                         <div class="col-sm">
-                                            <span class="labelsView"> @Localizer.GetString("Type"): </span>@Model._service.ServiceTypeName
+                                            <span class="labelsView"> @Localizer.GetString("Type"): </span>@Localizer.GetString(@Model._service.ServiceTypeName)
                                         </div>
                                         <div class="dropdown-divider"></div>
 
@@ -193,7 +194,16 @@
                                      
                                         <div class="col" style="padding-left: 0px;">
                                             <div class="text-primary">
-                                                <i class="fa-solid fa-gear"></i> <label class="primary" > @item.EquipmentName </label>
+                                                <i class="fa-solid fa-gear"></i> <label class="primary" > 
+                                                   @if(lang == "ar")
+                                                {
+                                                    @item.EquipmentNameAr
+                                                }
+                                                else
+                                                {   
+                                                     @item.EquipmentName 
+                                                }
+                                                    </label>
 
                                             </div>
                                         </div>
@@ -207,17 +217,35 @@
                                         </div>
                                         <div class="col" style="white-space: nowrap;">
 
-                                             <label class="">@Localizer.GetString("Equipment_Type"):</label> @item.EquipmentTypeName
+                                             <label class="">@Localizer.GetString("Equipment_Type"):</label> 
+                                              @if(lang == "ar")
+                                                {
+                                                     @item.EquipmentTypeNameAr
+                                                }
+                                                else
+                                                {   
+                                                     @item.EquipmentTypeName
+                                                }
+
 
                                         </div>
                                         <div class="row">
                                             <div class="col">
 
-                                                <i class="fa-solid fa-wrench"></i> <label class="">@Localizer.GetString("AMC_Type"): </label>@(@item.AMCTypeId == 1 ? "AMC" : "Non-AMC")
+                                                <i class="fa-solid fa-wrench"></i> <label class="">@Localizer.GetString("AMC_Type"): </label>@(@item.AMCTypeId == 1 ? @Localizer.GetString("AMC") : @Localizer.GetString("Non-AMC"))
 
                                             </div>
                                         <div class="col">
-                                            <span class="labelsView">@Localizer.GetString("Condition"): </span>@item.ConditionName
+                                            <span class="labelsView">@Localizer.GetString("Condition"): </span>
+                                            @if(lang == "ar")
+                                                {
+                                                     @item.ConditionNameAr
+                                                }
+                                                else
+                                                {   
+                                                     @item.ConditionName
+                                                }
+                                         
                                         </div>
                                        
                                    
@@ -362,7 +390,17 @@
                                         </div>
                                         <div class="dropdown-divider"></div>
                                         <div class="col-md-12">
-                                            <span class="labelsView"> @Localizer.GetString("Status_After_Service"):</span> @Model._service.StatusAfterName
+                                            <span class="labelsView"> @Localizer.GetString("Status_After_Service"):</span> 
+                                            @if(lang == "ar")
+                                           
+                                                {
+                                                     @Model._service.StatusAfterNameAr
+                                                }
+                                                else
+                                                {   
+                                                     @Model._service.StatusAfterName
+                                                }
+                  
                                         </div>
                                         <div class="dropdown-divider"></div>
                                         <div class="col-md-12">

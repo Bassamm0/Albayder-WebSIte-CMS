@@ -13,6 +13,7 @@ namespace Entity
         [Key]
         public int EquipmentId { get; set; }
         public string Name { get; set; }
+        public string NameAr { get; set; }
 
         public DateTime? EndDate { get; set; }
 

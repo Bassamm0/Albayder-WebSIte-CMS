@@ -10,6 +10,8 @@
 @{
   var isRTL = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
   var dir = isRTL ? "rtl" : "ltr";
+   var lang= CultureInfo.CurrentUICulture.Name;
+  
 }
 
 @section LocalizationStrings {
@@ -114,7 +116,17 @@
                                                             <td>@Html.DisplayFor(modelItem => item.title)</td>
                                                             <td>@Html.DisplayFor(modelItem => item.eventStartDate)</td>
                                                             <td>@Html.DisplayFor(modelItem => item.eventEndDate)</td>
-                                                            <td>@Html.DisplayFor(modelItem => item.eventType)</td>
+                                                            <td> 
+                                                              
+                                                                 @if(lang == "ar")
+                                                {
+                                                              @Localizer.GetString(item.eventTypeAr)
+
+                                                }else{
+                                                              @Localizer.GetString(item.eventType)
+
+                                                }
+                                                              </td>
                                                             <td>@Html.DisplayFor(modelItem => item.description)</td>
                                                            
                                                  
