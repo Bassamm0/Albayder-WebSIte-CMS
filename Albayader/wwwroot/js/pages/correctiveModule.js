@@ -25,19 +25,19 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#ddStatusAfter').select2();
     $('#Equipments1').select2();
     $('#MaterialUsed1').select2({
-        placeholder: 'Select Materials Used...'
+        placeholder: window.i18n?._Select_Materials_Used
     });
 
     $('#ddCondition1').select2({
-        placeholder: 'Select Current Condition...'
+        placeholder:  window.i18n?._Select_Condition
     });
 
     $('#ddType1').select2({
-        placeholder: 'Select the Equipment Type...'
+        placeholder: window.i18n?._Select_Equipment_Type
     });
 
     $('#ddAMCType1').select2({
-        placeholder: 'Select Current AMC...'
+        placeholder: window.i18n?._Select_AMC_Type
     });
 
     $('#reportedDate1').datetimepicker({

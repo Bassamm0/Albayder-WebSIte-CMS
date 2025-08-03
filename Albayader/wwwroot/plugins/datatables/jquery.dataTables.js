@@ -11658,7 +11658,7 @@
 			 *      } );
 			 *    } );
 			 */
-			"sInfo": window.i18n._Showing  +"_START_"+ window.i18n._to +"_END_"+ window.i18n._of +"_TOTAL_"+ window.i18n._entries,
+			"sInfo": window.i18n._Showing  +" _START_ "+ window.i18n._to +" _END_ "+ window.i18n._of +" _TOTAL_ "+ window.i18n._entries,
 	
 	
 			/**
@@ -11679,7 +11679,7 @@
 			 *      } );
 			 *    } );
 			 */
-			"sInfoEmpty": window.i18n._Showing +"0"+ window.i18n._to +"0"+ window.i18n._of +"0"+ window.i18n,
+			"sInfoEmpty": window.i18n._Showing +" 0 "+ window.i18n._to +" 0 "+ window.i18n._of +" 0 "+ window.i18n,
 	
 	
 			/**
