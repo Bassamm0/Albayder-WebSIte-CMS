@@ -1606,4 +1606,13 @@
   <data name="entries" xml:space="preserve">
     <value>entries</value>
   </data>
+  <data name="Enter_Call_Reported_By" xml:space="preserve">
+    <value>Enter Call Reported By</value>
+  </data>
+  <data name="Enter_Serial_No" xml:space="preserve">
+    <value>Enter Serial No</value>
+  </data>
+  <data name="Enter_Model" xml:space="preserve">
+    <value>Enter Model</value>
+  </data>
 </root>

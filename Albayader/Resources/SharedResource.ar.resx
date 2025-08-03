@@ -1606,4 +1606,13 @@
   <data name="entries" xml:space="preserve">
     <value>الإدخالات</value>
   </data>
+  <data name="Enter_Call_Reported_By" xml:space="preserve">
+    <value>أدخل المكالمة التي تم الإبلاغ عنها بواسطة</value>
+  </data>
+  <data name="Enter_Serial_No" xml:space="preserve">
+    <value>أدخل الرقم التسلسلي</value>
+  </data>
+  <data name="Enter_Model" xml:space="preserve">
+    <value>أدخل النموذج</value>
+  </data>
 </root>
