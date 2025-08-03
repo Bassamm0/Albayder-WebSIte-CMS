@@ -551,7 +551,7 @@
     <value>تسجيل الدخول إلى خدمة البيادر</value>
   </data>
   <data name="Sign_In" xml:space="preserve">
-    <value>تسجيل الدخول</value>
+    <value>دخول</value>
   </data>
   <data name="I_forgot_my_password" xml:space="preserve">
     <value>لقد نسيت كلمة المرور</value>
@@ -1103,7 +1103,7 @@
     <value>الموردين</value>
   </data>
   <data name="Partner" xml:space="preserve">
-    <value>&#x8;</value>
+    <value>شريك</value>
   </data>
   <data name="main_Page_Scroll" xml:space="preserve">
     <value>التمرير في الصفحة الرئيسية</value>
@@ -1357,10 +1357,10 @@
   <data name="Back" xml:space="preserve">
     <value>العودة</value>
   </data>
-  <data name="_Select_Materials_Used" xml:space="preserve">
+  <data name="Select_Materials_Used" xml:space="preserve">
     <value>اختر المواد المستخدمة</value>
   </data>
-  <data name="_Select_Materials_Required" xml:space="preserve">
+  <data name="Select_Materials_Required" xml:space="preserve">
     <value>حدد المواد المطلوبة</value>
   </data>
   <data name="Select_Equipment_Type" xml:space="preserve">
@@ -1396,7 +1396,202 @@
   <data name="Select_AMC_Type" xml:space="preserve">
     <value>حدد  نوع الصيانة السنوية</value>
   </data>
-  <data name="_Please_select_the_required_fields" xml:space="preserve">
+  <data name="Please_select_the_required_fields" xml:space="preserve">
     <value>الرجاء تحديد الحقول المطلوبة</value>
+  </data>
+  <data name="Equipment_NameAr" xml:space="preserve">
+    <value>اسم المعدات</value>
+  </data>
+  <data name="Select_Equipment" xml:space="preserve">
+    <value>اختر المعدات</value>
+  </data>
+  <data name="Preventive_Report_View" xml:space="preserve">
+    <value>عرض التقرير الوقائي</value>
+  </data>
+  <data name="Select_Start_Date" xml:space="preserve">
+    <value>حدد تاريخ البدء</value>
+  </data>
+  <data name="Select_End_Date" xml:space="preserve">
+    <value>حدد تاريخ الانتهاء</value>
+  </data>
+  <data name="Select_Client_Company" xml:space="preserve">
+    <value>اختر شركة العميل</value>
+  </data>
+  <data name="Select_Creator" xml:space="preserve">
+    <value>حدد المنشئ</value>
+  </data>
+  <data name="Enter_Company_Name" xml:space="preserve">
+    <value>أدخل اسم الشركة</value>
+  </data>
+  <data name="Enter_City" xml:space="preserve">
+    <value>أدخل المدينة</value>
+  </data>
+  <data name="Enter_Street_Name" xml:space="preserve">
+    <value>أدخل اسم الشارع</value>
+  </data>
+  <data name="Enter_Street_No" xml:space="preserve">
+    <value>أدخل رقم الشارع</value>
+  </data>
+  <data name="Enter_Tell_No._97165618131" xml:space="preserve">
+    <value>أدخل رقم الهاتف 97165618131</value>
+  </data>
+  <data name="Enter_Fax_No._97165618132" xml:space="preserve">
+    <value>أدخل رقم الفاكس 97165618132</value>
+  </data>
+  <data name="Enter_Latitude" xml:space="preserve">
+    <value>أدخل خط العرض</value>
+  </data>
+  <data name="Enter_Longitude" xml:space="preserve">
+    <value>أدخل خط الطول</value>
+  </data>
+  <data name="Select_Country" xml:space="preserve">
+    <value>اختر البلد</value>
+  </data>
+  <data name="Enter_Branch_Name" xml:space="preserve">
+    <value>أدخل اسم الفرع</value>
+  </data>
+  <data name="Enter_District" xml:space="preserve">
+    <value>أدخل المنطقة</value>
+  </data>
+  <data name="Enter_First_Name" xml:space="preserve">
+    <value>أدخل الاسم الأول</value>
+  </data>
+  <data name="Enter_Last_Name" xml:space="preserve">
+    <value>أدخل اسم العائلة</value>
+  </data>
+  <data name="Enter_Email" xml:space="preserve">
+    <value>أدخل البريد الإلكتروني</value>
+  </data>
+  <data name="Enter_Mobile" xml:space="preserve">
+    <value>أدخل الجوال</value>
+  </data>
+  <data name="Enter_password" xml:space="preserve">
+    <value>أدخل كلمة المرور</value>
+  </data>
+  <data name="Enter_confirm_password" xml:space="preserve">
+    <value>أدخل تأكيد كلمة المرور</value>
+  </data>
+  <data name="Select_The_Role" xml:space="preserve">
+    <value>حدد الدور</value>
+  </data>
+  <data name="Select_Position" xml:space="preserve">
+    <value>حدد وظيفة التعيين</value>
+  </data>
+  <data name="Sorry_the_email_already_exist_please_use_another_email" xml:space="preserve">
+    <value>عذرا، البريد الإلكتروني موجود بالفعل، يرجى استخدام بريد إلكتروني آخر</value>
+  </data>
+  <data name="Please_select_a_file_to_upload" xml:space="preserve">
+    <value>الرجاء تحديد الملف لتحميله</value>
+  </data>
+  <data name="has_been_uploaded" xml:space="preserve">
+    <value>تم تحميله</value>
+  </data>
+  <data name="Select_a_file" xml:space="preserve">
+    <value>حدد ملفًا</value>
+  </data>
+  <data name="This_field_is_required" xml:space="preserve">
+    <value>هذا الحقل مطلوب</value>
+  </data>
+  <data name="Please_fix_this_field" xml:space="preserve">
+    <value>يرجى إصلاح هذا المجال</value>
+  </data>
+  <data name="Please_enter_a_valid_email_address" xml:space="preserve">
+    <value>يرجى إدخال عنوان بريد إلكتروني صالح</value>
+  </data>
+  <data name="Please_enter_a_valid_URL" xml:space="preserve">
+    <value>الرجاء إدخال عنوان URL صالح</value>
+  </data>
+  <data name="Please_enter_a_valid_date" xml:space="preserve">
+    <value>الرجاء إدخال تاريخ صالح</value>
+  </data>
+  <data name="Please_enter_a_valid_date_ISO" xml:space="preserve">
+    <value>الرجاء إدخال تاريخ صالح (ISO)</value>
+  </data>
+  <data name="Please_enter_a_valid_number" xml:space="preserve">
+    <value>الرجاء إدخال رقم صالح</value>
+  </data>
+  <data name="Please_enter_only_digits" xml:space="preserve">
+    <value>الرجاء إدخال الأرقام فقط</value>
+  </data>
+  <data name="Please_enter_the_same_value_again" xml:space="preserve">
+    <value>الرجاء إدخال الأرقام فقط</value>
+  </data>
+  <data name="Please_enter_no_more_than" xml:space="preserve">
+    <value>الرجاء إدخال ما لا يزيد عن حرفًا</value>
+  </data>
+  <data name="Please_enter_at_least" xml:space="preserve">
+    <value>الرجاء إدخال على الأقل</value>
+  </data>
+  <data name="Please_enter_a_value_between" xml:space="preserve">
+    <value>الرجاء إدخال قيمة بين</value>
+  </data>
+  <data name="and" xml:space="preserve">
+    <value>و</value>
+  </data>
+  <data name="characters_long" xml:space="preserve">
+    <value>أحرف طويلة</value>
+  </data>
+  <data name="Please_enter_a_value_less_than_or_equal_to" xml:space="preserve">
+    <value>الرجاء إدخال قيمة أقل من أو تساوي</value>
+  </data>
+  <data name="Please_enter_a_value_greater_than_or_equal_to" xml:space="preserve">
+    <value>الرجاء إدخال قيمة أكبر من أو تساوي</value>
+  </data>
+  <data name="Please_enter_a_multiple_of" xml:space="preserve">
+    <value>الرجاء إدخال مضاعفات</value>
+  </data>
+  <data name="Please_enter_a_email_address" xml:space="preserve">
+    <value>الرجاء إدخال عنوان البريد الإلكتروني</value>
+  </data>
+  <data name="Please_provide_a_password" xml:space="preserve">
+    <value>الرجاء تقديم كلمة المرور</value>
+  </data>
+  <data name="Your_password_must_be_at_least" xml:space="preserve">
+    <value>يجب أن تكون كلمة المرور الخاصة بك مكونة من 8 أحرف على الأقل</value>
+  </data>
+  <data name="Please_use_mm_format" xml:space="preserve">
+    <value>الرجاء استخدام تنسيق mm/dd/yyyy</value>
+  </data>
+  <data name="Invalid_decimal_format_max_digits" xml:space="preserve">
+    <value>تنسيق عشري غير صالح (الحد الأقصى 6.7 رقمًا)</value>
+  </data>
+  <data name="Only_images_documents_allowed" xml:space="preserve">
+    <value>مسموح بالصور والوثائق فقط</value>
+  </data>
+  <data name="Please_enter_correct_value_from" xml:space="preserve">
+    <value>الرجاء إدخال القيمة الصحيحة من 0 إلى 255</value>
+  </data>
+  <data name="Please_enter_smallint_value" xml:space="preserve">
+    <value>الرجاء إدخال قيمة صغيرة</value>
+  </data>
+  <data name="Please_enter_int_value" xml:space="preserve">
+    <value>الرجاء إدخال قيمة int</value>
+  </data>
+  <data name="Please_enter_0_or_1" xml:space="preserve">
+    <value>الرجاء إدخال 0 أو 1</value>
+  </data>
+  <data name="Sorry_only_images_are_allowed" xml:space="preserve">
+    <value>عذرا، الصور فقط مسموح بها</value>
+  </data>
+  <data name="Sorry_only_rh_file_are_allowed" xml:space="preserve">
+    <value>عذرا، الملفات rh فقط هي المسموح بها</value>
+  </data>
+  <data name="Sorry_only_images_and_pdf_txt_doc" xml:space="preserve">
+    <value>عذرا، يُسمح فقط بالصور وملفات (pdf)، (txt)، (doc)، (xls)، (docx)، (xlsx)</value>
+  </data>
+  <data name="Must_be_greater_than" xml:space="preserve">
+    <value>يجب أن يكون أكبر من</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>تصفح</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>السابق</value>
   </data>
 </root>
