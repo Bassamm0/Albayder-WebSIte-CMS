@@ -1633,4 +1633,7 @@
   <data name="Password" xml:space="preserve">
     <value>كلمة المرور</value>
   </data>
+  <data name="Confirm_Password" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
 </root>
