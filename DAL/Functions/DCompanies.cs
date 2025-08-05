@@ -234,6 +234,7 @@ namespace DAL.Functions
                             ECountries oECountries = new ECountries();
                             if (dataReader["CountryId"] != DBNull.Value) { oECountries.CountryId = (int)dataReader["CountryId"]; }
                             if (dataReader["Name"] != DBNull.Value) { oECountries.Name = (string)dataReader["Name"]; }
+                            if (dataReader["NameAr"] != DBNull.Value) { oECountries.NameAr = (string)dataReader["NameAr"]; }
                             if (dataReader["sortname"] != DBNull.Value) { oECountries.sortname = (string)dataReader["sortname"]; }
                             if (dataReader["Internationaldialing"] != DBNull.Value) { oECountries.Internationaldialing = (string)dataReader["Internationaldialing"]; }
                         

@@ -4,6 +4,7 @@ export function populate(text, val, controlId) {
 }
 
 export function getCountries(APIURL) {
+    let displayName;
     $.ajax({
         url: `${APIURL}company/getcountries`,
         type: 'GET',
@@ -12,10 +13,17 @@ export function getCountries(APIURL) {
         success(data) {
             const list = Array.isArray(data) ? data : JSON.parse(data);
             $('#ddCountry, #ddNationality').html(`<option value="">${window.i18n?._Select_Country}</option>`);
-            list.forEach(({ name, countryId }) => {
+            list.forEach(({ name, countryId,nameAr }) => {
+
+                if(window.currentCulture === 'ar') {
+                        displayName=nameAr
+                    }else{
+                    displayName=name
+                    }
+                  
                 const text = $.trim(name);
-                populate(text, countryId, '#ddNationality');
-                populate(text, countryId, '#ddCountry');
+                populate(displayName, countryId, '#ddNationality');
+                populate(displayName, countryId, '#ddCountry');
             });
         },
         error(jqXhr) {
@@ -31,6 +39,7 @@ export function getCountries(APIURL) {
 }
 
 export function getPositions(APIURL) {
+     let displayName;
     $.ajax({
         url: `${APIURL}user/getpostions`,
         type: 'GET',
@@ -38,9 +47,16 @@ export function getPositions(APIURL) {
         async: false,
         success(data) {
             const list = Array.isArray(data) ? data : JSON.parse(data);
+            console.log(data)
             $('#ddPosition').html(`<option value="">${window.i18n?._Select_Position}</option>`);
-            list.forEach(({ name, positionId }) => {
-                const text = $.trim(name);
+            list.forEach(({ name, positionId,nameAr }) => {
+                  if(window.currentCulture === 'ar') {
+                        displayName=nameAr
+                    }else{
+                    displayName=name
+                    }
+               
+                const text = $.trim(displayName);
                 populate(text, positionId, '#ddPosition');
             });
         },

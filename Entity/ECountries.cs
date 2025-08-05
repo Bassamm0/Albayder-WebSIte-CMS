@@ -14,6 +14,8 @@ namespace Entity
         public int CountryId { get; set; }
         [StringLength(150, ErrorMessage = "Name cannot be longer than 150 characters.")]
         public string ?Name { get; set; }
+         [StringLength(150, ErrorMessage = "Name cannot be longer than 150 characters.")]
+        public string ?NameAr { get; set; }
 
         [StringLength(3, ErrorMessage = "Name cannot be longer than 150 characters.")]
         public string ?sortname { get; set; }

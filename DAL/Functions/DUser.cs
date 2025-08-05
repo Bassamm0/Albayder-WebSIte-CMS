@@ -1124,6 +1124,7 @@ namespace DAL.Functions
                             EPositions positions = new EPositions();
                             if (dataReader["PositionId"] != DBNull.Value) { positions.PositionId = (int)dataReader["PositionId"]; }
                             if (dataReader["Name"] != DBNull.Value) { positions.Name = (string)dataReader["Name"]; }
+                            if (dataReader["NameAr"] != DBNull.Value) { positions.NameAr = (string)dataReader["NameAr"]; }
 
 
 

@@ -10,6 +10,7 @@ namespace Entity
     {
         public int PositionId { get; set; }
         public string Name { get; set; }
+        public string NameAr { get; set; }
            
     }
 }
