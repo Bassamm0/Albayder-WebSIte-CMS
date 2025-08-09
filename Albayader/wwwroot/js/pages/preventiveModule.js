@@ -11,13 +11,14 @@ $(document).ready(() => {
   $("#ddStatusAfter").select2();
   $("#Equipments1").select2();
   $("#MaterialUsed1").select2({
-    placeholder: "Select Materials Used...",
+    placeholder: window.i18n?._Select_Materials_Used
   });
   $("#Rquiredmaterials1").select2({
     placeholder: "Select Materials Required...",
+     placeholder: window.i18n?._Select_Materials_Required
   });
   $("#ddType1").select2({
-    placeholder: "Select the Equipment Type...",
+   placeholder: window.i18n?._Select_Equipment_Type
   });
 
   let cn = 1;
