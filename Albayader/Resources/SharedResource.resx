@@ -1636,4 +1636,13 @@
   <data name="Confirm_Password" xml:space="preserve">
     <value>Confirm Password</value>
   </data>
+  <data name="Enter_your_name" xml:space="preserve">
+    <value>Enter your name</value>
+  </data>
+  <data name="Enter_your_mobile" xml:space="preserve">
+    <value>Enter your mobile</value>
+  </data>
+  <data name="Enter_your_email" xml:space="preserve">
+    <value>Enter your email</value>
+  </data>
 </root>

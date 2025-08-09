@@ -227,7 +227,7 @@
     <value>نوع المعدات</value>
   </data>
   <data name="Feedback" xml:space="preserve">
-    <value>تغذية راجعة</value>
+    <value>تعليق</value>
   </data>
   <data name="Id_copy" xml:space="preserve">
     <value>نسخة الهوية</value>
@@ -1635,5 +1635,14 @@
   </data>
   <data name="Confirm_Password" xml:space="preserve">
     <value>تأكيد كلمة المرور</value>
+  </data>
+  <data name="Enter_your_name" xml:space="preserve">
+    <value>أدخل اسمك</value>
+  </data>
+  <data name="Enter_your_mobile" xml:space="preserve">
+    <value>أدخل هاتفك المحمول</value>
+  </data>
+  <data name="Enter_your_email" xml:space="preserve">
+    <value>أدخل بريدك الإلكتروني</value>
   </data>
 </root>
