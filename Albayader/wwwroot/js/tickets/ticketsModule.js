@@ -23,11 +23,10 @@ document.addEventListener("DOMContentLoaded", () => {
         autoWidth: false,
         ordering: false,
         buttons: ["copy", "csv", "excel", "pdf", "print"],
-      })
-      .buttons()
-      .container()
-      .appendTo("#DrasftTbl_wrapper .col-md-6:eq(0)");
-  };
+      }).buttons().container().appendTo('#DrasftTbl_wrapper .col-md-6:eq(0)');
+     
+   };
+
 
   // Form validations
   const setupValidations = () => {

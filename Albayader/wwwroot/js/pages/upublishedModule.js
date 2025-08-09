@@ -182,7 +182,6 @@ document.addEventListener("DOMContentLoaded", () => {
       },
     });
 
-    table.buttons().container().appendTo("#DrasftTbl_wrapper .col-md-6:eq(0)");
   };
 
   // Filter functions

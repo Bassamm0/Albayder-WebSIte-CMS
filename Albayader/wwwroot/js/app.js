@@ -1,11 +1,9 @@
-﻿import { configureToastr, showToast } from './modules/ui/toastService.js';
+﻿import { configureToastr } from './modules/ui/toastService.js';
 import { activateMenu } from './services/layout/menuService.js';
 import { setupResponsiveElements } from './modules/utils/coreUtils.js';
-import { resetForm, resetErrorValidation } from './modules/utils/formUtils.js';
 import { registerCustomValidations } from './modules/validation/customRules.js';
-
 import { configureLoginValidation } from './modules/validation/loginValidation.js';
-import { APIURL, jtoken } from './config.js';
+
 
 export const initLoginPage = () => {
     // Set timezone

@@ -1046,7 +1046,7 @@
     <value>Thank You</value>
   </data>
   <data name="Service_Completed" xml:space="preserve">
-    <value>Service_Completed</value>
+    <value>Service Completed</value>
   </data>
   <data name="return_to_dashboard" xml:space="preserve">
     <value>return to dashboard</value>
