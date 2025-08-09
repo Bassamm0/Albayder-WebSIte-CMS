@@ -1645,4 +1645,7 @@
   <data name="Enter_your_email" xml:space="preserve">
     <value>أدخل بريدك الإلكتروني</value>
   </data>
+  <data name="Enter_your_designation" xml:space="preserve">
+    <value>أدخل منصبك</value>
+  </data>
 </root>
