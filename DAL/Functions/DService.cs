@@ -354,6 +354,9 @@ namespace DAL.Functions
                     sQuery.Append(" INNER JOIN SiteVistType STV ON STV.SiteVistTypeId = SR.SiteVistTypeId ");
                     sQuery.Append(" LEFT JOIN StatusAfter STF ON STF.StatusAfterId = SR.StatusAfterId ");
                     sQuery.Append(" WHERE SR.StatusId = 5 ");
+                    sQuery.Append(" ORDER BY SR.CompletionDate DESC ");
+
+
           
           
 
