@@ -61,15 +61,18 @@ namespace AlbayaderWeb.Pages
 
             if (!string.IsNullOrEmpty(_service.CompletionDate))
             {
+                // Accept multiple input formats to avoid FormatException
                 var date = DateTime.ParseExact(
                     _service.CompletionDate,
-                    "M/d/yyyy h:mm:ss tt", // matches "7/26/2025 11:13:38 AM"
-                    CultureInfo.InvariantCulture
+                    new[] { "M/d/yyyy h:mm:ss tt", "MM/dd/yyyy h:mm:ss tt", "dd/MM/yyyy h:mm:ss tt" },
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None
                 );
 
+                // Convert to timezone and format to desired pattern
                 _service.CompletionDate = UtilityHelper
                     .convertUTCtoTimeZone(date, timezone)
-                    .ToString();
+                    .ToString("dd/MM/yyyy h:mm:ss tt");
             }
 
 

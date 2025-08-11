@@ -47,6 +47,8 @@ namespace AlbayaderWeb.Pages
             _service = await getService(ServiceId);
             //convert datetime to timezone          
             _service.CreatedDate = UtilityHelper.convertUTCtoTimeZone(_service.CreatedDate, timezone);
+           
+            
             _service.CompletionDate = UtilityHelper.convertUTCtoTimeZone(_service.CompletionDate ?? DateTime.Now, timezone);
 
 

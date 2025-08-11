@@ -1,13 +1,15 @@
-﻿using System;
+﻿using DAL.DataContext;
+using DAL.Interfaces;
+using Entity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Primitives;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
+using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using DAL.DataContext;
-using Entity;
-using DAL.Interfaces;
-using Microsoft.EntityFrameworkCore;
-using System.Data.Common;
 using static DAL.DALException;
 
 namespace DAL.Functions
@@ -331,18 +333,29 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append(" select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport, CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
-                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeName,ST.ServiceTypeNameAr, STF.StatusAfterName , STF.StatusAfterNameAr,STV.VistTypeName,STV.VistTypeNameAr ,SR.* from services SR ");
-                    sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
-                    sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
-                    sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
-                    sQuery.Append(" inner join Users UT on UT.UserId=SR.TechnicianId ");
-                    sQuery.Append(" left join users CRU on CRU.UserId=sr.createdByName ");
-                    sQuery.Append(" inner join ServiceType ST on ST.ServiceTypeId=SR.ServiceTypeId ");
-                    sQuery.Append(" inner join SiteVistType STV on STV.SiteVistTypeId=SR.SiteVistTypeId ");
-                    sQuery.Append(" left join StatusAfter STF on STF.StatusAfterId=SR.StatusAfterId ");
-                    sQuery.AppendFormat(" where SR.StatusId=5");
-                    sQuery.Append("  and SR.EndDate is null order by SR.CompletionDate desc ");
+                    sQuery.Append("SELECT ");
+                    sQuery.Append(" CONCAT_WS(' ', CRU.FirstName, CRU.Lastname) AS CreaterNameReport, ");
+                    sQuery.Append(" CONCAT_WS(' ', U.FirstName, U.Lastname) AS CreaterName, ");
+                    sQuery.Append(" CONCAT_WS(' ', UT.FirstName, UT.Lastname) AS TechnicianName, ");
+                    sQuery.Append(" BR.BranchName,CO.Name AS CompanyName,CO.CompanyId, ");
+                    sQuery.Append(" ST.ServiceTypeName,ST.ServiceTypeNameAr,STF.StatusAfterName,STF.StatusAfterNameAr, ");
+                    sQuery.Append(" STV.VistTypeName,STV.VistTypeNameAr, ");
+                    sQuery.Append(" SR.ServiceId,SR.ServiceTypeId,SR.StatusId, ");
+                    sQuery.Append(" SR.CreatedBy,  SR.TechnicianId,  SR.BranchId,  SR.CreatedDate,  SR.CompletionDate,  SR.Remark,  SR.StatusAfterId,  SR.SupervisourName, ");
+                    sQuery.Append(" SR.SupervisourSignature,  SR.SupervisourFeedback,  SR.SiteVistTypeId,  SR.SupervisourMobile,  SR.SupervisourIdCopy,  SR.SupervisourDesignation, ");
+                    sQuery.Append(" SR.Recommendation,  SR.ServiceRender,SR.RootOfCause,SR.createdByName,SR.createdByPhoto ");
+                    sQuery.Append(" FROM services SR ");
+                    sQuery.Append(" INNER JOIN Branchs BR ON BR.BranchId = SR.BranchId ");
+                    sQuery.Append(" INNER JOIN Companies CO ON CO.CompanyID = BR.CompnayId ");
+                    sQuery.Append(" INNER JOIN Users U ON U.UserId = SR.CreatedBy ");
+                    sQuery.Append(" INNER JOIN Users UT ON UT.UserId = SR.TechnicianId ");
+                    sQuery.Append(" LEFT JOIN Users CRU ON CRU.UserId = SR.CreatedByName ");
+                    sQuery.Append(" INNER JOIN ServiceType ST ON ST.ServiceTypeId = SR.ServiceTypeId ");
+                    sQuery.Append(" INNER JOIN SiteVistType STV ON STV.SiteVistTypeId = SR.SiteVistTypeId ");
+                    sQuery.Append(" LEFT JOIN StatusAfter STF ON STF.StatusAfterId = SR.StatusAfterId ");
+                    sQuery.Append(" WHERE SR.StatusId = 5 ");
+          
+          
 
                     command.CommandText = sQuery.ToString();
                     DbDataReader dataReader = command.ExecuteReader();
@@ -725,17 +738,40 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append("select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
-                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeName,ST.ServiceTypeNameAr, STF.StatusAfterName, STF.StatusAfterNameAr  ,STV.VistTypeName ,STV.VistTypeNameAr,SR.* from services SR ");
-                    sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
-                    sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
-                    sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
-                    sQuery.Append(" inner join Users UT on UT.UserId=SR.TechnicianId ");
-                    sQuery.Append(" left join users CRU on CRU.UserId=sr.createdByName ");
-                    sQuery.Append(" inner join ServiceType ST on ST.ServiceTypeId=SR.ServiceTypeId ");
-                    sQuery.Append(" inner join SiteVistType STV on STV.SiteVistTypeId=SR.SiteVistTypeId ");
-                    sQuery.Append(" left join StatusAfter STF on STF.StatusAfterId=SR.StatusAfterId ");
-                    sQuery.AppendFormat(" where SR.StatusId=5 and SR.CompletionDate between '{0}' and '{1}'", startDate, endDate);
+                    //sQuery.Append("select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
+                    //sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeName,ST.ServiceTypeNameAr, STF.StatusAfterName, STF.StatusAfterNameAr  ,STV.VistTypeName ,STV.VistTypeNameAr,SR.* from services SR ");
+                    //sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
+                    //sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
+                    //sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
+                    //sQuery.Append(" inner join Users UT on UT.UserId=SR.TechnicianId ");
+                    //sQuery.Append(" left join users CRU on CRU.UserId=sr.createdByName ");
+                    //sQuery.Append(" inner join ServiceType ST on ST.ServiceTypeId=SR.ServiceTypeId ");
+                    //sQuery.Append(" inner join SiteVistType STV on STV.SiteVistTypeId=SR.SiteVistTypeId ");
+                    //sQuery.Append(" left join StatusAfter STF on STF.StatusAfterId=SR.StatusAfterId ");
+                    //sQuery.AppendFormat(" where SR.StatusId=5 and SR.CompletionDate between '{0}' and '{1}'", startDate, endDate);
+                    //sQuery.Append("  and SR.EndDate is null order by SR.CompletionDate desc ");
+
+                    sQuery.Append("SELECT ");
+                    sQuery.Append(" CONCAT_WS(' ', CRU.FirstName, CRU.Lastname) AS CreaterNameReport, ");
+                    sQuery.Append(" CONCAT_WS(' ', U.FirstName, U.Lastname) AS CreaterName, ");
+                    sQuery.Append(" CONCAT_WS(' ', UT.FirstName, UT.Lastname) AS TechnicianName, ");
+                    sQuery.Append(" BR.BranchName,CO.Name AS CompanyName,CO.CompanyId, ");
+                    sQuery.Append(" ST.ServiceTypeName,ST.ServiceTypeNameAr,STF.StatusAfterName,STF.StatusAfterNameAr, ");
+                    sQuery.Append(" STV.VistTypeName,STV.VistTypeNameAr, ");
+                    sQuery.Append(" SR.ServiceId,SR.ServiceTypeId,SR.StatusId, ");
+                    sQuery.Append(" SR.CreatedBy,  SR.TechnicianId,  SR.BranchId,  SR.CreatedDate,  SR.CompletionDate,  SR.Remark,  SR.StatusAfterId,  SR.SupervisourName, ");
+                    sQuery.Append(" SR.SupervisourSignature,  SR.SupervisourFeedback,  SR.SiteVistTypeId,  SR.SupervisourMobile,  SR.SupervisourIdCopy,  SR.SupervisourDesignation, ");
+                    sQuery.Append(" SR.Recommendation,  SR.ServiceRender,SR.RootOfCause,SR.createdByName,SR.createdByPhoto ");
+                    sQuery.Append(" FROM services SR ");
+                    sQuery.Append(" INNER JOIN Branchs BR ON BR.BranchId = SR.BranchId ");
+                    sQuery.Append(" INNER JOIN Companies CO ON CO.CompanyID = BR.CompnayId ");
+                    sQuery.Append(" INNER JOIN Users U ON U.UserId = SR.CreatedBy ");
+                    sQuery.Append(" INNER JOIN Users UT ON UT.UserId = SR.TechnicianId ");
+                    sQuery.Append(" LEFT JOIN Users CRU ON CRU.UserId = SR.CreatedByName ");
+                    sQuery.Append(" INNER JOIN ServiceType ST ON ST.ServiceTypeId = SR.ServiceTypeId ");
+                    sQuery.Append(" INNER JOIN SiteVistType STV ON STV.SiteVistTypeId = SR.SiteVistTypeId ");
+                    sQuery.Append(" LEFT JOIN StatusAfter STF ON STF.StatusAfterId = SR.StatusAfterId ");
+                    sQuery.AppendFormat(" WHERE SR.StatusId = 5 and SR.CompletionDate between '{0}' and '{1}'", startDate, endDate);
                     sQuery.Append("  and SR.EndDate is null order by SR.CompletionDate desc ");
 
                     command.CommandText = sQuery.ToString();
@@ -800,18 +836,40 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append("select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
-                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,ST.ServiceTypeName,ST.ServiceTypeNameAr, STF.StatusAfterName ,STF.StatusAfterNameAr ,STV.VistTypeName ,STV.VistTypeNameAr ,SR.* from services SR ");
-                    sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
-                    sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
-                    sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
-                    sQuery.Append(" inner join Users UT on UT.UserId=SR.TechnicianId ");
-                    sQuery.Append(" left join users CRU on CRU.UserId=sr.createdByName ");
-                    sQuery.Append(" inner join ServiceType ST on ST.ServiceTypeId=SR.ServiceTypeId ");
-                    sQuery.Append(" inner join SiteVistType STV on STV.SiteVistTypeId=SR.SiteVistTypeId ");
-                    sQuery.Append(" left join StatusAfter STF on STF.StatusAfterId=SR.StatusAfterId ");
-                    sQuery.AppendFormat(" where SR.StatusId=5 and CO.CompanyID={0}", companyId);
+                    sQuery.Append("SELECT ");
+                    sQuery.Append(" CONCAT_WS(' ', CRU.FirstName, CRU.Lastname) AS CreaterNameReport, ");
+                    sQuery.Append(" CONCAT_WS(' ', U.FirstName, U.Lastname) AS CreaterName, ");
+                    sQuery.Append(" CONCAT_WS(' ', UT.FirstName, UT.Lastname) AS TechnicianName, ");
+                    sQuery.Append(" BR.BranchName,CO.Name AS CompanyName,CO.CompanyId, ");
+                    sQuery.Append(" ST.ServiceTypeName,ST.ServiceTypeNameAr,STF.StatusAfterName,STF.StatusAfterNameAr, ");
+                    sQuery.Append(" STV.VistTypeName,STV.VistTypeNameAr, ");
+                    sQuery.Append(" SR.ServiceId,SR.ServiceTypeId,SR.StatusId, ");
+                    sQuery.Append(" SR.CreatedBy,  SR.TechnicianId,  SR.BranchId,  SR.CreatedDate,  SR.CompletionDate,  SR.Remark,  SR.StatusAfterId,  SR.SupervisourName, ");
+                    sQuery.Append(" SR.SupervisourSignature,  SR.SupervisourFeedback,  SR.SiteVistTypeId,  SR.SupervisourMobile,  SR.SupervisourIdCopy,  SR.SupervisourDesignation, ");
+                    sQuery.Append(" SR.Recommendation,  SR.ServiceRender,SR.RootOfCause,SR.createdByName,SR.createdByPhoto ");
+                    sQuery.Append(" FROM services SR ");
+                    sQuery.Append(" INNER JOIN Branchs BR ON BR.BranchId = SR.BranchId ");
+                    sQuery.Append(" INNER JOIN Companies CO ON CO.CompanyID = BR.CompnayId ");
+                    sQuery.Append(" INNER JOIN Users U ON U.UserId = SR.CreatedBy ");
+                    sQuery.Append(" INNER JOIN Users UT ON UT.UserId = SR.TechnicianId ");
+                    sQuery.Append(" LEFT JOIN Users CRU ON CRU.UserId = SR.CreatedByName ");
+                    sQuery.Append(" INNER JOIN ServiceType ST ON ST.ServiceTypeId = SR.ServiceTypeId ");
+                    sQuery.Append(" INNER JOIN SiteVistType STV ON STV.SiteVistTypeId = SR.SiteVistTypeId ");
+                    sQuery.Append(" LEFT JOIN StatusAfter STF ON STF.StatusAfterId = SR.StatusAfterId ");
+                    sQuery.AppendFormat(" WHERE SR.StatusId = 5 and CO.CompanyID={0}", companyId);
                     sQuery.Append("  and SR.EndDate is null order by SR.CompletionDate desc ");
+                    //sQuery.Append("select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
+                    //sQuery.Append(" BR.BranchName,CO.Name CompanyName,ST.ServiceTypeName,ST.ServiceTypeNameAr, STF.StatusAfterName ,STF.StatusAfterNameAr ,STV.VistTypeName ,STV.VistTypeNameAr ,SR.* from services SR ");
+                    //sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
+                    //sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
+                    //sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
+                    //sQuery.Append(" inner join Users UT on UT.UserId=SR.TechnicianId ");
+                    //sQuery.Append(" left join users CRU on CRU.UserId=sr.createdByName ");
+                    //sQuery.Append(" inner join ServiceType ST on ST.ServiceTypeId=SR.ServiceTypeId ");
+                    //sQuery.Append(" inner join SiteVistType STV on STV.SiteVistTypeId=SR.SiteVistTypeId ");
+                    //sQuery.Append(" left join StatusAfter STF on STF.StatusAfterId=SR.StatusAfterId ");
+                    //sQuery.AppendFormat(" where SR.StatusId=5 and CO.CompanyID={0}", companyId);
+                    //sQuery.Append("  and SR.EndDate is null order by SR.CompletionDate desc ");
 
                     command.CommandText = sQuery.ToString();
                     DbDataReader dataReader = command.ExecuteReader();
@@ -885,18 +943,30 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append("select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
-                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,ST.ServiceTypeName,ST.ServiceTypeNamAr, STF.StatusAfterName , STF.StatusAfterNameAr ,STV.VistTypeName  ,STV.VistTypeNameAr,SR.* from services SR ");
-                    sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
-                    sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
-                    sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
-                    sQuery.Append(" inner join Users UT on UT.UserId=SR.TechnicianId ");
-                    sQuery.Append(" left join users CRU on CRU.UserId=sr.createdByName ");
-                    sQuery.Append(" inner join ServiceType ST on ST.ServiceTypeId=SR.ServiceTypeId ");
-                    sQuery.Append(" inner join SiteVistType STV on STV.SiteVistTypeId=SR.SiteVistTypeId ");
-                    sQuery.Append(" left join StatusAfter STF on STF.StatusAfterId=SR.StatusAfterId ");
-                    sQuery.AppendFormat(" where SR.StatusId=5 and BR.branchId={0}", branchId);
+                    sQuery.Append("SELECT ");
+                    sQuery.Append(" CONCAT_WS(' ', CRU.FirstName, CRU.Lastname) AS CreaterNameReport, ");
+                    sQuery.Append(" CONCAT_WS(' ', U.FirstName, U.Lastname) AS CreaterName, ");
+                    sQuery.Append(" CONCAT_WS(' ', UT.FirstName, UT.Lastname) AS TechnicianName, ");
+                    sQuery.Append(" BR.BranchName,CO.Name AS CompanyName,CO.CompanyId, ");
+                    sQuery.Append(" ST.ServiceTypeName,ST.ServiceTypeNameAr,STF.StatusAfterName,STF.StatusAfterNameAr, ");
+                    sQuery.Append(" STV.VistTypeName,STV.VistTypeNameAr, ");
+                    sQuery.Append(" SR.ServiceId,SR.ServiceTypeId,SR.StatusId, ");
+                    sQuery.Append(" SR.CreatedBy,  SR.TechnicianId,  SR.BranchId,  SR.CreatedDate,  SR.CompletionDate,  SR.Remark,  SR.StatusAfterId,  SR.SupervisourName, ");
+                    sQuery.Append(" SR.SupervisourSignature,  SR.SupervisourFeedback,  SR.SiteVistTypeId,  SR.SupervisourMobile,  SR.SupervisourIdCopy,  SR.SupervisourDesignation, ");
+                    sQuery.Append(" SR.Recommendation,  SR.ServiceRender,SR.RootOfCause,SR.createdByName,SR.createdByPhoto ");
+                    sQuery.Append(" FROM services SR ");
+                    sQuery.Append(" INNER JOIN Branchs BR ON BR.BranchId = SR.BranchId ");
+                    sQuery.Append(" INNER JOIN Companies CO ON CO.CompanyID = BR.CompnayId ");
+                    sQuery.Append(" INNER JOIN Users U ON U.UserId = SR.CreatedBy ");
+                    sQuery.Append(" INNER JOIN Users UT ON UT.UserId = SR.TechnicianId ");
+                    sQuery.Append(" LEFT JOIN Users CRU ON CRU.UserId = SR.CreatedByName ");
+                    sQuery.Append(" INNER JOIN ServiceType ST ON ST.ServiceTypeId = SR.ServiceTypeId ");
+                    sQuery.Append(" INNER JOIN SiteVistType STV ON STV.SiteVistTypeId = SR.SiteVistTypeId ");
+                    sQuery.Append(" LEFT JOIN StatusAfter STF ON STF.StatusAfterId = SR.StatusAfterId ");
+                    sQuery.AppendFormat(" WHERE SR.StatusId = 5 and BR.branchId={0}", branchId);
                     sQuery.Append("  and SR.EndDate is null order by SR.CompletionDate desc ");
+
+                   
 
                     command.CommandText = sQuery.ToString();
                     DbDataReader dataReader = command.ExecuteReader();
@@ -1056,19 +1126,45 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append("select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
-                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeNameST.ServiceTypeNameAr, STF.StatusAfterName, STF.StatusAfterNameAr ,STV.VistTypeName ,STV.VistTypeNameAr ,SR.* from services SR ");
-                    sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
-                    sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
-                    sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
-                    sQuery.Append(" inner join Users UT on UT.UserId=SR.TechnicianId ");
-                    sQuery.Append(" left join users CRU on CRU.UserId=sr.createdByName ");
-                    sQuery.Append(" inner join ServiceType ST on ST.ServiceTypeId=SR.ServiceTypeId ");
-                    sQuery.Append(" inner join SiteVistType STV on STV.SiteVistTypeId=SR.SiteVistTypeId ");
-                    sQuery.Append(" left join StatusAfter STF on STF.StatusAfterId=SR.StatusAfterId ");
+
+                    sQuery.Append("SELECT ");
+                    sQuery.Append(" CONCAT_WS(' ', CRU.FirstName, CRU.Lastname) AS CreaterNameReport, ");
+                    sQuery.Append(" CONCAT_WS(' ', U.FirstName, U.Lastname) AS CreaterName, ");
+                    sQuery.Append(" CONCAT_WS(' ', UT.FirstName, UT.Lastname) AS TechnicianName, ");
+                    sQuery.Append(" BR.BranchName,CO.Name AS CompanyName,CO.CompanyId, ");
+                    sQuery.Append(" ST.ServiceTypeName,ST.ServiceTypeNameAr,STF.StatusAfterName,STF.StatusAfterNameAr, ");
+                    sQuery.Append(" STV.VistTypeName,STV.VistTypeNameAr, ");
+                    sQuery.Append(" SR.ServiceId,SR.ServiceTypeId,SR.StatusId, ");
+                    sQuery.Append(" SR.CreatedBy,  SR.TechnicianId,  SR.BranchId,  SR.CreatedDate,  SR.CompletionDate,  SR.Remark,  SR.StatusAfterId,  SR.SupervisourName, ");
+                    sQuery.Append(" SR.SupervisourSignature,  SR.SupervisourFeedback,  SR.SiteVistTypeId,  SR.SupervisourMobile,  SR.SupervisourIdCopy,  SR.SupervisourDesignation, ");
+                    sQuery.Append(" SR.Recommendation,  SR.ServiceRender,SR.RootOfCause,SR.createdByName,SR.createdByPhoto ");
+                    sQuery.Append(" FROM services SR ");
+                    sQuery.Append(" INNER JOIN Branchs BR ON BR.BranchId = SR.BranchId ");
+                    sQuery.Append(" INNER JOIN Companies CO ON CO.CompanyID = BR.CompnayId ");
+                    sQuery.Append(" INNER JOIN Users U ON U.UserId = SR.CreatedBy ");
+                    sQuery.Append(" INNER JOIN Users UT ON UT.UserId = SR.TechnicianId ");
+                    sQuery.Append(" LEFT JOIN Users CRU ON CRU.UserId = SR.CreatedByName ");
+                    sQuery.Append(" INNER JOIN ServiceType ST ON ST.ServiceTypeId = SR.ServiceTypeId ");
+                    sQuery.Append(" INNER JOIN SiteVistType STV ON STV.SiteVistTypeId = SR.SiteVistTypeId ");
+                    sQuery.Append(" LEFT JOIN StatusAfter STF ON STF.StatusAfterId = SR.StatusAfterId ");
                     sQuery.AppendFormat(" where SR.StatusId=5 and CO.CompanyID={0} and SR.CompletionDate between '{1}' and '{2}'", companyId, startDate, endDate);
                     sQuery.Append("  and SR.EndDate is null order by SR.CompletionDate desc ");
-                
+
+                    //sQuery.Append("select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
+                    //sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeNameST.ServiceTypeNameAr, STF.StatusAfterName, STF.StatusAfterNameAr ,STV.VistTypeName ,STV.VistTypeNameAr ,SR.* from services SR ");
+                    //sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
+                    //sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
+                    //sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
+                    //sQuery.Append(" inner join Users UT on UT.UserId=SR.TechnicianId ");
+                    //sQuery.Append(" left join users CRU on CRU.UserId=sr.createdByName ");
+                    //sQuery.Append(" inner join ServiceType ST on ST.ServiceTypeId=SR.ServiceTypeId ");
+                    //sQuery.Append(" inner join SiteVistType STV on STV.SiteVistTypeId=SR.SiteVistTypeId ");
+                    //sQuery.Append(" left join StatusAfter STF on STF.StatusAfterId=SR.StatusAfterId ");
+                    //sQuery.AppendFormat(" where SR.StatusId=5 and CO.CompanyID={0} and SR.CompletionDate between '{1}' and '{2}'", companyId, startDate, endDate);
+                    //sQuery.Append("  and SR.EndDate is null order by SR.CompletionDate desc ");
+
+
+
                     command.CommandText = sQuery.ToString();
                     DbDataReader dataReader = command.ExecuteReader();
 
@@ -1132,18 +1228,41 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append("select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
-                    sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeName,ST.ServiceTypeNameAr, STF.StatusAfterName, STF.StatusAfterNameAr ,STV.VistTypeName ,STV.VistTypeNameAr ,SR.* from services SR ");
-                    sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
-                    sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
-                    sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
-                    sQuery.Append(" inner join Users UT on UT.UserId=SR.TechnicianId ");
-                    sQuery.Append(" left join users CRU on CRU.UserId=sr.createdByName ");
-                    sQuery.Append(" inner join ServiceType ST on ST.ServiceTypeId=SR.ServiceTypeId ");
-                    sQuery.Append(" inner join SiteVistType STV on STV.SiteVistTypeId=SR.SiteVistTypeId ");
-                    sQuery.Append(" left join StatusAfter STF on STF.StatusAfterId=SR.StatusAfterId ");
+                    sQuery.Append("SELECT ");
+                    sQuery.Append(" CONCAT_WS(' ', CRU.FirstName, CRU.Lastname) AS CreaterNameReport, ");
+                    sQuery.Append(" CONCAT_WS(' ', U.FirstName, U.Lastname) AS CreaterName, ");
+                    sQuery.Append(" CONCAT_WS(' ', UT.FirstName, UT.Lastname) AS TechnicianName, ");
+                    sQuery.Append(" BR.BranchName,CO.Name AS CompanyName,CO.CompanyId, ");
+                    sQuery.Append(" ST.ServiceTypeName,ST.ServiceTypeNameAr,STF.StatusAfterName,STF.StatusAfterNameAr, ");
+                    sQuery.Append(" STV.VistTypeName,STV.VistTypeNameAr, ");
+                    sQuery.Append(" SR.ServiceId,SR.ServiceTypeId,SR.StatusId, ");
+                    sQuery.Append(" SR.CreatedBy,  SR.TechnicianId,  SR.BranchId,  SR.CreatedDate,  SR.CompletionDate,  SR.Remark,  SR.StatusAfterId,  SR.SupervisourName, ");
+                    sQuery.Append(" SR.SupervisourSignature,  SR.SupervisourFeedback,  SR.SiteVistTypeId,  SR.SupervisourMobile,  SR.SupervisourIdCopy,  SR.SupervisourDesignation, ");
+                    sQuery.Append(" SR.Recommendation,  SR.ServiceRender,SR.RootOfCause,SR.createdByName,SR.createdByPhoto ");
+                    sQuery.Append(" FROM services SR ");
+                    sQuery.Append(" INNER JOIN Branchs BR ON BR.BranchId = SR.BranchId ");
+                    sQuery.Append(" INNER JOIN Companies CO ON CO.CompanyID = BR.CompnayId ");
+                    sQuery.Append(" INNER JOIN Users U ON U.UserId = SR.CreatedBy ");
+                    sQuery.Append(" INNER JOIN Users UT ON UT.UserId = SR.TechnicianId ");
+                    sQuery.Append(" LEFT JOIN Users CRU ON CRU.UserId = SR.CreatedByName ");
+                    sQuery.Append(" INNER JOIN ServiceType ST ON ST.ServiceTypeId = SR.ServiceTypeId ");
+                    sQuery.Append(" INNER JOIN SiteVistType STV ON STV.SiteVistTypeId = SR.SiteVistTypeId ");
+                    sQuery.Append(" LEFT JOIN StatusAfter STF ON STF.StatusAfterId = SR.StatusAfterId ");
                     sQuery.AppendFormat(" where SR.StatusId=5 and BR.branchId={0} and SR.CompletionDate between '{1}' and '{2}'", branchId, startDate, endDate);
                     sQuery.Append("  and SR.EndDate is null order by SR.CompletionDate desc ");
+
+                    //sQuery.Append("select CONCAT(CRU.FirstName,' ',CRU.Lastname) as CreaterNameReport,CONCAT(U.FirstName,' ',U.Lastname) as CreaterName ,CONCAT(UT.FirstName,' ',UT.Lastname) as TechnicianName, ");
+                    //sQuery.Append(" BR.BranchName,CO.Name CompanyName,CO.CompanyId,ST.ServiceTypeName,ST.ServiceTypeNameAr, STF.StatusAfterName, STF.StatusAfterNameAr ,STV.VistTypeName ,STV.VistTypeNameAr ,SR.* from services SR ");
+                    //sQuery.Append(" inner join  Branchs BR on BR.branchId=SR.BranchId ");
+                    //sQuery.Append(" inner join Companies CO on CO.CompanyID=BR.compnayId ");
+                    //sQuery.Append(" inner join Users U on U.UserId=SR.CreatedBy ");
+                    //sQuery.Append(" inner join Users UT on UT.UserId=SR.TechnicianId ");
+                    //sQuery.Append(" left join users CRU on CRU.UserId=sr.createdByName ");
+                    //sQuery.Append(" inner join ServiceType ST on ST.ServiceTypeId=SR.ServiceTypeId ");
+                    //sQuery.Append(" inner join SiteVistType STV on STV.SiteVistTypeId=SR.SiteVistTypeId ");
+                    //sQuery.Append(" left join StatusAfter STF on STF.StatusAfterId=SR.StatusAfterId ");
+                    //sQuery.AppendFormat(" where SR.StatusId=5 and BR.branchId={0} and SR.CompletionDate between '{1}' and '{2}'", branchId, startDate, endDate);
+                    //sQuery.Append("  and SR.EndDate is null order by SR.CompletionDate desc ");
 
                     command.CommandText = sQuery.ToString();
                     DbDataReader dataReader = command.ExecuteReader();

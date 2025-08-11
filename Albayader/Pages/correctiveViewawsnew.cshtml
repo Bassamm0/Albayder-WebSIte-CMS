@@ -415,10 +415,9 @@
                                         <div class="dropdown-divider"></div>
                                         <div class="col-md-12">
                                             
-<div class="form-group">
+                                 <div class="form-group">
                                     <i class="fa-solid fa-calendar-check"></i> <label class="ServiceViewHeaders">@Localizer.GetString("Completion_Date"):</label>
-
-                                    <label style="font-size:20px;>@Model._service.CompletionDate</label>
+                                                <label stylse="font-size:20px;">@Model._service.CompletionDate?.ToString("dd/MM/yyyy h:mm:ss tt")</label>
 
                                 </div>                                        </div>
                                         <div class="dropdown-divider"></div>
