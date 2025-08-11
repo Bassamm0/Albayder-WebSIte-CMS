@@ -158,7 +158,17 @@
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         <div class="col-sm">
-                                            <span class="labelsView">@Localizer.GetString("Site_Vist_Type"): </span>@Model._service.VistTypeName
+                                            <span class="labelsView">@Localizer.GetString("Site_Vist_Type"): </span>
+
+                                            @if (lang == "ar")
+                                            {
+                                                @Model._service.VistTypeNameAr
+                                            }
+                                            else
+                                            {
+                                                @Model._service.VistTypeName
+                                            }
+                                            
                                         </div>
                                         <div class="col-sm">
                                             <span class="labelsView"> @Localizer.GetString("Call_Reported_By"): </span>@Model._service.ServiceDetails[0].ReportedBy

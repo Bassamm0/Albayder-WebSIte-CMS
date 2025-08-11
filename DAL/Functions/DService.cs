@@ -1324,6 +1324,7 @@ namespace DAL.Functions
                             if (dataReader["StatusAfterNameAr"] != DBNull.Value) { oEServiceModel.StatusAfterNameAr = (string)dataReader["StatusAfterNameAr"]; }
                             if (dataReader["SiteVistTypeId"] != DBNull.Value) { oEServiceModel.SiteVistTypeId = (int)dataReader["SiteVistTypeId"]; }
                             if (dataReader["VistTypeName"] != DBNull.Value) { oEServiceModel.VistTypeName = (string)dataReader["VistTypeName"]; }
+                            if (dataReader["VistTypeNameAr"] != DBNull.Value) { oEServiceModel.VistTypeNameAr = (string)dataReader["VistTypeNameAr"]; }
                             if (dataReader["SupervisourName"] != DBNull.Value) { oEServiceModel.SupervisourName = (string)dataReader["SupervisourName"]; }
                             if (dataReader["SupervisourFeedback"] != DBNull.Value) { oEServiceModel.SupervisourFeedback = (string)dataReader["SupervisourFeedback"]; }
                             if (dataReader["SupervisourSignature"] != DBNull.Value) { oEServiceModel.SupervisourSignature = (string)dataReader["SupervisourSignature"]; }

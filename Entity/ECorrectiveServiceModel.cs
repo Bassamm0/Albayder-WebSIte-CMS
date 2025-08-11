@@ -53,6 +53,8 @@ namespace Entity
         public int SiteVistTypeId { get; set; }
         [NotMapped]
         public string? VistTypeName { get; set; }
+        [NotMapped]
+        public string? VistTypeNameAr { get; set; }
 
         [NotMapped]
         public string? serviceRender { get; set; }
