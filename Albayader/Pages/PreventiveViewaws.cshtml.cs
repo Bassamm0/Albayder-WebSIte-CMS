@@ -1,10 +1,11 @@
+using AlbayaderWeb.Services;
+using Entity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Newtonsoft.Json;
-using System.Text;
-using Entity;
+using System.Globalization;
 using System.Net.Http.Headers;
-using AlbayaderWeb.Services;
+using System.Text;
 
 
 namespace AlbayaderWeb.Pages
@@ -50,14 +51,26 @@ namespace AlbayaderWeb.Pages
             _service = await getService(ServiceId);
             //convert datetime to timezone          
             _service.CreatedDate = UtilityHelper.convertUTCtoTimeZone(_service.CreatedDate, timezone);
-            
-            if (_service.CompletionDate != null)
+
+            //if (_service.CompletionDate != null)
+            //{
+
+            //    _service.CompletionDate = UtilityHelper.convertUTCtoTimeZone(DateTime.Parse(_service.CompletionDate), timezone).ToString();
+            //}
+
+
+            if (!string.IsNullOrEmpty(_service.CompletionDate))
             {
-                _service.CompletionDate = UtilityHelper.convertUTCtoTimeZone(DateTime.Parse(_service.CompletionDate), timezone).ToString();
+                var date = DateTime.ParseExact(
+                    _service.CompletionDate,
+                    "M/d/yyyy h:mm:ss tt", // matches "7/26/2025 11:13:38 AM"
+                    CultureInfo.InvariantCulture
+                );
+
+                _service.CompletionDate = UtilityHelper
+                    .convertUTCtoTimeZone(date, timezone)
+                    .ToString();
             }
-
-
-           
 
 
             int statusId = _service.StatusId;
