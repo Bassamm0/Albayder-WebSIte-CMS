@@ -1648,4 +1648,7 @@
   <data name="Enter_your_designation" xml:space="preserve">
     <value>Enter your designation</value>
   </data>
+  <data name="Select_City" xml:space="preserve">
+    <value>Select City</value>
+  </data>
 </root>

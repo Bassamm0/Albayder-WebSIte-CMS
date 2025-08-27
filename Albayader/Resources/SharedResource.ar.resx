@@ -1648,4 +1648,7 @@
   <data name="Enter_your_designation" xml:space="preserve">
     <value>أدخل منصبك</value>
   </data>
+  <data name="Select_City" xml:space="preserve">
+    <value>اختر المدينة</value>
+  </data>
 </root>
