@@ -26,6 +26,7 @@ namespace AlbayaderWeb.Pages
         public int CompanyId { get; set; }
         public bool editMode { get; set; } = false;
         public string role { get; set; }
+        public int _countryId { get; set; }
         
         private readonly SharedResourceService _localizer;
 
@@ -35,7 +36,7 @@ namespace AlbayaderWeb.Pages
         }
 
 
-        public async Task<IActionResult> OnGetSmode(string Smode, int id,string companyname,int companyid)
+        public async Task<IActionResult> OnGetSmode(string Smode, int id,string companyname,int companyid,int countryid)
         {
             if (HttpContext.Session.GetString("token") == null || HttpContext.Session.GetString("token") == "")
             {
@@ -58,7 +59,7 @@ namespace AlbayaderWeb.Pages
             CompanyId = companyid;
             PageActionMode = Smode;
             CompanyName= companyname;
-
+             _countryId= countryid;
             if (PageActionMode == "Add")
             {
                 pageTitle = _localizer.GetString("Add_Branch");
@@ -270,6 +271,7 @@ namespace AlbayaderWeb.Pages
             public decimal latitude { get; set; }
             public decimal longitude { get; set; }
             public int emirateId { get; set; }
+            public int countryId { get; set; }
             public string district { get; set; }
 
         }

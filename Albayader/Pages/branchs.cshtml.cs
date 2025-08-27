@@ -89,13 +89,13 @@ namespace AlbayaderWeb.Pages
         public IActionResult OnPostAddBranch(int companyid,string companyname)
         {
 
-            return RedirectToPage("ManageBranch", "Smode", new { Smode = "Add", id = 0, companyname= companyname, companyid = companyid });
+            return RedirectToPage("ManageBranch", "Smode", new { Smode = "Add", id = 0, companyname= companyname, companyid = companyid});
 
         }
-        public IActionResult OnPostEditBranch(string id, int companyid, string companyname)
+        public IActionResult OnPostEditBranch(string id, int companyid, string companyname,int countryid)
         {
 
-            return RedirectToPage("ManageBranch", "Smode", new { Smode = "Edit", id = id, companyname = companyname, companyid = companyid });
+            return RedirectToPage("ManageBranch", "Smode", new { Smode = "Edit", id = id, companyname = companyname, companyid = companyid ,countryid= countryid});
 
         }
 

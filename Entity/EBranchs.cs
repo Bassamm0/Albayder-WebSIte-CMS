@@ -19,6 +19,8 @@ namespace Entity
         public decimal? Longitude { get; set; }
         public DateTime ?EndDate { get; set; }
         public int EmirateId { get; set; }
+       [NotMapped]
+        public int CountryId { get; set; }
         public string? District { get; set; }
 
 

@@ -55,7 +55,7 @@ namespace DAL.Functions
                             if (dataReader["CountryName"] != DBNull.Value) { oECompanies.CountryName = (string)dataReader["CountryName"]; }
                             if (dataReader["OpId"] != DBNull.Value) { oECompanies.OpId = (int)dataReader["OpId"]; }
                             if (dataReader["CompanyTypeId"] != DBNull.Value) { oECompanies.CompanyTypeId = (int)dataReader["CompanyTypeId"]; }
- 
+
 
                             users.Add(oECompanies);
                         }
@@ -130,7 +130,7 @@ namespace DAL.Functions
         public async Task<ECompanies> addCompany(ECompanies newCompany)
         {
 
-         
+
             using (var context = new DatabaseContext(DatabaseContext.ops.dbOptions))
             {
                 await context.Companies.AddAsync(newCompany);
@@ -188,10 +188,10 @@ namespace DAL.Functions
         public async Task<ECompanies> removeCompany(int id)
         {
             ECompanies eCompany = new ECompanies();
-           
+
 
             eCompany = getSingleCompany(id);
-            eCompany.EndDate =  DateTime.UtcNow;
+            eCompany.EndDate = DateTime.UtcNow;
 
             if (eCompany == null)
             {
@@ -201,7 +201,7 @@ namespace DAL.Functions
             {
                 context.Companies.Attach(eCompany);
                 context.Entry(eCompany).Property(x => x.EndDate).IsModified = true;
-              
+
                 await context.SaveChangesAsync();
             }
 
@@ -222,7 +222,7 @@ namespace DAL.Functions
 
                     StringBuilder sQuery = new StringBuilder();
                     sQuery.Append(" Select * from Countries ");
-                  
+
 
                     command.CommandText = sQuery.ToString();
                     DbDataReader dataReader = command.ExecuteReader();
@@ -237,7 +237,7 @@ namespace DAL.Functions
                             if (dataReader["NameAr"] != DBNull.Value) { oECountries.NameAr = (string)dataReader["NameAr"]; }
                             if (dataReader["sortname"] != DBNull.Value) { oECountries.sortname = (string)dataReader["sortname"]; }
                             if (dataReader["Internationaldialing"] != DBNull.Value) { oECountries.Internationaldialing = (string)dataReader["Internationaldialing"]; }
-                        
+
 
 
                             users.Add(oECountries);
@@ -252,6 +252,47 @@ namespace DAL.Functions
             }
 
             return users;
+        }
+        
+        public List<Emirates> getCities(int countryId)
+        {
+            List<Emirates> emirates = new List<Emirates>();
+
+            var context = new DatabaseContext(DatabaseContext.ops.dbOptions);
+            var conn = context.Database.GetDbConnection();
+            try
+            {
+                conn.Open();
+                using (var command = conn.CreateCommand())
+                {
+
+                    StringBuilder sQuery = new StringBuilder();
+                    sQuery.AppendFormat(" Select * from Emirates where CountryId={0} ", countryId);              
+                    command.CommandText = sQuery.ToString();
+                    DbDataReader dataReader = command.ExecuteReader();
+
+                    if (dataReader.HasRows)
+                    {
+                        while (dataReader.Read())
+                        {
+                            Emirates oECountries = new Emirates();
+                            if (dataReader["EmirateId"] != DBNull.Value) { oECountries.EmirateId = (int)dataReader["EmirateId"]; }
+                            if (dataReader["EmirateName"] != DBNull.Value) { oECountries.EmirateName = (string)dataReader["EmirateName"]; }
+                            if (dataReader["EmirateNameAr"] != DBNull.Value) { oECountries.EmirateNameAr = (string)dataReader["EmirateNameAr"]; }
+                            if (dataReader["CountryId"] != DBNull.Value) { oECountries.CountryId = (int)dataReader["CountryId"]; }
+                         
+                            emirates.Add(oECountries);
+                        }
+                    }
+                    dataReader.Dispose();
+                }
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return emirates;
         }
     }
 }

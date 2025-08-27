@@ -13,10 +13,10 @@ namespace LOGIC
     public class CompanyLogic
     {
         DCompanies dCompanies = new DCompanies();
-       
+
         public async Task<List<ECompanies>> getAllCompanies()
         {
-           
+
             List<ECompanies> companies = dCompanies.getAllCompanies();
 
             return companies;
@@ -40,10 +40,10 @@ namespace LOGIC
                 EBranchs ebranchs = new EBranchs();
                 ebranchs.BranchName = newCompany.Name;
                 ebranchs.CompnayId = newCompany.CompanyID;
-           
+
                 ebranchs.Latitude = newCompany.Latitude;
                 ebranchs.Longitude = newCompany.Longitude;
-                var addbranch=await dbranchs.addBranch(ebranchs);
+                var addbranch = await dbranchs.addBranch(ebranchs);
 
                 return true;
             }
@@ -79,7 +79,7 @@ namespace LOGIC
                 return false;
             }
         }
-        public async Task<Boolean>removeCompany(int id)
+        public async Task<Boolean> removeCompany(int id)
         {
 
             var resul = await dCompanies.removeCompany(id);
@@ -97,6 +97,13 @@ namespace LOGIC
         {
 
             List<ECountries> countries = dCompanies.getCountries();
+
+            return countries;
+        }
+         public async Task<List<Emirates>> getCities(int countryId)
+        {
+
+            List<Emirates> countries = dCompanies.getCities(countryId);
 
             return countries;
         }

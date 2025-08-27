@@ -27,7 +27,8 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append(" Select * from Branchs C ");
+                    sQuery.Append(" Select C.*,EM.CountryId from Branchs C ");
+                    sQuery.Append(" inner join Emirates Em on Em.EmirateId=C.EmirateId ");
                     sQuery.Append(" where C.EndDate is null order by C.BranchName ");
 
                     command.CommandText = sQuery.ToString();
@@ -44,6 +45,7 @@ namespace DAL.Functions
                             if (dataReader["Latitude"] != DBNull.Value) { oEBranchs.Latitude = (decimal)dataReader["Latitude"]; }
                             if (dataReader["Longitude"] != DBNull.Value) { oEBranchs.Longitude = (decimal)dataReader["Longitude"]; }
                             if (dataReader["EmirateId"] != DBNull.Value) { oEBranchs.EmirateId = (int)dataReader["EmirateId"]; }
+                            if (dataReader["CountryId"] != DBNull.Value) { oEBranchs.CountryId = (int)dataReader["CountryId"]; }
                             if (dataReader["District"] != DBNull.Value) { oEBranchs.District = (string)dataReader["District"]; }
 
                             users.Add(oEBranchs);
@@ -74,7 +76,8 @@ namespace DAL.Functions
                 {
 
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append(" Select * from Branchs C ");
+                    sQuery.Append(" Select C.*,EM.CountryId from Branchs C ");
+                    sQuery.Append(" inner join Emirates Em on Em.EmirateId=C.EmirateId ");
                     sQuery.AppendFormat(" where C.CompnayId={0} and C.EndDate is null order by C.BranchName", companyid);
 
                     command.CommandText = sQuery.ToString();
@@ -92,6 +95,7 @@ namespace DAL.Functions
                             if (dataReader["Longitude"] != DBNull.Value) { oEBranchs.Longitude = (decimal)dataReader["Longitude"]; }
                             if (dataReader["EmirateId"] != DBNull.Value) { oEBranchs.EmirateId = (int)dataReader["EmirateId"]; }
                             if (dataReader["District"] != DBNull.Value) { oEBranchs.District = (string)dataReader["District"]; }
+                            if (dataReader["CountryId"] != DBNull.Value) { oEBranchs.CountryId = (int)dataReader["CountryId"]; }
 
 
                             users.Add(oEBranchs);
@@ -121,7 +125,8 @@ namespace DAL.Functions
                 using (var command = conn.CreateCommand())
                 {
                     StringBuilder sQuery = new StringBuilder();
-                    sQuery.Append(" Select * from Branchs C ");
+                    sQuery.Append(" Select C.*,EM.CountryId from Branchs C ");
+                    sQuery.Append(" inner join Emirates Em on Em.EmirateId=C.EmirateId ");
                     sQuery.AppendFormat(" where C.BranchId ={0} ", Id);
 
                     command.CommandText = sQuery.ToString();
@@ -140,6 +145,7 @@ namespace DAL.Functions
                             if (dataReader["Longitude"] != DBNull.Value) { oEBranchs.Longitude = (decimal)dataReader["Longitude"]; }
                             if (dataReader["EmirateId"] != DBNull.Value) { oEBranchs.EmirateId = (int)dataReader["EmirateId"]; }
                             if (dataReader["District"] != DBNull.Value) { oEBranchs.District = (string)dataReader["District"]; }
+                            if (dataReader["CountryId"] != DBNull.Value) { oEBranchs.CountryId = (int)dataReader["CountryId"]; }
 
                         }
                     }

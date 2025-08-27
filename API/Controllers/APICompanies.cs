@@ -14,7 +14,7 @@ namespace API.Controllers
     public class APICompanies : ControllerBase
     {
 
-        private CompanyLogic CompanyLogic=new CompanyLogic();
+        private CompanyLogic CompanyLogic = new CompanyLogic();
 
         [Route("all")]
         [Authorize(Roles = "Administrator,Manager,Technicion")]
@@ -23,7 +23,7 @@ namespace API.Controllers
         {
             List<ECompanies> companayList = new List<ECompanies>();
             companayList = await CompanyLogic.getAllCompanies();
-            
+
             return companayList;
         }
 
@@ -33,8 +33,8 @@ namespace API.Controllers
         public async Task<ECompanies> getCompanyById([FromBody] JsonElement objData)
         {
             int _id = objData.GetProperty("id").GetInt16();
-            ECompanies company=new ECompanies();
-             company = await CompanyLogic.getCompanyById(_id);
+            ECompanies company = new ECompanies();
+            company = await CompanyLogic.getCompanyById(_id);
             if (company == null)
             {
                 throw new DomainValidationFundException("No data");
@@ -68,7 +68,7 @@ namespace API.Controllers
                 {
                     CountryId = CountryId,
                     Name = Name,
-                   // Description = Description,
+                    // Description = Description,
                     City = City,
                     Street = Street,
                     StreetNo = StreetNo,
@@ -79,7 +79,7 @@ namespace API.Controllers
                     CompanyLogo = CompanyLogo,
                     CompanyTypeId = CompanyTypeId,
                     EndDate = null,
-                   
+
 
                 };
                 result = await CompanyLogic.addCompany(newCompany);
@@ -180,8 +180,8 @@ namespace API.Controllers
             try
             {
                 var id = objData.GetProperty("id").GetInt16();
-               
-               
+
+
                 result = await CompanyLogic.removeCompany(id);
             }
             catch (Exception ex)
@@ -200,7 +200,7 @@ namespace API.Controllers
             return result;
         }
 
-        
+
         [Route("getcountries")]
         [HttpGet]
         public async Task<List<ECountries>> getCountries()
@@ -209,6 +209,15 @@ namespace API.Controllers
 
             return countries;
         }
+        
+        [Route("getCities")]
+        [HttpPost]
+         public async Task<List<Emirates>> getCities([FromBody] JsonElement objData)
+        {
+            int countryId = objData.GetProperty("countryId").GetInt16();
+            List<Emirates> countries = await CompanyLogic.getCities(countryId);
 
+            return countries;
+        }
     }
 }
