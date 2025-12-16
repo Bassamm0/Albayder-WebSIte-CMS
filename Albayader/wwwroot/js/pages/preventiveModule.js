@@ -3,6 +3,8 @@ import { setupMultiFileInputWithUpload } from "../ui/fileInputSetup.js";
 import { APIURL, jtoken } from "../config.js";
 const _sMode = document.getElementById("sMode").value;
 const retreiveStatusId = document.getElementById("retreiveStatusId").value;
+const Uploadlocation = document.getElementById('Uploadlocation').value;
+
 
 setupMultiFileInputWithUpload();
 $(document).ready(() => {
@@ -105,8 +107,8 @@ $(document).ready(() => {
           IntuploadedFilesBefore += `
                     <div class='file-preview-frame krajee-default kv-preview-thumb'>
                         <div>
-                            <a href='${picture.url}' target='_blank'>
-                                <img src='${picture.url}' style='width:100px;height:100px' />
+                            <a href='${Uploadlocation}${picture.fileName}' target='_blank'>
+                                <img src='${Uploadlocation}${picture.fileName}' style='width:100px;height:100px' />
                             </a>
                         </div>
                         <div>
@@ -119,8 +121,8 @@ $(document).ready(() => {
           IntuploadedFilesAfter += `
                     <div class='file-preview-frame krajee-default kv-preview-thumb'>
                         <div>
-                            <a href='${picture.url}' target='_blank'>
-                                <img src='${picture.url}' style='width:100px;height:100px' />
+                            <a href='${Uploadlocation}${picture.fileName}' target='_blank'>
+                                <img src='${Uploadlocation}${picture.fileName}' style='width:100px;height:100px' />
                             </a>
                         </div>
                         <div>

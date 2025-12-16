@@ -5,7 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const jtoken = document.getElementById('utoken').value;
     const _sMode = document.getElementById('sMode').value;
     const retreiveStatusId = document.getElementById('retreiveStatusId').value;
-
+    const Uploadlocation = document.getElementById('Uploadlocation').value;
+     
     let cn = 1;
     // Initialize file inputs
     $(".fileImage").fileinput({
@@ -108,8 +109,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div>
                             <div class='file-preview-frame krajee-default kv-preview-thumb'>
                                 <div>
-                                    <a href='${picture.url}' target='_blank'>
-                                        <img src='${picture.url}' style='width:100px;height:100px' />
+                                    <a href='${Uploadlocation}${picture.fileName}' target='_blank'>
+                                        <img src='${Uploadlocation}${picture.fileName}' style='width:100px;height:100px' />
                                     </a>
                                 </div>
                                 <div>
@@ -126,8 +127,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div>
                             <div class='file-preview-frame krajee-default kv-preview-thumb'>
                                 <div>
-                                    <a href='${picture.url}' target='_blank'>
-                                        <img src='${picture.url}' style='width:100px;height:100px' />
+                                    <a href='${Uploadlocation}${picture.fileName}' target='_blank'>
+                                        <img src='${Uploadlocation}${picture.fileName}' style='width:100px;height:100px' />
                                     </a>
                                 </div>
                                 <div>
