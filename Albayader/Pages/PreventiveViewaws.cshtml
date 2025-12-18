@@ -208,11 +208,11 @@
 
                                                                 @if (@System.IO.Path.GetExtension(picture.FileName) != ".pdf")
                                                                 {
-                                                                    <a class="magnifier" href="@Html.DisplayFor(modelItem => picture.URL)"> <img src="@Html.DisplayFor(modelItem => picture.URL)" alt="" class="img-item mx-1"></a>
+                                                                    <a class="magnifier" href="@Model.uploadurl@Html.DisplayFor(modelItem => picture.FileName)"> <img src="@Model.uploadurl@Html.DisplayFor(modelItem => picture.FileName)" alt="" class="img-item mx-1"></a>
                                                                 }
                                                                 else
                                                                 {
-                                                                    <a target="_blank" class="magnifier" href="@Html.DisplayFor(modelItem => picture.URL)">@picture.FileName </a>
+                                                                    <a target="_blank" class="magnifier" href="@Model.uploadurl@Html.DisplayFor(modelItem => picture.FileName)">@picture.FileName </a>
 
                                                                 }
 
@@ -356,11 +356,11 @@
                                                             {
                                                                 @if (@System.IO.Path.GetExtension(picture.FileName) != ".pdf")
                                                                 {
-                                                                    <a class="magnifier" href="@Html.DisplayFor(modelItem => picture.URL)"> <img src="@Html.DisplayFor(modelItem => picture.URL)" alt="" class="img-item mx-1"></a>
+                                                                    <a class="magnifier" href="@Model.uploadurl@Html.DisplayFor(modelItem => picture.FileName)"> <img src="@Model.uploadurl@Html.DisplayFor(modelItem => picture.FileName)" alt="" class="img-item mx-1"></a>
                                                                 }
                                                                 else
                                                                 {
-                                                                    <a target="_blank" class="magnifier" href="@Html.DisplayFor(modelItem => picture.URL)">@picture.FileName </a>
+                                                                    <a target="_blank" class="magnifier" href="@Model.uploadurl@Html.DisplayFor(modelItem => picture.FileName)">@picture.FileName </a>
 
                                                                 }
 
