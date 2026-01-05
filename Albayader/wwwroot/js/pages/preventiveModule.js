@@ -102,7 +102,8 @@ $(document).ready(() => {
       let IntuploadedFilesBefore = "";
       let IntuploadedFilesAfter = "";
 
-      detail.servicePictures.forEach((picture) => {
+        detail.servicePictures.forEach((picture) => {
+            console.log("picture", picture);
         if (picture.pictureTypeId == 1) {
           IntuploadedFilesBefore += `
                     <div class='file-preview-frame krajee-default kv-preview-thumb'>
