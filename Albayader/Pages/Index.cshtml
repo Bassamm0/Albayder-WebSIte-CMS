@@ -34,7 +34,7 @@
       <p class="login-box-msg">@Localizer.GetString("Sign_in_to_Al_Bayader_Service")</p>
 
       <form method="post" id="loginForm">
-           <div class="form-group">
+       <div class="form-group">
         <div class="input-group ">
           
            <input type="email" name="LoginEmailName" class="form-control" id="LoginEmail" placeholder='@Localizer.GetString("Email")' value="@Model.email">
@@ -94,3 +94,5 @@
 
 <!-- At the bottom of index.cshtml -->
  <script type="module" src="~/js/pages/loginModule.js"></script>
+<script src="plugins/jquery-validation/jquery.validate.js"></script>
+<script src="plugins/jquery-validation/additional-methods.min.js"></script>
