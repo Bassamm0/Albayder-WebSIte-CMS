@@ -14,12 +14,12 @@ namespace AlbayaderWeb.Pages
     {
 
         private readonly HttpClient _httpClient;
+        private readonly SharedResourceService _localizer;
 
-      
-
-        public ManageqrcodeModel(HttpClient httpClient)
+        public ManageqrcodeModel(HttpClient httpClient, SharedResourceService localizer)
         {
             _httpClient = httpClient;
+            _localizer = localizer;
         }
 
         AppConfiguration AppConfig = new AppConfiguration();
@@ -38,15 +38,6 @@ namespace AlbayaderWeb.Pages
         public int CompanyId { get; set; }
         public bool editMode { get; set; } = false;
         public string role { get; set; }
-
-
-
-        private readonly SharedResourceService _localizer;
-
-        public ManageqrcodeModel(SharedResourceService localizer)
-        {
-            _localizer = localizer;
-        }
         public async Task<IActionResult> OnGetSmode(string Smode, int id)
         {
 

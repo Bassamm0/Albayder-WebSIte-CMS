@@ -10,6 +10,26 @@
         "${workspaceFolder}/Albayader/AlbayaderWeb.csproj"
       ],
       "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build-web",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/Albayader/AlbayaderWeb.csproj"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build-api",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/API/API.csproj"
+      ],
+      "problemMatcher": "$msCompile"
     }
   ]
 }

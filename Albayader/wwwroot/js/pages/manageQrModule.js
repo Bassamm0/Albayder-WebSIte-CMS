@@ -107,7 +107,7 @@
             },
             success: (data) => {
                 const equipments = typeof data === 'string' ? JSON.parse(data) : data;
-                console.log(equipments);
+                console.log('equipments',equipments);
 
                 $equipmentSelect.append('<option value="">Select Equipment ...</option>');
                 equipments.forEach(({ name, equipmentId }) => {

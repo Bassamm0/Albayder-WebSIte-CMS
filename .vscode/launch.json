@@ -4,15 +4,14 @@
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
-
         {
-            "name": ".NET Core Launch (web)",
+            "name": ".NET Core Launch (AlbayaderWeb)",
             "type": "coreclr",
             "request": "launch",
-            "preLaunchTask": "build",
+            "preLaunchTask": "build-web",
             "program": "${workspaceFolder}/Albayader/bin/Debug/net6.0/AlbayaderWeb.dll",
             "args": [],
-            "cwd": "${workspaceFolder}",
+            "cwd": "${workspaceFolder}/Albayader",
             "stopAtEntry": false,
             "serverReadyAction": {
                 "action": "openExternally",
@@ -24,7 +23,33 @@
             "sourceFileMap": {
                 "/Views": "${workspaceFolder}/Views"
             }
+        },
+        {
+            "name": ".NET Core Launch (API)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build-api",
+            "program": "${workspaceFolder}/API/bin/Debug/net6.0/API.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/API",
+            "stopAtEntry": false,
+            "serverReadyAction": {
+                "action": "openExternally",
+                "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+            },
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
         }
-
+    ],
+    "compounds": [
+        {
+            "name": "AlbayaderWeb + API",
+            "configurations": [
+                ".NET Core Launch (AlbayaderWeb)",
+                ".NET Core Launch (API)"
+            ],
+            "stopAll": true
+        }
     ]
 }
