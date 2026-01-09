@@ -320,18 +320,144 @@ namespace DAL.Functions
 
             return services;
         }
-        public List<EServiceModel> getServiceReport()
+        public (List<EServiceModel> data, int totalRecords) getServiceReportPaginated(
+            int skip, int take, string? searchValue, string sType, string visitType, string branch,
+            string? startDate = null, string? endDate = null, int? companyId = null, int? branchId = null)
         {
             List<EServiceModel> services = new List<EServiceModel>();
+            int totalRecords = 0;
 
             var context = new DatabaseContext(DatabaseContext.ops.dbOptions);
             var conn = context.Database.GetDbConnection();
             try
             {
                 conn.Open();
+                
+                // First, get the total count
+                using (var countCommand = conn.CreateCommand())
+                {
+                    StringBuilder countQuery = new StringBuilder();
+                    countQuery.Append("SELECT COUNT(*) ");
+                    countQuery.Append(" FROM services SR ");
+                    countQuery.Append(" INNER JOIN Branchs BR ON BR.BranchId = SR.BranchId ");
+                    countQuery.Append(" INNER JOIN Companies CO ON CO.CompanyID = BR.CompnayId ");
+                    countQuery.Append(" INNER JOIN Users U ON U.UserId = SR.CreatedBy ");
+                    countQuery.Append(" INNER JOIN Users UT ON UT.UserId = SR.TechnicianId ");
+                    countQuery.Append(" LEFT JOIN Users CRU ON CRU.UserId = SR.CreatedByName ");
+                    countQuery.Append(" INNER JOIN ServiceType ST ON ST.ServiceTypeId = SR.ServiceTypeId ");
+                    countQuery.Append(" INNER JOIN SiteVistType STV ON STV.SiteVistTypeId = SR.SiteVistTypeId ");
+                    countQuery.Append(" LEFT JOIN StatusAfter STF ON STF.StatusAfterId = SR.StatusAfterId ");
+                    countQuery.Append(" WHERE SR.StatusId = 5 ");
+
+                    // Apply company filter
+                    if (companyId.HasValue)
+                    {
+                        countQuery.Append(" AND CO.CompanyID = @companyId ");
+                    }
+
+                    // Apply branch filter
+                    if (branchId.HasValue)
+                    {
+                        countQuery.Append(" AND BR.BranchId = @branchId ");
+                    }
+                    else if (!string.IsNullOrEmpty(branch) && branch != "All Branch")
+                    {
+                        countQuery.Append(" AND BR.BranchName LIKE @branch ");
+                    }
+
+                    // Apply service type filter
+                    if (!string.IsNullOrEmpty(sType) && sType != "All Type")
+                    {
+                        countQuery.Append(" AND ST.ServiceTypeName = @sType ");
+                    }
+
+                    // Apply visit type filter
+                    if (!string.IsNullOrEmpty(visitType) && visitType != "All Site Vist")
+                    {
+                        countQuery.Append(" AND STV.VistTypeName = @visitType ");
+                    }
+
+                    // Apply date filter
+                    if (!string.IsNullOrEmpty(startDate) && !string.IsNullOrEmpty(endDate))
+                    {
+                        countQuery.Append(" AND SR.CompletionDate BETWEEN @startDate AND @endDate ");
+                    }
+
+                    // Apply search filter
+                    if (!string.IsNullOrEmpty(searchValue))
+                    {
+                        countQuery.Append(" AND (SR.ServiceId LIKE @searchValue ");
+                        countQuery.Append(" OR BR.BranchName LIKE @searchValue ");
+                        countQuery.Append(" OR CONCAT_WS(' ', CRU.FirstName, CRU.Lastname) LIKE @searchValue ");
+                        countQuery.Append(" OR ST.ServiceTypeName LIKE @searchValue ");
+                        countQuery.Append(" OR STV.VistTypeName LIKE @searchValue ");
+                        countQuery.Append(" OR SR.Remark LIKE @searchValue) ");
+                    }
+
+                    countCommand.CommandText = countQuery.ToString();
+                    
+                    // Add parameters for count query
+                    if (companyId.HasValue)
+                    {
+                        var param = countCommand.CreateParameter();
+                        param.ParameterName = "@companyId";
+                        param.Value = companyId.Value;
+                        countCommand.Parameters.Add(param);
+                    }
+                    if (branchId.HasValue)
+                    {
+                        var param = countCommand.CreateParameter();
+                        param.ParameterName = "@branchId";
+                        param.Value = branchId.Value;
+                        countCommand.Parameters.Add(param);
+                    }
+                    if (!string.IsNullOrEmpty(branch) && branch != "All Branch")
+                    {
+                        var param = countCommand.CreateParameter();
+                        param.ParameterName = "@branch";
+                        param.Value = "%" + branch + "%";
+                        countCommand.Parameters.Add(param);
+                    }
+                    if (!string.IsNullOrEmpty(sType) && sType != "All Type")
+                    {
+                        var param = countCommand.CreateParameter();
+                        param.ParameterName = "@sType";
+                        param.Value = sType;
+                        countCommand.Parameters.Add(param);
+                    }
+                    if (!string.IsNullOrEmpty(visitType) && visitType != "All Site Vist")
+                    {
+                        var param = countCommand.CreateParameter();
+                        param.ParameterName = "@visitType";
+                        param.Value = visitType;
+                        countCommand.Parameters.Add(param);
+                    }
+                    if (!string.IsNullOrEmpty(startDate) && !string.IsNullOrEmpty(endDate))
+                    {
+                        var paramStart = countCommand.CreateParameter();
+                        paramStart.ParameterName = "@startDate";
+                        paramStart.Value = startDate;
+                        countCommand.Parameters.Add(paramStart);
+
+                        var paramEnd = countCommand.CreateParameter();
+                        paramEnd.ParameterName = "@endDate";
+                        paramEnd.Value = endDate;
+                        countCommand.Parameters.Add(paramEnd);
+                    }
+                    if (!string.IsNullOrEmpty(searchValue))
+                    {
+                        var param = countCommand.CreateParameter();
+                        param.ParameterName = "@searchValue";
+                        param.Value = "%" + searchValue + "%";
+                        countCommand.Parameters.Add(param);
+                    }
+
+                    totalRecords = Convert.ToInt32(countCommand.ExecuteScalar());
+                }
+
+                // Now get the paginated data
                 using (var command = conn.CreateCommand())
                 {
-
                     StringBuilder sQuery = new StringBuilder();
                     sQuery.Append("SELECT ");
                     sQuery.Append(" CONCAT_WS(' ', CRU.FirstName, CRU.Lastname) AS CreaterNameReport, ");
@@ -354,13 +480,124 @@ namespace DAL.Functions
                     sQuery.Append(" INNER JOIN SiteVistType STV ON STV.SiteVistTypeId = SR.SiteVistTypeId ");
                     sQuery.Append(" LEFT JOIN StatusAfter STF ON STF.StatusAfterId = SR.StatusAfterId ");
                     sQuery.Append(" WHERE SR.StatusId = 5 ");
+
+                    // Apply company filter
+                    if (companyId.HasValue)
+                    {
+                        sQuery.Append(" AND CO.CompanyID = @companyId ");
+                    }
+
+                    // Apply branch filter
+                    if (branchId.HasValue)
+                    {
+                        sQuery.Append(" AND BR.BranchId = @branchId ");
+                    }
+                    else if (!string.IsNullOrEmpty(branch) && branch != "All Branch")
+                    {
+                        sQuery.Append(" AND BR.BranchName LIKE @branch ");
+                    }
+
+                    // Apply service type filter
+                    if (!string.IsNullOrEmpty(sType) && sType != "All Type")
+                    {
+                        sQuery.Append(" AND ST.ServiceTypeName = @sType ");
+                    }
+
+                    // Apply visit type filter
+                    if (!string.IsNullOrEmpty(visitType) && visitType != "All Site Vist")
+                    {
+                        sQuery.Append(" AND STV.VistTypeName = @visitType ");
+                    }
+
+                    // Apply date filter
+                    if (!string.IsNullOrEmpty(startDate) && !string.IsNullOrEmpty(endDate))
+                    {
+                        sQuery.Append(" AND SR.CompletionDate BETWEEN @startDate AND @endDate ");
+                    }
+
+                    // Apply search filter
+                    if (!string.IsNullOrEmpty(searchValue))
+                    {
+                        sQuery.Append(" AND (CAST(SR.ServiceId AS VARCHAR) LIKE @searchValue ");
+                        sQuery.Append(" OR BR.BranchName LIKE @searchValue ");
+                        sQuery.Append(" OR (CRU.FirstName + ' ' + CRU.Lastname) LIKE @searchValue ");
+                        sQuery.Append(" OR ST.ServiceTypeName LIKE @searchValue ");
+                        sQuery.Append(" OR STV.VistTypeName LIKE @searchValue ");
+                        sQuery.Append(" OR SR.Remark LIKE @searchValue) ");
+                    }
+
                     sQuery.Append(" ORDER BY SR.CompletionDate DESC ");
-
-
-          
-          
+                    sQuery.Append(" OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY");
 
                     command.CommandText = sQuery.ToString();
+                    
+                    // Add pagination parameters
+                    var skipParam = command.CreateParameter();
+                    skipParam.ParameterName = "@skip";
+                    skipParam.Value = skip;
+                    command.Parameters.Add(skipParam);
+
+                    var takeParam = command.CreateParameter();
+                    takeParam.ParameterName = "@take";
+                    takeParam.Value = take;
+                    command.Parameters.Add(takeParam);
+
+                    // Add filter parameters
+                    if (companyId.HasValue)
+                    {
+                        var param = command.CreateParameter();
+                        param.ParameterName = "@companyId";
+                        param.Value = companyId.Value;
+                        command.Parameters.Add(param);
+                    }
+                    if (branchId.HasValue)
+                    {
+                        var param = command.CreateParameter();
+                        param.ParameterName = "@branchId";
+                        param.Value = branchId.Value;
+                        command.Parameters.Add(param);
+                    }
+                    else if (!string.IsNullOrEmpty(branch) && branch != "All Branch")
+                    {
+                        var param = command.CreateParameter();
+                        param.ParameterName = "@branch";
+                        param.Value = "%" + branch + "%";
+                        command.Parameters.Add(param);
+                    }
+                    if (!string.IsNullOrEmpty(sType) && sType != "All Type")
+                    {
+                        var param = command.CreateParameter();
+                        param.ParameterName = "@sType";
+                        param.Value = sType;
+                        command.Parameters.Add(param);
+                    }
+                    if (!string.IsNullOrEmpty(visitType) && visitType != "All Site Vist")
+                    {
+                        var param = command.CreateParameter();
+                        param.ParameterName = "@visitType";
+                        param.Value = visitType;
+                        command.Parameters.Add(param);
+                    }
+                    if (!string.IsNullOrEmpty(startDate) && !string.IsNullOrEmpty(endDate))
+                    {
+                        var paramStart = command.CreateParameter();
+                        paramStart.ParameterName = "@startDate";
+                        paramStart.Value = startDate;
+                        command.Parameters.Add(paramStart);
+
+                        var paramEnd = command.CreateParameter();
+                        paramEnd.ParameterName = "@endDate";
+                        paramEnd.Value = endDate;
+                        command.Parameters.Add(paramEnd);
+                    }
+                    if (!string.IsNullOrEmpty(searchValue))
+                    {
+                        var param = command.CreateParameter();
+                        param.ParameterName = "@searchValue";
+                        param.Value = "%" + searchValue + "%";
+                        command.Parameters.Add(param);
+                    }
+
                     DbDataReader dataReader = command.ExecuteReader();
 
                     if (dataReader.HasRows)
@@ -417,7 +654,14 @@ namespace DAL.Functions
                 conn.Close();
             }
 
-            return services;
+            return (services, totalRecords);
+        }
+
+        // Wrapper method for backward compatibility
+        public List<EServiceModel> getServiceReport()
+        {
+            var result = getServiceReportPaginated(0, int.MaxValue, null, "All Type", "All Site Vist", "All Branch");
+            return result.data;
         }
 
         public List<EServiceModel> getEquipmentHistory(int eqid, string serialNo)

@@ -62,65 +62,45 @@ namespace API.Controllers
         [HttpPost]
         public async Task <IActionResult> getServiceReport()
         {
-            var identity = HttpContext.User.Identity as ClaimsIdentity;
-            EUser logeduser = claimHellper.GetCurrentUser(identity);
-            List<EServiceModel> services = new List<EServiceModel>();
-            services = await serviceLogic.getServiceReport(logeduser);
-
-
-            var draw = Request.Form["draw"].FirstOrDefault();
-            var start = Request.Form["start"].FirstOrDefault();
-            var length = Request.Form["length"].FirstOrDefault();
-            var sType = Request.Form["sType"].FirstOrDefault();
-            var visitType = Request.Form["visitType"].FirstOrDefault();
-            var branch = Request.Form["branch"].FirstOrDefault();
-
-            var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            var searchValue = Request.Form["search[value]"].FirstOrDefault();
-            int pageSize = length != null ? Convert.ToInt32(length) : 0;
-            int skip = start != null ? Convert.ToInt32(start) : 0;
-            int recordsTotal = 0;
-
-            var result= from s in services select s; ;
-
-            if (sType!= "All Type")
+            try
             {
-                 result = from s in services
-                             where s.ServiceTypeName == sType
-                             select s;
-            }
+                var identity = HttpContext.User.Identity as ClaimsIdentity;
+                EUser logeduser = claimHellper.GetCurrentUser(identity);
 
-            if (visitType != "All Site Vist")
+                // Get DataTables parameters
+                var draw = Request.Form["draw"].FirstOrDefault();
+                var start = Request.Form["start"].FirstOrDefault();
+                var length = Request.Form["length"].FirstOrDefault();
+                var sType = Request.Form["sType"].FirstOrDefault();
+                var visitType = Request.Form["visitType"].FirstOrDefault();
+                var branch = Request.Form["branch"].FirstOrDefault();
+                var searchValue = Request.Form["search[value]"].FirstOrDefault();
+                
+                // Set defaults if null
+                if (string.IsNullOrEmpty(sType)) sType = "All Type";
+                if (string.IsNullOrEmpty(visitType)) visitType = "All Site Vist";
+                if (string.IsNullOrEmpty(branch)) branch = "All Branch";
+                
+                int pageSize = length != null ? Convert.ToInt32(length) : 10;
+                int skip = start != null ? Convert.ToInt32(start) : 0;
+
+                // Call optimized paginated method
+                var result = await serviceLogic.getServiceReportPaginated(
+                    logeduser, skip, pageSize, searchValue, sType, visitType, branch);
+
+                var jsonData = new { 
+                    draw = draw, 
+                    recordsFiltered = result.totalRecords, 
+                    recordsTotal = result.totalRecords, 
+                    data = result.data 
+                };
+
+                return Ok(jsonData);
+            }
+            catch (Exception ex)
             {
-                result = from s in result
-                         where s.VistTypeName == visitType
-                         select s;
+                return StatusCode(500, new { error = ex.Message, stackTrace = ex.StackTrace });
             }
-            if (branch != "All Branch")
-            {
-                result = from s in result
-                         where s.BranchName.ToLower().Contains(branch.ToLower())
-                         select s;
-            }
-            if (!string.IsNullOrEmpty(searchValue))
-            {
-                result = result.Where(m => m.ServiceId.ToString().Contains(searchValue.ToLower())
-                                            || m.BranchName.ToLower().Contains(searchValue.ToLower())
-                                            || m.CreaterNameReport.ToLower().Contains(searchValue.ToLower())
-                                            || m.ServiceTypeName.ToLower().Contains(searchValue.ToLower())
-                                            || m.VistTypeName.ToLower().Contains(searchValue.ToLower())
-                                            || m.Remark.ToLower().Contains(searchValue.ToLower()));
-            }
-
-
-            recordsTotal = result.Count();
-            var data = result.Skip(skip).Take(pageSize).ToList();
-            var jsonData = new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data };
-
-
-
-            return Ok(jsonData);
         }
 
 
@@ -130,69 +110,47 @@ namespace API.Controllers
         [HttpPost]
         public async Task<IActionResult> getServiceReportdateFilter()
         {
-            var identity = HttpContext.User.Identity as ClaimsIdentity;
-            EUser logeduser = claimHellper.GetCurrentUser(identity);
-            List<EServiceModel> services = new List<EServiceModel>();
-
-            var startDate = Request.Form["startDate"].FirstOrDefault();
-            var endDate = Request.Form["endDate"].FirstOrDefault();
-
-            services = await serviceLogic.getAllCompletedServiceByDate(logeduser, startDate,endDate);
-
-
-            var draw = Request.Form["draw"].FirstOrDefault();
-            var start = Request.Form["start"].FirstOrDefault();
-            var length = Request.Form["length"].FirstOrDefault();
-            var sType = Request.Form["sType"].FirstOrDefault();
-            var visitType = Request.Form["visitType"].FirstOrDefault();
-            var branch = Request.Form["branch"].FirstOrDefault();
-
-            var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            var searchValue = Request.Form["search[value]"].FirstOrDefault();
-            int pageSize = length != null ? Convert.ToInt32(length) : 0;
-            int skip = start != null ? Convert.ToInt32(start) : 0;
-            int recordsTotal = 0;
-
-            var result = from s in services select s; ;
-
-            if (sType != "All Type")
+            try
             {
-                result = from s in services
-                         where s.ServiceTypeName == sType
-                         select s;
-            }
+                var identity = HttpContext.User.Identity as ClaimsIdentity;
+                EUser logeduser = claimHellper.GetCurrentUser(identity);
 
-            if (visitType != "All Site Vist")
+                // Get DataTables parameters
+                var draw = Request.Form["draw"].FirstOrDefault();
+                var start = Request.Form["start"].FirstOrDefault();
+                var length = Request.Form["length"].FirstOrDefault();
+                var sType = Request.Form["sType"].FirstOrDefault();
+                var visitType = Request.Form["visitType"].FirstOrDefault();
+                var branch = Request.Form["branch"].FirstOrDefault();
+                var searchValue = Request.Form["search[value]"].FirstOrDefault();
+                var startDate = Request.Form["startDate"].FirstOrDefault();
+                var endDate = Request.Form["endDate"].FirstOrDefault();
+                
+                // Set defaults if null
+                if (string.IsNullOrEmpty(sType)) sType = "All Type";
+                if (string.IsNullOrEmpty(visitType)) visitType = "All Site Vist";
+                if (string.IsNullOrEmpty(branch)) branch = "All Branch";
+                
+                int pageSize = length != null ? Convert.ToInt32(length) : 10;
+                int skip = start != null ? Convert.ToInt32(start) : 0;
+
+                // Call optimized paginated method with date filter
+                var result = await serviceLogic.getServiceReportPaginated(
+                    logeduser, skip, pageSize, searchValue, sType, visitType, branch, startDate, endDate);
+
+                var jsonData = new { 
+                    draw = draw, 
+                    recordsFiltered = result.totalRecords, 
+                    recordsTotal = result.totalRecords, 
+                    data = result.data 
+                };
+
+                return Ok(jsonData);
+            }
+            catch (Exception ex)
             {
-                result = from s in result
-                         where s.VistTypeName == visitType
-                         select s;
+                return StatusCode(500, new { error = ex.Message, stackTrace = ex.StackTrace });
             }
-            if (branch != "All Branch")
-            {
-                result = from s in result
-                         where s.BranchName.ToLower().Contains(branch.ToLower())
-                         select s;
-            }
-            if (!string.IsNullOrEmpty(searchValue))
-            {
-                result = result.Where(m => m.ServiceId.ToString().Contains(searchValue.ToLower())
-                                            || m.BranchName.ToLower().Contains(searchValue.ToLower())
-                                            || m.CreaterNameReport.ToLower().Contains(searchValue.ToLower())
-                                            || m.ServiceTypeName.ToLower().Contains(searchValue.ToLower())
-                                            || m.VistTypeName.ToLower().Contains(searchValue.ToLower())
-                                            || m.Remark.ToLower().Contains(searchValue.ToLower()));
-            }
-
-
-            recordsTotal = result.Count();
-            var data = result.Skip(skip).Take(pageSize).ToList();
-            var jsonData = new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data };
-
-
-
-            return Ok(jsonData);
         }
 
         [Route("exportexcel")]

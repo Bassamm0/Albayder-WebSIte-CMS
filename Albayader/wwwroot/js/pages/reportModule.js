@@ -47,7 +47,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // DataTable functions
   const loadDataTable = (datefilter) => {
-    $("#DrasftTbl").DataTable().clear().destroy();
+    // Check if DataTable exists before destroying
+    if ($.fn.DataTable.isDataTable("#DrasftTbl")) {
+      $("#DrasftTbl").DataTable().clear().destroy();
+    }
 
     const _startDate = moment($("#startDate").val(), "DD-MM-YYYY").format(
       "MM-DD-YYYY"
