@@ -35,14 +35,10 @@ namespace API
         public static string changeFilename(string fileName)
         {
            
-            string filename = Path.GetFileNameWithoutExtension(fileName);
-            if (filename != "")
-            {
-                string strExtn = Path.GetExtension(fileName);
-                filename = AppendDateTime(filename, strExtn);
-                
-            }
-            return filename;
+            string fileExtension = Path.GetExtension(fileName);
+            int random = Random.Shared.Next(1000, 9999);
+            string returnFileName = $"{random}_{DateTime.UtcNow.Ticks}{fileExtension}";
+            return returnFileName;
         }
 
         public static string getextention(string fileName)

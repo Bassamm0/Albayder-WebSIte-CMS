@@ -6,6 +6,7 @@
     "configurations": [
         {
             "name": ".NET Core Launch (AlbayaderWeb)",
+              "checkForDevCert": "false",
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build-web",

@@ -963,9 +963,10 @@ namespace API.Controllers
             _s3Client = new AmazonS3Client(AppConfig.AccessKey, AppConfig.SecretKey, config);
 
             string filename = Path.GetFileNameWithoutExtension(key);
+            
             string strExtn = Path.GetExtension(key);
 
-            string newKey = UtilityHelper.AppendDateTime(filename, strExtn);
+            string newKey = UtilityHelper.changeFilename(filename + strExtn);
             var copyObjectRequest = new CopyObjectRequest
             {
                 SourceBucket = sourceBucketName,
