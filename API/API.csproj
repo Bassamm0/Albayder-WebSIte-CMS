@@ -13,9 +13,6 @@
     <None Remove="Uploads\**" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Content Remove="albayaderapp-firebase-adminsdk-i1jhg-22ac6061cf.json" />
-  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="AWSSDK.Core" Version="3.7.106.35" />

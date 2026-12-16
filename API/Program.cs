@@ -49,17 +49,11 @@ var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
                            };
                        });
 // Register NotificationService
-//builder.Services.AddSingleton<NotificationService>();
-
-//FirebaseApp.Create(new AppOptions()
-//{
-//    Credential = GoogleCredential.FromFile("albayaderapp-firebase-adminsdk-i1jhg-22ac6061cf.json"),
-//});
 
 builder.Services.AddSingleton<LOGIC.NotificationService>();
 FirebaseApp.Create(new AppOptions()
 {
-    Credential = GoogleCredential.FromFile("albayaderapp-firebase-adminsdk-i1jhg-22ac6061cf.json"),
+    //Credential = GoogleCredential.FromFile("a"),
 });
 
 builder.Services.AddHostedService<TimedHostedService>();

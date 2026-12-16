@@ -405,3 +405,5 @@ FodyWeavers.xsd
 .env
 .env.*
 !.env.example
+.DS_Store
+**/*firebase-adminsdk*.json
