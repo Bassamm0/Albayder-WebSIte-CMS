@@ -394,3 +394,14 @@ FodyWeavers.xsd
 /API/Uploads/BLU9_202310110842224838442.jpeg
 /API/Uploads
 /API/appsettings.json
+
+# Firebase credentials
+**/*firebase-adminsdk*.json
+
+# Service account credentials
+**/serviceAccountKey.json
+
+# Environment secrets
+.env
+.env.*
+!.env.example
