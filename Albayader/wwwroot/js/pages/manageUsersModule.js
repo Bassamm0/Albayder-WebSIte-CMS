@@ -1,6 +1,6 @@
 ﻿// manageUsersModule.js
 import { initPasswordValidation, isPasswordValid } from '../validation/passwordvalidator.js';
-import {  getCountries, getPositions, getCompanyBranch, emailValidation } from '../services/userformservice.js';
+import { getCountries, getPositions, getCompanyBranch, emailValidation } from '../services/userFormService.js';
 
 $(document).ready(() => {
     const APIURL = $('#APIURI').val();

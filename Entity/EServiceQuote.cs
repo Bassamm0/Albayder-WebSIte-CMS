@@ -17,8 +17,7 @@ namespace Entity
         public string? ServiceQuoteFile { get; set; }
         public DateTime? EndDate { get; set; }
         public int? OpId { get; set; }
-        [NotMapped]
-        public List<EQuotationDetails>? QouteDetails { get; set; }
+        
         [NotMapped]
          public string? BranchName { get; set; }
         [NotMapped]

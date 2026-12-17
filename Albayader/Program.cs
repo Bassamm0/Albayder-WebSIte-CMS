@@ -49,7 +49,6 @@ builder.Services.AddRazorPages()
     .AddDataAnnotationsLocalization();
 
 // 5. Add other services (keep your existing services)
-builder.Services.AddHttpClient<ManageqrcodeModel>();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {

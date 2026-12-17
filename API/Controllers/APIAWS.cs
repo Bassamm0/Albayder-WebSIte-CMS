@@ -31,9 +31,7 @@ namespace API.Controllers
     public class APIAWS : ControllerBase
     {
         UploadFileLogic _uploadFileLogic = new UploadFileLogic();
-        private ServiceDetialsLogic serviceDetailsLogic = new ServiceDetialsLogic();
-        private qrcodeLogic qrcodeLogic=new qrcodeLogic();
-
+      
         private readonly IWebHostEnvironment env;
         public APIAWS(IWebHostEnvironment webHostEnvironment)
         {
@@ -304,101 +302,7 @@ namespace API.Controllers
 
 
 
-        //*************************************************** ticket
-
-        [Route("uploadticketimages")]
-        [Authorize()]
-        [HttpPost]
-        public async Task<List<fileNameAndUrl>> UploadTicketImages(List<IFormFile> files, [FromForm] int ticketId)
-        {
-            double timeoutDuration = 12;
-            AppConfiguration AppConfig = new AppConfiguration();
-
-            var config = new AmazonS3Config
-            {
-                ServiceURL = AppConfig.ServiceURL,
-                ForcePathStyle = true
-            };
-
-            string[] imageExtensions = { ".jpg", ".jpeg", ".png", ".gif" };
-            string[] videoExtensions = { ".mp4", ".avi", ".mkv", ".mov" };
-            string[] otherExtensions = { ".pdf" };
-
-
-            List<fileNameAndUrl> fileNames = new List<fileNameAndUrl>();
-            fileNameAndUrl ofileNames = new fileNameAndUrl();
-
-            string directoryPath = Path.Combine(env.ContentRootPath, "Uploads");
-
-            try
-            {
-                if (files is null || files.Count <= 0)
-                    throw new("file is required to upload");
-
-                foreach (var file in files)
-                {
-
-
-                    string strExtn = Path.GetExtension(file.FileName);
-                    if (!imageExtensions.Contains(strExtn.ToLower()) && !videoExtensions.Contains(strExtn.ToLower())&&!otherExtensions.Contains(strExtn.ToLower()))
-                    {
-                        // Not an image or video, handle accordingly (e.g., return an error)
-                        throw new DomainValidationFundException("File type not supported.");
-
-                    }
-
-                    ofileNames = new fileNameAndUrl();
-
-                    string fileName = UtilityHelper.changeFilename(file.FileName);
-
-                    if (file is null || file.Length <= 0)
-                        throw new("file is required to upload");
-                    _s3Client = new AmazonS3Client(AppConfig.AccessKey, AppConfig.SecretKey, config);
-
-                    if (imageExtensions.Contains(strExtn.ToLower()))
-                    {
-
-                        string filePath = Path.Combine(directoryPath, fileName);
-                        string StoreImage = UtilityHelper.comperssImage2(file, filePath);
-                        await UploadFileAsync(_s3Client, AppConfig.BucketName, fileName, StoreImage);
-
-                        //UtilityHelper.deleteFile(env.ContentRootPath, fileName);
-                        var url = await GeneratePreSignedURL(_s3Client, AppConfig.BucketName, timeoutDuration, fileName);
-                        ofileNames.URL = url;
-                        ofileNames.fileName = fileName;
-                        fileNames.Add(ofileNames);
-
-                    }
-                    else
-                    {
-
-
-                        string ObjectName = file.FileName;
-
-                        await UploadObjectFromFileAsync(_s3Client, AppConfig.BucketName, file);
-                        fileName = await copyObject(ObjectName, AppConfig.BucketName, AppConfig.BucketName);
-                        
-                        var url = await GeneratePreSignedURL(_s3Client, AppConfig.BucketName, timeoutDuration, fileName);
-                        ofileNames.URL = url;
-                        ofileNames.fileName = fileName;
-                        fileNames.Add(ofileNames);
-
-                    }
-
-                    var result = await _uploadFileLogic.UploadTicketImages(fileName, ticketId);
-
-
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.ToString());
-            }
-
-            return fileNames;
-        }
-
-
+       
         //*************************************************** ticket
 
         [Route("uploadimage")]
@@ -568,72 +472,7 @@ namespace API.Controllers
         }
 
 
-        private ticketLogic ticketLogic = new ticketLogic();
-
-        [Route("ticketdetails")]
-        [Authorize]
-        [HttpPost]
-        public async Task<EticketViewsDetails> getticketById([FromBody] JsonElement objData)
-        {
-
-            int ticketId = objData.GetProperty("ticketId").GetInt16();
-            EticketViewsDetails ticket = new EticketViewsDetails();
-            ticket = await ticketLogic.getticketById(ticketId);
-            if (ticket == null)
-            {
-                throw new DomainValidationFundException("No data");
-            }
-            try
-            {
-
-
-                double timeoutDuration = 12;
-                AppConfiguration AppConfig = new AppConfiguration();
-
-                var config = new AmazonS3Config
-                {
-                    ServiceURL = AppConfig.ServiceURL,
-                    ForcePathStyle = true
-                };
-
-                // // this will allow you to call whatever profile you have
-                // var credentials = new StoredProfileAWSCredentials(AppConfig.wasabiCredentails);
-                //// _s3Client = new AmazonS3Client(credentials, config);
-                _s3Client = new AmazonS3Client(AppConfig.AccessKey, AppConfig.SecretKey, config);
-
-
-                
-
-                foreach (EticketFiles picture in ticket.lticketfile)
-                    {
-                    picture.url = await GeneratePreSignedURL(_s3Client, AppConfig.BucketName, timeoutDuration, picture.fileName);
-                    }
-
-
-                foreach (EticketLog ticketlogs in ticket.lticketLog)
-                {
-                    foreach (EticketLogFiles ticketlogfiless in ticketlogs.lticketLogFiles)
-                    {
-
-                        ticketlogfiless.url = await GeneratePreSignedURL(_s3Client, AppConfig.BucketName, timeoutDuration, ticketlogfiless.fileName);
-
-                    }
-
-                }
-
-                //EticketLogFiles
-
-            }
-            catch (Exception ex)
-            {
-                string applicationPath = env.ContentRootPath;
-                UtilityHelper.openLogTextFile(applicationPath, ex.Message);
-
-            }
-
-
-            return ticket;
-        }
+       
 
 
         ////******************************************************  single upload file
@@ -855,31 +694,7 @@ namespace API.Controllers
             return res;
         }
 
-        //********************************************************** delet object
-
-
-        [Route("deleteimage")]
-        [Authorize(Roles = "Administrator,Manager,Technicion")]
-        [HttpPost]
-        public async Task<IActionResult> deleteimage([FromBody] JsonElement objData)
-        {
-
-            var file = objData.GetProperty("image").GetString();
-
-
-            try
-            {
-                var result = await serviceDetailsLogic.deleteImage(file);
-                DeleteObjectNonVersionedBucketAsync(file).Wait();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.ToString());
-            }
-
-            return Ok(file);
-
-        }
+        
 
         [Route("deleteobject")]
         [Authorize(Roles = "Administrator,Manager,Technicion")]
@@ -1008,125 +823,9 @@ namespace API.Controllers
             }
 
         }
-        private ServiceLogic serviceLogic = new ServiceLogic();
+       
 
 
-        [Route("getservicebyid")]
-        [Authorize()]
-        [HttpPost]
-        public async Task<EServiceModel> getSingleService(JsonElement objData)
-        {
-
-           
-
-            int _id = objData.GetProperty("id").GetInt16();
-            EServiceModel services = new EServiceModel();
-            services = await serviceLogic.getSingleService(_id);
-            double timeoutDuration = 12;
-            AppConfiguration AppConfig = new AppConfiguration();
-            var config = new AmazonS3Config
-            {
-                ServiceURL = AppConfig.ServiceURL,
-                ForcePathStyle = true
-            };
-
-
-            // this will allow you to call whatever profile you have
-            //var credentials = new StoredProfileAWSCredentials(AppConfig.wasabiCredentails);
-            _s3Client = new AmazonS3Client(AppConfig.AccessKey, AppConfig.SecretKey, config);
-            services.SupervisourIdCopy = await GeneratePreSignedURL(_s3Client, AppConfig.BucketName, timeoutDuration, services.SupervisourIdCopy);
-
-
-            foreach (EServiceDetails eServiceDetails in services.ServiceDetails)
-                {
-                  foreach(EServicePictures eServicePictures in eServiceDetails.servicePictures)
-                {
-                   eServicePictures.URL= await GeneratePreSignedURL(_s3Client, AppConfig.BucketName, timeoutDuration, eServicePictures.FileName);
-                }
-              }
-            
-
-            return services;
-        }
-
-
-
-        [Route("getcorrectiveservicebyid")]
-        [Authorize()]
-        [HttpPost]
-        public async Task<ECorrectiveServiceModel> getCorrectiveSingleService(JsonElement objData)
-        {
-
-            int _id = objData.GetProperty("id").GetInt16();
-            ECorrectiveServiceModel services = new ECorrectiveServiceModel();
-            services = await serviceLogic.getCorrectiveSingleService(_id);
-            try
-            {
-
-           
-            double timeoutDuration = 12;
-            AppConfiguration AppConfig = new AppConfiguration();
-              
-            var config = new AmazonS3Config { ServiceURL = AppConfig.ServiceURL,
-                ForcePathStyle = true
-            };
-
-           // // this will allow you to call whatever profile you have
-           // var credentials = new StoredProfileAWSCredentials(AppConfig.wasabiCredentails);
-           //// _s3Client = new AmazonS3Client(credentials, config);
-             _s3Client = new AmazonS3Client(AppConfig.AccessKey, AppConfig.SecretKey, config);
-                services.SupervisourIdCopy = await GeneratePreSignedURL(_s3Client, AppConfig.BucketName, timeoutDuration, services.SupervisourIdCopy);
-
-
-
-                foreach (ECorrectiveServiceDetails eCorrectiveServiceDetails in services.ServiceDetails)
-            {
-                foreach (EServicePictures eServicePictures in eCorrectiveServiceDetails.servicePictures)
-                {
-                    eServicePictures.URL = await GeneratePreSignedURL(_s3Client, AppConfig.BucketName, timeoutDuration, eServicePictures.FileName);
-                }
-            }
-            }
-            catch (Exception ex)
-            {
-                string applicationPath = env.ContentRootPath;
-                UtilityHelper.openLogTextFile(applicationPath, ex.Message);
-
-            }
-
-
-            return services;
-        }
-        //qr
-
-        [Route("getequipmentqrcodebyid")]
-        [HttpPost]
-        public async Task<EEquipmentqrcode> getEquipmentqrcodeById([FromBody] JsonElement objData)
-        {
-
-            double timeoutDuration = 12;
-            AppConfiguration AppConfig = new AppConfiguration();
-
-            var config = new AmazonS3Config
-            {
-                ServiceURL = AppConfig.ServiceURL,
-                ForcePathStyle = true
-            };
-
-            int _id = objData.GetProperty("id").GetInt16();
-            EEquipmentqrcode qrcode = new EEquipmentqrcode();
-            qrcode = await qrcodeLogic.getEquipmentqrcodeById(_id);
-
-            _s3Client = new AmazonS3Client(AppConfig.AccessKey, AppConfig.SecretKey, config);
-            qrcode.EquipmentPicture  = await GeneratePreSignedURL(_s3Client, AppConfig.BucketName, timeoutDuration, qrcode.EquipmentPicture);
-
-           
-            if (qrcode == null)
-            {
-                throw new DomainValidationFundException("No data");
-            }
-            return qrcode;
-        }
 
         //*************************** Products ****************************
 

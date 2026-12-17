@@ -29,8 +29,7 @@ namespace Entity
 
 
 
-        [NotMapped]
-        public List<EMaterialsUsed>? MaterialsUsed { get; set; }
+        
         [NotMapped]
        
         public List<EServicePictures>? servicePictures { get; set; }

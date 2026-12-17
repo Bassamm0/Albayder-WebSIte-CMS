@@ -38,19 +38,7 @@ namespace LOGIC
 
         }
 
-        public async Task<Boolean> UploadTicketImages(string file, int ticketid)
-        {
-            var result = await _dUploadFile.UploadTicketImages(file, ticketid);
-            if (result.ticketFileId > 0)
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
-
-        }
+       
         public async Task<Boolean> UploadTicketLogImages(string file, int ticketLogId)
         {
             var result = await _dUploadFile.UploadTicketLogImages(file, ticketLogId);

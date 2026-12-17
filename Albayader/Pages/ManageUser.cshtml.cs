@@ -22,7 +22,8 @@ namespace AlbayaderWeb.Pages
         
         public string errorMessage { get; set; }
         public string pageTitle { get; set; }
-        public string PageActionMode { get; set; }
+        [BindProperty(Name = "Smode")]
+        public string? PageActionMode { get; set; }
         public string CompanyName { get; set; }
         public int CompanyId { get; set; }
         public bool editMode { get; set; } = false;
@@ -118,7 +119,6 @@ namespace AlbayaderWeb.Pages
         {
             token = HttpContext.Session.GetString("token");
             string statusCode = "";
-            PageActionMode = Request.Form["Smode"];
             if (PageActionMode == "Add")
             {
                 try

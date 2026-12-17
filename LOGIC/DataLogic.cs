@@ -12,82 +12,82 @@ namespace LOGIC
     {
 
         DData ddata = new DData();
-        public async Task<List<EEquipments>> getEquipments()
-        {
+        // public async Task<List<EEquipments>> getEquipments()
+        // {
 
-            List<EEquipments> equipments = ddata.getEquipments();
+        //     List<EEquipments> equipments = ddata.getEquipments();
 
-            return equipments;
-        }
-		public async Task<List<EAllcategory>> getAllCategory()
-		{
+        //     return equipments;
+        // }
+		// public async Task<List<EAllcategory>> getAllCategory()
+		// {
 
-			List<EAllcategory> eAllcategories = ddata.getAllCategory();
+		// 	List<EAllcategory> eAllcategories = ddata.getAllCategory();
 
-			return eAllcategories;
-		}
+		// 	return eAllcategories;
+		// }
 
-		public async Task<List<EMaterials>> getmaterials()
-        {
+		// public async Task<List<EMaterials>> getmaterials()
+        // {
 
-            List<EMaterials> materials = ddata.getmaterials();
+        //     List<EMaterials> materials = ddata.getmaterials();
 
-            return materials;
-        }
+        //     return materials;
+        // }
 
 
        
        
-        public async Task<EEquipments> getEquipmentById(int id)
-        {
+        // public async Task<EEquipments> getEquipmentById(int id)
+        // {
 
-            EEquipments equipment = ddata.getSingleEquipment(id);
+        //     EEquipments equipment = ddata.getSingleEquipment(id);
 
-            return equipment;
-        }
-        public async Task<EEquipments> addEquipment(EEquipments newEquipment)
-        {
+        //     return equipment;
+        // }
+        // public async Task<EEquipments> addEquipment(EEquipments newEquipment)
+        // {
 
-            var resul = await ddata.addEquipment(newEquipment);
-            if (resul.EquipmentId > 0)
-            {
-                return resul;
-            }
-            else
-            {
-                return resul;
-            }
+        //     var resul = await ddata.addEquipment(newEquipment);
+        //     if (resul.EquipmentId > 0)
+        //     {
+        //         return resul;
+        //     }
+        //     else
+        //     {
+        //         return resul;
+        //     }
 
-        }
-        public async Task<Boolean> updateEquipment(EEquipments equipment)
-        {
+        // }
+        // public async Task<Boolean> updateEquipment(EEquipments equipment)
+        // {
 
-            var resul = await ddata.updateEquipment(equipment);
-            if (resul != null && resul.EquipmentId > 0)
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
+        //     var resul = await ddata.updateEquipment(equipment);
+        //     if (resul != null && resul.EquipmentId > 0)
+        //     {
+        //         return true;
+        //     }
+        //     else
+        //     {
+        //         return false;
+        //     }
 
-        }
+        // }
        
-        public async Task<Boolean> removeEquipmentl(int id)
-        {
+        // public async Task<Boolean> removeEquipmentl(int id)
+        // {
 
-            var resul = await ddata.removeEquipment(id);
-            if (resul != null && resul.EquipmentId > 0)
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
+        //     var resul = await ddata.removeEquipment(id);
+        //     if (resul != null && resul.EquipmentId > 0)
+        //     {
+        //         return true;
+        //     }
+        //     else
+        //     {
+        //         return false;
+        //     }
 
-        }
+        // }
     }
 
 }

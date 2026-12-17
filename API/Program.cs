@@ -5,7 +5,7 @@ using Newtonsoft.Json;
 using API;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.AspNetCore.Server.IISIntegration;
-using API.Hubs;
+
 using Microsoft.AspNetCore.Cors.Infrastructure;
 using Amazon.S3;
 using DAL.Functions;
@@ -49,14 +49,15 @@ var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
                            };
                        });
 // Register NotificationService
+//builder.Services.AddSingleton<NotificationService>();
+
+//FirebaseApp.Create(new AppOptions()
+//{
+//    Credential = GoogleCredential.FromFile("albayaderapp-firebase-adminsdk-i1jhg-22ac6061cf.json"),
+//});
 
 builder.Services.AddSingleton<LOGIC.NotificationService>();
-FirebaseApp.Create(new AppOptions()
-{
-    //Credential = GoogleCredential.FromFile("a"),
-});
 
-builder.Services.AddHostedService<TimedHostedService>();
 
 builder.Services.AddCors(options =>
 {
@@ -128,8 +129,7 @@ app.UseEndpoints(endpoints =>
         pattern: "{controller=Home}/{action=Index}/{id?}");
     endpoints.MapControllers();
     endpoints.MapRazorPages();
-    endpoints.MapHub<TicketHub>("API/ticketHub");
-});
+ });
 app.MapControllers();
 
 

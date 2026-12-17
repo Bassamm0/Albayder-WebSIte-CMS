@@ -219,153 +219,13 @@
                             data-accordion="false">
                             <!-- Add icons to the links using the .nav-icon class
                              with font-awesome or any other icon font library -->
-                            <li class="nav-item">
-                                <a href="Dashboard" class="nav-link" id="dashboardMenu">
-                                    <i class="nav-icon fas fa-tachometer-alt"></i>
-                                    <p style="padding-left: 7px;">
-                                        @Localizer.GetString("Dashboard")
+                            
 
-                                    </p>
-                                </a>
-
-                            </li>
-                            <li class="nav-item">
-                                <a href="Calendar" class="nav-link" id="calenderMenu"">
-                                    <i class=" nav-icon far fa-calendar-alt"></i>
-                                    <p style="padding-left: 7px;">
-                                        @Localizer.GetString("Calendar")
-
-                                    </p>
-                                </a>
-
-                            </li>
-
-                            @if (@Context.Session.GetString("Role").ToLower() == "administrator" ||
-                                                        @Context.Session.GetString("Role").ToLower() == "manager" ||
-                                                        @Context.Session.GetString("Role").ToLower() == "technicion")
-                            {
-                                <li class="nav-item">
-                                    <a href="#" class="nav-link" id="serviceStartMenu">
-                                        <i class="fa-solid fa-play"></i>
-                                        <p style="padding-left: 15px;">
-                                            @Localizer.GetString("Start_Services")
-                                            <i class="fas fa-angle-left right"></i>
-
-                                        </p>
-                                    </a>
-
-                                    <ul class="nav nav-treeview" style="padding-left: 10px;">
-                                        <li class="nav-item">
-                                            <a href="preventiveStart?serviceType=preventive&companyId=0" class="nav-link"
-                                                id="startPreveMenu">
-                                                <i class="fa-solid fa-hands-holding-circle"></i>
-                                                <p>@Localizer.GetString("Start_Preventive") </p>
-                                            </a>
-                                        </li>
-                                        <li class="nav-item">
-                                            <a href="preventiveStart?serviceType=corrective&companyId=0" class="nav-link"
-                                                id="startcorrectMenu">
-                                                <i class="fas fa-wrench"></i>
-                                                <p>@Localizer.GetString("Start_Corrective")</p>
-                                            </a>
-                                        </li>
-
-                                    </ul>
-                                </li>
-
-                                <li class="nav-item">
-                                    <a href="#" class="nav-link" id="servcieMenu">
-                                        <i class="fa-solid fa-hands-holding"></i>
-                                        <p style="padding-left: 15px;">
-                                            @Localizer.GetString("Services")
-                                            <i class="fas fa-angle-left right"></i>
-
-                                        </p>
-                                    </a>
-
-                                    <ul class="nav nav-treeview" style="padding-left: 10px;">
+                           
 
 
-                                        <li class="nav-item" id="newMenu">
-                                            <a href="draftService?st=1" class="nav-link">
-                                                <i class="fa-solid fa-pen-to-square"></i>
-                                                <p>@Localizer.GetString("New") </p>
-                                            </a>
-                                        </li>
 
-                                        <li class="nav-item" id=draftMenu>
-                                            <a href="draftService?st=3" class="nav-link">
-                                                <i class="fa-solid fa-pen-nib"></i>
-                                                <p>@Localizer.GetString("Draft") </p>
-                                            </a>
-                                        </li>
-                                        <li class="nav-item" id="waitMenu">
-                                            <a href="draftService?st=4" class="nav-link">
-                                                <i class="fa-solid fa-signature"></i>
-                                                <p>@Localizer.GetString("Waiting_for_Signature") </p>
-                                            </a>
-                                        </li>
-                                        <li class="nav-item" id="waitMenu">
-                                            <a href="publish" class="nav-link">
-                                                <i class="fa-regular fa-paper-plane"></i>
-                                                <p>@Localizer.GetString("Unpublished") </p>
-                                            </a>
-                                        </li>
-
-                                    </ul>
-                                </li>
-
-
-                            }
-                            @if (@Context.Session.GetString("Role").ToLower() == "administrator" ||
-                                                        @Context.Session.GetString("Role").ToLower() == "manager" ||
-                                                        @Context.Session.GetString("Role").ToLower() == "client manager")
-                            {
-                                <li class="nav-item">
-                                    <a href="quote" class="nav-link" id=QuoteMenu>
-                                        <i class="fa-solid fa-file-lines"></i>
-                                        <p style="padding-left: 10px;">
-                                            @Localizer.GetString("Quotations")
-                                        </p>
-                                    </a>
-
-                                </li>
-                            }
-
-
-                            @if (@Context.Session.GetString("Role").ToLower() == "administrator" ||
-                                                        @Context.Session.GetString("Role").ToLower() == "manager" ||
-                                                        @Context.Session.GetString("Role").ToLower() == "client manager" ||
-                                                        @Context.Session.GetString("Role").ToLower() == "branch manager")
-                            {
-                                <li class="nav-item">
-                                    <a href="Reports" class="nav-link" id="reportMenu">
-                                        <i class="fa-solid fa-chart-pie"></i>
-                                        <p style="padding-left: 10px;">
-                                            @Localizer.GetString("Reports")
-                                        </p>
-                                    </a>
-
-                                </li>
-
-                            }
-
-                            @if (@Context.Session.GetString("Role").ToLower() == "administrator" ||
-                                                        @Context.Session.GetString("Role").ToLower() == "manager" ||
-                                                        @Context.Session.GetString("Role").ToLower() == "client manager" ||
-                                                        @Context.Session.GetString("Role").ToLower() == "branch manager")
-                            {
-                                <li class="nav-item">
-                                    <a href="equipmentHistory" class="nav-link" id="HistroyMenu">
-                                        <i class="fa-solid fa-qrcode"></i>
-                                        <p style="padding-left: 10px;">
-                                            @Localizer.GetString("Get_Equipment_History")
-                                        </p>
-                                    </a>
-
-                                </li>
-
-                            }
+                            
                             @if (@Context.Session.GetString("Role").ToLower() == "administrator" ||
                                                         @Context.Session.GetString("Role").ToLower() == "manager")
                             {
@@ -380,25 +240,9 @@
                                 </li>
 
                             }
-                            @if (@Context.Session.GetString("Role").ToLower() == "administrator" ||
-                                                        @Context.Session.GetString("Role").ToLower() == "manager" ||
-                                                        @Context.Session.GetString("Role").ToLower() == "client manager" ||
-                                                        @Context.Session.GetString("Role").ToLower() == "support" ||
-                                                        @Context.Session.GetString("Role").ToLower() == "supervisor" ||
-                                                        @Context.Session.GetString("Role").ToLower() == "branch manager")
-                            {
-                                <li class="nav-item">
-                                    <a href="tickets" class="nav-link" id="TicketsMenu">
-                                        <i class="fa-sharp fa-solid fa-comment"></i>
-                                        <p style="padding-left: 10px;">
-                                            @Localizer.GetString("Tickets")
-                                        </p>
-                                    </a>
+                           
 
-                                </li>
-                            }
-
-                            @if (@Context.Session.GetString("Role").ToLower() == "administrator" ||
+                            @* @if (@Context.Session.GetString("Role").ToLower() == "administrator" ||
                                                         @Context.Session.GetString("Role").ToLower() == "manager")
                             {
 
@@ -442,7 +286,7 @@
                                 </li>
 
 
-                            }
+                            } *@
                             @if (@Context.Session.GetString("Role").ToLower() == "administrator" ||
                                                         @Context.Session.GetString("Role").ToLower() == "CMSAdmin")
                             {
